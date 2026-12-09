@@ -23,7 +23,17 @@ Der Look orientiert sich am Stil von vonder.ai (ruhiges Off-White, leichte Serif
 - **Scroll-Szenen:** Hero-Rahmen öffnet sich zur Vollfläche, die Uhr läuft von 06 bis 24 Uhr mit wechselnden Outfits, Lob-Bahnen zeichnen sich, Detail-Karten laufen seitlich.
 - **Barrierearm:** Bei „Bewegung reduzieren“ im Betriebssystem entfallen Preloader, weiches Scrollen und Animationen.
 
-## Lokal ansehen
+## Ansehen
+
+**Am einfachsten:** `dist/lob-shop.html` herunterladen und per Doppelklick im Browser öffnen. Die Datei enthält alles, nur die Schriften kommen aus dem Internet. Die Pre-Launch-Seite ist `dist/lob-drop.html` (beide verlinken aufeinander, also beide in denselben Ordner legen).
+
+Nach Änderungen an den Seiten die Einzeldateien neu erzeugen:
+
+```bash
+python3 build-single.py
+```
+
+Zum Entwickeln mit lokalem Server:
 
 ```bash
 cd lob-website && python3 -m http.server 8000

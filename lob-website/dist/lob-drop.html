@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOB Drop 01</title>
+<meta name="claude:search" content="Pre-Launch-Seite der Luxus-Padel-Modemarke LOB für Drop 01 Court Club, im ruhigen Editorial-Look: warmes Off-White, leichte Serifenschrift, kleine Versal-Labels. Ein Preloader setzt die Wortmarke zusammen, darunter ein Countdown bis zum Launch und ein Court-Bild, das sich beim Scrollen öffnet; der Ball auf der Lob-Bahn zeigt, wie viel Zeit schon vergangen ist. Warteliste mit Größenwahl, drei vorab gezeigte Teile, Vorteile und Fragen. Ähnlich einer Coming-soon- oder Waitlist-Landingpage.">
+<meta name="description" content="LOB Drop 01: Court Club erscheint am 15. Januar 2027. Jetzt auf die Warteliste und 24 Stunden früher kaufen.">
+<script>document.documentElement.classList.add('js','pre');setTimeout(function(){document.documentElement.classList.remove('pre')},4000)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Zalando+Sans:wght@400;500&display=swap">
+<style>
+/* VOICE  Luxuslabel für Padel, leise und präzise wie ein Haus für Brillen oder Uhren (Stil nach Vorgabe: vonder.ai)
+   IDEA   ein Tag zwischen Court und Stadt; die Wortmarke als Lob, das O ist der Ball im Scheitelpunkt
+   PICTURE Court-Zeichnung mit Lob-Bahn, die sich beim Scrollen vom Rahmen zur Vollfläche öffnet; Tech-Flats als Bildplatzhalter
+   COLOUR warmes Off-White, Tiefschwarz, Grau; Court-Blau und Ball-Gelb nur im Court
+   TYPE   Newsreader light (Serif, kursiv zur Betonung) + Zalando Sans für kleine Versal-Labels
+   LAYOUT zentrierte, luftige Bühnen mit Sticky-Scroll-Szenen; Handy: dieselben Szenen gestapelt, 2er-Raster */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#0f0f0f);--paper:light-dark(#ffffff,#151515);--ink:light-dark(#0f0f0f,#efeee9);--mute:light-dark(#777777,#9b9b9b);--faint:light-dark(#d0d0d0,#3b3b3b);--line:light-dark(#dddddd,#2c2c2c);--studio:light-dark(#e9e7e1,#1c1c1c);--sand:light-dark(#d8d3c8,#1e1d1a);--chip:light-dark(#efeee9,#242424);--night:#0f0f0f;--court:#1b3fa6;--ball:#d9f43c;--serif:"Newsreader","Iowan Old Style","Times New Roman",serif;--sans:"Zalando Sans","Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.5,0,0,1);--ease2:cubic-bezier(0,.6,.24,1);--pad:max(4vw,16px)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-weight:300;letter-spacing:-.01em;line-height:1.1;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+em{font-style:italic}
+.h-xl{font-size:clamp(40px,4.6vw,66px)}
+.h-l{font-size:clamp(32px,3.3vw,48px)}
+.h-m{font-size:23px;font-weight:400;letter-spacing:-.01em}
+.lbl{font:500 11px/1.35 var(--sans);text-transform:uppercase;letter-spacing:.06em}
+.mute{color:var(--mute)}
+.nw{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1320px;margin-inline:auto}
+.ul{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+:focus-visible{outline:1.5px solid currentColor;outline-offset:3px}
+.wm{display:block;height:100%;width:auto}
+
+/* Buttons und Felder: klein, abgerundet, Versal-Labels */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border:0;border-radius:8px;background:var(--chip);color:var(--ink);font:500 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:background .35s,color .35s,transform .367s cubic-bezier(.33,0,.2,1)}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.light{background:#f4f3ef;color:#0f0f0f}
+.btn.line{background:transparent;box-shadow:inset 0 0 0 1px currentColor}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.field{display:flex;flex-wrap:wrap;gap:8px}
+.field input[type=email]{flex:1 1 240px;min-height:48px;padding:0 16px;font:16px var(--serif);border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.field input::placeholder{color:var(--mute)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer}
+.check input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+.msg{font-size:15px;min-height:1.45em}
+
+/* Kopfzeile aus kleinen Pills, liegt über allem */
+.hd{position:fixed;top:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:14px max(1.4vw,12px);pointer-events:none}
+.hd>*{pointer-events:auto}
+.hd .l,.hd .r{display:flex;gap:6px;align-items:center}
+.hd .r{justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 14px;border:0;border-radius:8px;background:var(--chip);color:var(--ink);font:500 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .35s,color .35s}
+.pill.dark{background:var(--ink);color:var(--bg)}
+.pill .dots{display:grid;grid-template-columns:repeat(2,3px);gap:3px}
+.pill .dots i{width:3px;height:3px;border-radius:50%;background:currentColor}
+.hd .logo{height:30px;padding:6px 12px;opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .35s;pointer-events:none}
+.hd.logo-on .logo{opacity:1;transform:none;pointer-events:auto}
+.hd .logo .wm{height:100%}
+@media(max-width:600px){.hd .hide-s{display:none}}
+
+/* Preloader */
+#pre{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:var(--night);color:#efeee9;cursor:pointer;transition:transform .85s var(--ease)}
+.pre #pre{display:grid}
+#pre .pre-mark{width:min(132px,32vw)}
+#pre .wm{width:100%;height:auto;overflow:visible}
+#pre .wl,#pre .wb{opacity:0;transform:translateY(26px);transition:opacity .6s var(--ease2),transform .8s var(--ease)}
+#pre .wb{transition-delay:.12s}
+#pre .wo{opacity:0;transform:translateY(-60px);transition:opacity .5s var(--ease2) .3s,transform 1s var(--ease2) .3s}
+#pre.go .wm path{opacity:1;transform:none}
+#pre.out{transform:translateY(-100%)}
+
+/* Einblenden: Wörter steigen aus einer Maske, Blöcke gleiten weich herein */
+.js [data-split] .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .1em;margin:0 -.06em -.1em}
+.js [data-split] .w>span{display:inline-block;transform:translateY(110%);transition:transform .9s var(--ease) calc(var(--i,0) * 45ms)}
+.js [data-split].in .w>span{transform:none}
+.js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease2) var(--d,0s),transform .8s var(--ease2) var(--d,0s)}
+.js [data-reveal].in{opacity:1;transform:none}
+.fw{color:var(--faint);transition:color .35s}
+.fw.on{color:var(--ink)}
+.ic.fw{opacity:.3;transition:opacity .35s}
+.ic.fw.on{opacity:1}
+
+/* Bildplatzhalter: Studiohintergrund, technischer Flat, Shot-Notiz */
+.ph{position:relative;display:block;aspect-ratio:4/5;background:var(--studio);border-radius:6px;overflow:hidden;text-decoration:none}
+.ph>.flat{position:absolute;inset:12% 11% 14%;width:78%;height:74%;transition:opacity .6s var(--ease2),transform .8s var(--ease2)}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.note{position:absolute;left:12px;right:12px;bottom:10px;display:flex;gap:8px;align-items:flex-start;font:500 11px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.note svg{flex:none;width:14px;height:14px}
+.ph .tag{position:absolute;left:10px;top:10px;padding:5px 8px;border-radius:6px;background:var(--paper);color:var(--ink);font:500 10px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em}
+
+/* Footer */
+.foot{background:var(--night);color:#efeee9;padding:clamp(56px,8vw,120px) var(--pad) 24px}
+.foot .big{max-width:1320px;margin:0 auto clamp(48px,6vw,88px);color:#efeee9}
+.foot .big .wm{width:100%;height:auto}
+.foot .cols{max-width:1320px;margin-inline:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.foot h3{font:500 11px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:#8e8e8e;margin-bottom:14px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:17px}
+.foot a{color:#efeee9;text-decoration:none}
+.foot a:hover{text-decoration:underline;text-underline-offset:.2em}
+.foot .legal{max-width:1320px;margin:56px auto 0;padding-top:18px;border-top:1px solid #2a2a2a;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;color:#8e8e8e}
+.pay{display:flex;flex-wrap:wrap;gap:6px}
+.pay span{padding:5px 8px;border-radius:6px;background:#1d1d1d;color:#bdbdbd;font:500 10px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:760px){.foot .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js [data-split] .w>span,.js [data-reveal]{transform:none;opacity:1}}
+
+</style>
+<style>
+/* Pre-Launch: dieselbe ruhige Welt wie der Shop. Oben Datum und Countdown, darunter ein Rahmen,
+   der sich beim Scrollen zum Court öffnet. Der Ball auf der Lob-Bahn zeigt, wie viel Zeit bis zum Drop vergangen ist. */
+.cl{fill:#fff;font:500 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:var(--court);stroke-width:4px}
+.cls{font-weight:700}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hd .logo{opacity:1;transform:none;pointer-events:auto}
+
+/* Hero */
+.dh{position:relative;height:230vh;--ct0:62%;--cs0:14%;--s0:.5}
+.dh-top{position:absolute;left:0;right:0;top:max(84px,12vh);display:grid;justify-items:center;gap:14px;padding:0 var(--pad);text-align:center;transform:translateY(calc(var(--e,0) * -10vh));opacity:calc(1 - var(--e,0) * 1.8)}
+.dh h1{font-size:clamp(44px,6.2vw,94px)}
+.dh-sub{max-width:46ch;font-size:18px}
+.cd{display:flex;gap:clamp(20px,3.4vw,52px);margin:4px 0 6px}
+.cd div{display:grid;justify-items:center;gap:6px;min-width:2.2ch}
+.cd b{font-size:clamp(34px,4vw,60px);font-weight:300;line-height:1;font-variant-numeric:tabular-nums}
+.cd span{color:var(--mute)}
+.dh-media{position:absolute;inset:0;background:var(--court);clip-path:inset(calc((1 - var(--e,0)) * var(--ct0)) calc((1 - var(--e,0)) * var(--cs0)) 0 calc((1 - var(--e,0)) * var(--cs0)) round calc((1 - var(--e,0)) * 8px))}
+.dh-court{position:absolute;left:0;top:34vh;width:100%;height:54vh;transform-origin:50% 100%;transform:scale(calc(var(--s0) + (1 - var(--s0)) * var(--e,0)))}
+.dh .cl{opacity:calc(var(--e,0) * 2 - .8)}
+.dh-cap{position:absolute;left:var(--pad);right:var(--pad);top:max(84px,13vh);display:grid;justify-items:center;gap:10px;text-align:center;color:#fff;opacity:calc(var(--e,0) * 2.2 - 1.2)}
+.dh-cap h2{font-size:clamp(28px,3vw,44px)}
+.dh-cap p{color:rgba(255,255,255,.72)}
+@media(max-width:700px){.dh{--ct0:60%;--cs0:4%;--s0:.92}.dh-court{top:30vh;height:58vh}.dh-sub{font-size:17px}.dh-cap{top:42vh}}
+@media(max-height:760px) and (min-width:701px){.dh-sub{display:none}.dh-court{top:40vh;height:50vh}}
+
+/* Statement */
+.state{padding:clamp(110px,22vh,230px) var(--pad);background:var(--paper)}
+.state .big{max-width:860px;margin:0 auto;text-align:center;font-size:clamp(28px,3.3vw,46px);font-weight:300;line-height:1.14;letter-spacing:-.01em}
+.ic{display:inline-grid;place-items:center;width:1.1em;height:1.1em;vertical-align:-.14em;border-radius:50%;background:var(--chip)}
+.ic svg{width:.7em;height:.7em}
+
+/* Warteliste */
+.wls{display:grid;justify-items:center;gap:16px;padding:clamp(100px,16vh,180px) var(--pad);text-align:center}
+.wls>p{max-width:46ch;font-size:19px}
+.wl{display:grid;gap:16px;width:min(580px,100%);margin-top:12px;padding:clamp(20px,3vw,32px);border-radius:10px;background:var(--paper);text-align:left}
+.cg{display:grid;gap:8px}
+.opts{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:10px;background:var(--bg);width:max-content;max-width:100%}
+.opt{min-width:44px;min-height:40px;padding:0 12px;border:0;border-radius:7px;background:transparent;cursor:pointer;font:400 16px var(--serif)}
+.opt:hover{background:var(--chip)}
+.opt[aria-pressed=true]{background:var(--chip);box-shadow:inset 0 0 0 1px var(--ink)}
+.wl .ok{display:grid;gap:12px}
+.wl .ok h3{font-size:clamp(26px,2.6vw,34px)}
+.linkbtn{justify-self:start;min-height:40px;padding:0;border:0;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+
+/* Teaser */
+.tease{padding:clamp(90px,14vh,160px) var(--pad);background:var(--night);color:#efeee9;--studio:#1b1b1b;--paper:#262626;--ink:#efeee9;--mute:#8e8e8e;--chip:#262626}
+.th{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;max-width:1320px;margin:0 auto 32px}
+.th p{max-width:44ch;color:#9b9b9b}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1320px;margin:0 auto}
+.tg figure{display:grid;gap:12px;align-content:start;margin:0}
+.tg figcaption{display:grid;gap:4px}
+.tg figcaption span{color:#9b9b9b}
+.lock{display:grid;place-items:center;aspect-ratio:4/5;border:1px dashed #3a3a3a;border-radius:6px;text-align:center;color:#9b9b9b}
+.lock b{display:block;margin-bottom:8px;font-size:clamp(48px,5vw,72px);font-weight:300;line-height:1;color:#efeee9}
+@media(max-width:860px){.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Warum, Teilen, Fragen */
+.why{display:grid;justify-items:center;gap:14px;padding:clamp(100px,16vh,180px) var(--pad);background:var(--paper);text-align:center}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:min(900px,100%);margin:26px 0 0;padding-top:26px;border-top:1px solid var(--line)}
+.facts dt{font-size:clamp(34px,3.6vw,52px);font-weight:300;white-space:nowrap}
+.facts dd{max-width:24ch;margin:8px auto 0}
+.share{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 20px;margin-top:40px}
+.share p{max-width:40ch}
+.share .msg{width:100%}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px clamp(24px,5vw,80px);max-width:1320px;margin:0 auto;padding:clamp(90px,14vh,160px) var(--pad)}
+.acc details{border-top:1px solid var(--line)}
+.acc details:last-child{border-bottom:1px solid var(--line)}
+.acc summary{display:flex;justify-content:space-between;gap:16px;padding:18px 0;cursor:pointer;font-size:20px;list-style:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-weight:300;font-size:22px;line-height:1}
+.acc details[open] summary::after{content:"–"}
+.acc p{max-width:60ch;padding-bottom:18px;color:var(--mute)}
+.foot .cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}.faq{grid-template-columns:minmax(0,1fr)}.foot .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div id="pre" aria-hidden="true"><div class="pre-mark"></div></div>
+
+<header class="hd logo-on" id="hd">
+  <div class="l"><a class="pill" href="lob-shop.html"><span aria-hidden="true">←</span><span>Shop<span class="hide-s">-Vorschau</span></span></a></div>
+  <a class="pill logo" href="#top" aria-label="LOB, nach oben" data-wm></a>
+  <div class="r"><a class="pill dark" href="#warteliste">Warteliste</a></div>
+</header>
+
+<main>
+  <section class="dh" id="top" aria-labelledby="dT">
+    <div class="stick">
+      <div class="dh-media">
+        <svg class="dh-court" id="dropCourt" role="img" aria-label="Seitenansicht eines Padel-Courts. Der Ball fliegt auf einer Lob-Bahn vom Start der Warteliste bis zum Drop und zeigt, wie viel Zeit schon vergangen ist."></svg>
+        <div class="dh-cap" aria-hidden="true"><p class="lbl">Seit 1. Dezember unterwegs</p><h2>Der Ball landet <em>am 15. Januar.</em></h2></div>
+      </div>
+      <div class="dh-top">
+        <p class="lbl mute" data-reveal>Drop 01 · Court Club</p>
+        <h1 id="dT" data-split="manual">15. Januar <em>2027</em></h1>
+        <p class="dh-sub" id="dSub" data-reveal style="--d:.1s">Freitag, 18 Uhr. Zwölf Teile für Padel und alles danach, genäht in Porto.</p>
+        <div class="cd" id="cd" role="timer" aria-label="Zeit bis zum Drop" data-reveal style="--d:.2s">
+          <div><b id="cdD">00</b><span class="lbl">Tage</span></div>
+          <div><b id="cdH">00</b><span class="lbl">Stunden</span></div>
+          <div><b id="cdM">00</b><span class="lbl">Minuten</span></div>
+          <div><b id="cdS">00</b><span class="lbl">Sekunden</span></div>
+        </div>
+        <a class="btn dark" href="#warteliste" data-reveal style="--d:.3s">Auf die Warteliste</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="state" aria-label="Über Drop 01">
+    <p class="big" data-fill>Zwölf Teile für Padel <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#d9f43c"/><path d="M5.5 5.5Q12 12 5.5 18.5M18.5 5.5Q12 12 18.5 18.5" fill="none" stroke="#fff" stroke-width="1.4"/></svg></span> und alles danach. Wer auf der Liste steht, kauft einen Tag früher. Von jeder Farbe gibt es 300 Stück, <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 4 4 7l2 3 2-1v11h8V9l2 1 2-3-4-3q-2 2-4 2T8 4z"/></svg></span> danach wird nicht nachproduziert.</p>
+  </section>
+
+  <section class="wls" id="warteliste" aria-labelledby="wlT">
+    <p class="lbl mute">Warteliste</p>
+    <h2 class="h-l" id="wlT" data-split>24 Stunden <em>früher.</em></h2>
+    <p data-reveal>Du bekommst den Shop-Link am Donnerstag, 14. Januar, um 18 Uhr, einen Tag vor allen anderen.</p>
+    <form class="wl" id="wlForm" novalidate data-reveal></form>
+  </section>
+
+  <section class="tease" aria-labelledby="tT">
+    <div class="th"><h2 class="h-l" id="tT" data-split>Drei der <em>zwölf Teile.</em></h2><p data-reveal>Der Rest bleibt bis zum 15. Januar unter Verschluss. Die Zeichnungen zeigen Schnitt und Farbe, Fotos folgen zum Launch.</p></div>
+    <div class="tg" id="tg"></div>
+  </section>
+
+  <section class="why" aria-labelledby="wT">
+    <h2 class="h-l" id="wT" data-split>Warum auf <em>die Liste.</em></h2>
+    <dl class="facts" data-reveal>
+      <div><dt>24 h</dt><dd class="lbl mute">früher kaufen, bevor der Shop für alle öffnet</dd></div>
+      <div><dt>300</dt><dd class="lbl mute">Stück pro Farbe, danach keine Nachproduktion</dd></div>
+      <div><dt>0 €</dt><dd class="lbl mute">Versand auf deine erste Bestellung</dd></div>
+    </dl>
+    <div class="share" data-reveal>
+      <p>Padel spielt man zu zweit. Schick die Seite an deine Partnerin oder deinen Partner.</p>
+      <button type="button" class="btn" id="copy">Link kopieren</button>
+      <p class="msg" id="copyMsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="fT">
+    <h2 class="h-l" id="fT" data-split>Fragen</h2>
+    <div class="acc" data-reveal>
+      <details open><summary>Wann genau startet der Drop?</summary><p>Am Freitag, 15. Januar 2027, um 18 Uhr deutscher Zeit. Die Warteliste bekommt den Link am Donnerstag, 14. Januar, um 18 Uhr.</p></details>
+      <details><summary>Was kostet die Kollektion?</summary><p>Von 29 € für die Court Socks im 3er-Pack bis 189 € für den Smash Windbreaker. Der Court Hoodie kostet 149 €.</p></details>
+      <details><summary>Welche Größen gibt es?</summary><p>Die meisten Teile in XS bis XXL, unisex geschnitten. Skort und Tank in XS bis XL. Die Größentabelle steht zum Launch im Shop.</p></details>
+      <details><summary>Wohin wird geliefert?</summary><p>Nach Deutschland, Österreich, in die Schweiz und in die EU. Innerhalb Deutschlands in 1–3 Werktagen.</p></details>
+      <details><summary>Kann ich zurückgeben?</summary><p>Ja, innerhalb von 30 Tagen. In Deutschland liegt jedem Paket ein Rücksendeetikett bei.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="big" data-wm></div>
+  <div class="cols">
+    <div><h3>Kontakt</h3><ul><li><span style="color:#bdbdbd">hallo@lob.example</span></li><li><a href="#warteliste">Warteliste</a></li></ul></div>
+    <div><h3>Rechtliches</h3><ul><li><a href="lob-shop.html">Impressum</a></li><li><a href="lob-shop.html">Datenschutz</a></li></ul></div>
+    <div><h3>Prototyp</h3><ul><li><a href="lob-shop.html">Shop-Vorschau ansehen</a></li></ul></div>
+  </div>
+  <div class="legal lbl"><span>© 2026 LOB. Prototyp: Termine, Preise und Texte sind Beispielinhalte.</span></div>
+</footer>
+
+<script>
+/* LOB – gemeinsame Zeichnungen: Wortmarke, technische Flats der Kleidung, Court-Seitenansicht.
+   Wird von index.html (Shop) und drop.html (Pre-Launch) genutzt. */
+window.LOB = (() => {
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* Wortmarke als Pfad, damit sie ohne geladene Schrift immer gleich aussieht.
+     L und B stehen auf der Grundlinie, das O ist um RISE nach oben gesetzt: die drei Buchstaben bilden ein Dreieck,
+     das O ist der Ball am höchsten Punkt des Lobs. */
+  const RISE = 46;
+  const PL = 'M0 0H26V76H86V100H0Z', PB = 'M228 0H274C292 0 302 11 302 25C302 36 296 44 287 48C298 52 304 61 304 74C304 90 292 100 274 100H228Z M254 22H270C276 22 279 25 279 30C279 35 276 38 270 38H254Z M254 59H272C279 59 282 63 282 68C282 74 279 78 272 78H254Z';
+  const PO = 'M146 0H166A50 50 0 0 1 166 100H146A50 50 0 0 1 146 0Z M146 26H166A24 24 0 0 1 166 74H146A24 24 0 0 1 146 26Z';
+  const wordmark = (label = 'LOB') =>
+    `<svg class="wm" viewBox="0 0 304 ${100 + RISE}" role="img" aria-label="${esc(label)}"><g fill="currentColor" fill-rule="evenodd"><g transform="translate(0 ${RISE})"><path class="wl" d="${PL}"/><path class="wb" d="${PB}"/></g><path class="wo" d="${PO}"/></g></svg>`;
+
+  /* Technische Flats (viewBox 0 0 200 220). o = Umriss, d = Nähte/Details vorne,
+     b = Details hinten, s = Kontraststreifen, logo = [x, y, Größe], z = Ausschnitt für die Detailansicht */
+  const pleats = Array.from({ length: 7 }, (_, i) => { const t = (i + 1) / 8; return `M${58 + 84 * t} 50L${32 + 136 * t} 172`; });
+  const ribs = Array.from({ length: 7 }, (_, i) => `M${62 + i * 6} 20V46`);
+  const F = {
+    tee: { o: 'M78 24Q100 42 122 24L158 36L188 76L166 94L148 80L150 200L50 200L52 80L34 94L12 76L42 36Z',
+      d: ['M80 27Q100 50 120 27', 'M16 70L38 88', 'M184 70L162 88', 'M50 191H150', 'M53 32Q50 56 52 80', 'M147 32Q150 56 148 80'],
+      b: ['M80 26Q100 34 120 26', 'M50 191H150', 'M53 32Q50 56 52 80', 'M147 32Q150 56 148 80'], logo: [100, 64, 10], back: [100, 96, 28], z: '60 14 80 72' },
+    hoodie: { o: 'M70 34C66 4 134 4 130 34L162 44L190 172L170 180L150 92L150 192L50 192L50 92L30 180L10 172L38 44Z',
+      d: ['M80 40C80 18 120 18 120 40Q100 56 80 40Z', 'M92 50L90 86', 'M108 50L110 86', 'M66 132H134L144 172H56Z', 'M50 180H150', 'M13 160L33 168', 'M187 160L167 168', 'M64 38L50 92', 'M136 38L150 92'],
+      b: ['M100 6V36', 'M50 180H150', 'M13 160L33 168', 'M187 160L167 168', 'M64 38L50 92', 'M136 38L150 92'], logo: [100, 112, 9], back: [100, 98, 28], z: '62 8 76 80' },
+    crew: { o: 'M80 30Q100 44 120 30L160 42L190 172L170 180L150 92L150 192L50 192L50 92L30 180L10 172L40 42Z',
+      d: ['M78 33Q100 52 122 33', 'M50 180H150', 'M13 160L33 168', 'M187 160L167 168', 'M62 37L50 92', 'M138 37L150 92'],
+      b: ['M80 32Q100 38 120 32', 'M50 180H150', 'M62 37L50 92', 'M138 37L150 92'], logo: [100, 74, 10], back: [100, 96, 28], z: '60 18 80 72' },
+    jacket: { o: 'M78 20H122L124 34L160 44L190 172L170 180L150 92L150 194L50 194L50 92L30 180L10 172L40 44L76 34Z',
+      d: ['M76 34Q100 42 124 34', 'M100 22V194', 'M97 44H103V56H97Z', 'M112 74L138 70', 'M50 184H150', 'M13 160L33 168', 'M187 160L167 168', 'M64 40L50 92', 'M136 40L150 92'],
+      b: ['M44 64Q100 74 156 64', 'M50 184H150', 'M64 40L50 92', 'M136 40L150 92'], logo: [72, 74, 8], back: [100, 104, 28], z: '70 16 76 70' },
+    polo: { o: 'M78 24Q100 34 122 24L158 36L184 72L164 88L148 76L150 200L50 200L52 76L36 88L16 72L42 36Z',
+      d: ['M80 22L68 42L97 52', 'M120 22L132 42L103 52', 'M96 40V84H104V40', 'M98 58A2 2 0 1 0 102 58A2 2 0 1 0 98 58', 'M98 72A2 2 0 1 0 102 72A2 2 0 1 0 98 72', 'M20 66L39 82', 'M180 66L161 82', 'M50 190H150'],
+      b: ['M80 24Q100 30 120 24', 'M76 22L70 34Q100 42 130 34L124 22', 'M50 190H150'], logo: [128, 70, 8], back: [100, 100, 24], z: '62 14 76 80' },
+    tank: { o: 'M74 22H90Q100 46 110 22H126Q130 60 152 82L150 200H50L48 82Q70 60 74 22Z',
+      d: ['M88 26Q100 52 112 26', 'M78 24Q74 62 54 84', 'M122 24Q126 62 146 84', 'M50 191H150'],
+      b: ['M88 24Q100 34 112 24', 'M78 24Q74 62 54 84', 'M122 24Q126 62 146 84', 'M50 191H150'], logo: [100, 84, 9], back: [100, 104, 24], z: '62 16 76 80' },
+    shorts: { o: 'M48 36H152L160 168L106 176L100 98L94 176L40 168Z',
+      d: ['M47 52H153', 'M96 52L92 74', 'M104 52L108 74', 'M100 52V98', 'M60 52Q66 74 46 92', 'M140 52Q134 74 154 92', 'M41 160L95 168', 'M159 160L105 168'],
+      b: ['M47 52H153', 'M100 52V98', 'M114 66H144V94H114Z', 'M114 72H144', 'M41 160L95 168', 'M159 160L105 168'], logo: [66, 150, 8], z: '96 50 66 60' },
+    skirt: { o: 'M60 34H140L142 50L168 172H32L58 50Z',
+      d: ['M58 50H142', ...pleats, 'M33 164H167'], b: ['M58 50H142', ...pleats, 'M33 164H167'], logo: [118, 44, 7], z: '50 30 90 70' },
+    pant: { o: 'M56 20H144L154 202L108 206L100 72L92 206L46 202Z',
+      d: ['M57 34H143', 'M96 34L93 54', 'M104 34L107 54', 'M100 34V72', 'M62 38Q72 62 56 82', 'M138 38Q128 62 144 82', 'M47 192L92 196', 'M153 192L108 196'],
+      b: ['M57 34H143', 'M100 34V72', 'M66 50H90V64H66Z', 'M47 192L92 196', 'M153 192L108 196'], s: ['M61 36L52 200', 'M139 36L148 200'], logo: [70, 180, 7], z: '40 20 80 70' },
+    cap: { o: 'M24 150C24 74 80 54 108 62C138 70 156 102 154 150Z M138 142C160 138 184 146 184 158C184 166 158 166 128 160Z',
+      d: ['M92 60C84 90 84 120 88 150', 'M58 68C52 100 54 130 56 150', 'M96 60A4 4 0 1 0 104 60A4 4 0 1 0 96 60', 'M140 152C160 150 176 154 180 158', 'M24 142H154'],
+      b: ['M92 60C84 90 84 120 88 150', 'M58 68C52 100 54 130 56 150', 'M96 60A4 4 0 1 0 104 60A4 4 0 1 0 96 60', 'M24 136H60', 'M30 128H52'], logo: [124, 116, 12], z: '90 60 100 80' },
+    socks: { o: 'M56 20H104V132C104 148 120 158 140 164C160 170 162 198 140 200H80C62 200 56 186 56 170Z',
+      d: ['M56 46H104', ...ribs, 'M56 158C70 158 78 176 76 200', 'M140 164C128 172 126 190 132 200'], b: ['M56 46H104', ...ribs, 'M56 158C70 158 78 176 76 200'],
+      s: ['M56 56H104', 'M56 64H104'], logo: [80, 104, 10], z: '50 14 70 60' },
+    bag: { o: 'M40 78H160L166 200H34Z M70 78C70 26 130 26 130 78H122C122 36 78 36 78 78Z',
+      d: ['M39 90H161', 'M60 120H140L142 176H58Z'], b: ['M39 90H161', 'M52 106H148', 'M56 102V110'], logo: [100, 152, 14], back: [100, 150, 20], z: '40 60 90 70' }
+  };
+
+  const lum = hex => { const n = parseInt(hex.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+
+  /* view: 'front' | 'back' | 'detail' */
+  const flat = (type, hex = '#e9e9e6', view = 'front', label = '') => {
+    const f = F[type] || F.tee, dark = lum(hex) < .2;
+    const line = dark ? 'rgba(255,255,255,.62)' : 'rgba(12,12,14,.74)';
+    const stripe = dark ? '#f4f4f2' : (lum(hex) > .6 ? '#141416' : '#ffffff');
+    const det = view === 'back' ? (f.b || []) : (f.d || []);
+    const lg = view === 'back' ? f.back : f.logo;
+    const vb = view === 'detail' ? f.z : '0 0 200 220';
+    const txt = lg ? `<text x="${lg[0]}" y="${lg[1]}" font-size="${lg[2]}" text-anchor="middle" dominant-baseline="middle" fill="${line}" style="font-weight:800;font-stretch:125%;letter-spacing:-.02em">LOB</text>` : '';
+    return `<svg class="flat" viewBox="${vb}" role="img" aria-label="${esc(label)}"><path d="${f.o}" fill="${hex}"/><path d="${f.o}" fill="url(#lobShade)"/>` +
+      (f.s ? `<g fill="none" stroke="${stripe}" stroke-width="4" stroke-linecap="square">${f.s.map(p => `<path d="${p}"/>`).join('')}</g>` : '') +
+      `<g fill="none" stroke="${line}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">` +
+      det.map(p => `<path d="${p}" vector-effect="non-scaling-stroke"/>`).join('') +
+      `<path d="${f.o}" vector-effect="non-scaling-stroke" stroke-width="1.6"/></g>${txt}</svg>`;
+  };
+
+  /* Einmal pro Seite: gemeinsame Verläufe und Muster (hell auf Blau und dunkel auf Papier) */
+  const defs = () => {
+    if (document.getElementById('lobDefs')) return;
+    document.body.insertAdjacentHTML('afterbegin', `<svg id="lobDefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <linearGradient id="lobShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
+      <pattern id="lobMesh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7M0 0H7" stroke="#fff" stroke-opacity=".22" stroke-width="1"/></pattern>
+      <pattern id="lobMeshInk" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7M0 0H7" stroke="#0f0f0f" stroke-opacity=".12" stroke-width="1"/></pattern>
+      <linearGradient id="lobGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/></linearGradient>
+      <linearGradient id="lobGlassInk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f0f0f" stop-opacity=".07"/><stop offset="1" stop-color="#0f0f0f" stop-opacity=".01"/></linearGradient>
+    </defs></svg>`);
+  };
+
+  /* Seitenansicht eines Padel-Courts (20 m) mit Lob-Flugbahn.
+     opts: t (Ballposition 0..1), past (Bahn bis t durchgezogen), labels [{t, text}], animate, dims (Maßangaben),
+     ink (dunkle Linien für helle Flächen), arcs (weitere Bahnen [[x0,h0],[xc,hc],[x1,h1]], gezeichnet über --draw), noBall */
+  const LOB_ARC = [[1.6, 1.05], [9.4, 15], [17.7, 0]];
+  const court = (svg, opts = {}) => {
+    const [P0, P1, P2] = LOB_ARC;
+    const at = t => [(1 - t) ** 2 * P0[0] + 2 * (1 - t) * t * P1[0] + t * t * P2[0], (1 - t) ** 2 * P0[1] + 2 * (1 - t) * t * P1[1] + t * t * P2[1]];
+    const ink = opts.ink, C = ink ? 'currentColor' : '#fff', mesh = ink ? 'lobMeshInk' : 'lobMesh', glass = ink ? 'lobGlassInk' : 'lobGlass';
+    let ball = opts.t ?? .5, raf = 0;
+    const draw = () => {
+      const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+      const small = W < 520, padB = small ? 34 : 44, padT = 12, top = opts.arcs ? 10.5 : 8.2;
+      const s = Math.min((W - 24) / 21, (H - padB - padT) / top);
+      const ox = (W - 20 * s) / 2, gy = H - padB;
+      const X = m => ox + m * s, Y = m => gy - m * s, r = n => n.toFixed(1);
+      let g = '';
+      const panel = (a, b, h, m) => `<rect x="${r(X(a))}" y="${r(Y(h))}" width="${r((b - a) * s)}" height="${r(h * s)}" fill="url(#${m ? mesh : glass})" stroke="${C}" stroke-opacity=".5" stroke-width="1"/>`;
+      for (const [a, b] of [[0, 2], [18, 20]]) g += panel(a, b, 3, 0) + `<rect x="${r(X(a))}" y="${r(Y(4))}" width="${r(2 * s)}" height="${r(s)}" fill="url(#${mesh})" stroke="${C}" stroke-opacity=".35"/>`;
+      for (const [a, b] of [[2, 4], [16, 18]]) g += panel(a, b, 2, 0) + `<rect x="${r(X(a))}" y="${r(Y(3))}" width="${r(2 * s)}" height="${r(s)}" fill="url(#${mesh})" stroke="${C}" stroke-opacity=".35"/>`;
+      g += `<rect x="${r(X(4))}" y="${r(Y(3))}" width="${r(12 * s)}" height="${r(3 * s)}" fill="url(#${mesh})" opacity=".55"/>`;
+      for (let m = 4; m <= 16; m += 2) g += `<path d="M${r(X(m))} ${r(gy)}V${r(Y(3))}" stroke="${C}" stroke-opacity=".28"/>`;
+      g += `<rect x="${r(X(10) - 1)}" y="${r(Y(.88))}" width="2" height="${r(.88 * s)}" fill="${C}"/><path d="M${r(X(10) - s * .9)} ${r(Y(.9))}H${r(X(10) + s * .9)}" stroke="${C}" stroke-width="2"/>`;
+      g += `<path d="M0 ${r(gy)}H${W}" stroke="${C}" stroke-width="1.5"/>`;
+      const dy = gy + (small ? 18 : 24);
+      g += `<path d="M${r(X(0))} ${r(dy)}H${r(X(20))}M${r(X(0))} ${r(dy - 5)}v10M${r(X(20))} ${r(dy - 5)}v10" stroke="${C}" stroke-opacity=".6"/><text x="${r(X(10))}" y="${r(dy + 1)}" text-anchor="middle" dominant-baseline="middle" class="cl">20 m</text>`;
+      if (!small && opts.dims !== false) g += `<text x="${r(X(.15))}" y="${r(Y(3) - 12)}" class="cl">Glas 3 m</text><text x="${r(X(10) + 10)}" y="${r(Y(.88) - 14)}" class="cl">Netz 88 cm</text><text x="${r(X(19.85))}" y="${r(Y(4) - 12)}" text-anchor="end" class="cl">Gitter 4 m</text>`;
+      for (const [i, [a, c, e]] of (opts.arcs || []).entries())
+        g += `<path class="arc" style="--i:${i}" pathLength="1" d="M${r(X(a[0]))} ${r(Y(a[1]))}Q${r(X(c[0]))} ${r(Y(c[1]))} ${r(X(e[0]))} ${r(Y(e[1]))}" fill="none" stroke="${C}" stroke-width="1.2"/>`;
+      if (!opts.noBall) {
+        const path = `M${r(X(P0[0]))} ${r(Y(P0[1]))}Q${r(X(P1[0]))} ${r(Y(P1[1]))} ${r(X(P2[0]))} ${r(Y(P2[1]))}`;
+        g += `<path d="${path}" fill="none" stroke="${C}" stroke-opacity=".8" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round"/>`;
+        if (opts.past) {
+          const pts = []; for (let i = 0; i <= 40; i++) { const p = at(ball * i / 40); pts.push(`${r(X(p[0]))} ${r(Y(p[1]))}`); }
+          g += `<path d="M${pts.join('L')}" fill="none" stroke="${C}" stroke-width="2.4" stroke-linecap="round"/>`;
+        }
+        const b = at(ball), bx = X(b[0]), by = Y(b[1]), br = Math.max(6, Math.min(11, s * .17));
+        g += `<ellipse cx="${r(bx)}" cy="${r(gy - 1)}" rx="${r(br * 1.4)}" ry="${r(br * .35)}" fill="#000" opacity=".22"/>`;
+        g += `<g transform="translate(${r(bx)} ${r(by)})"><circle r="${r(br)}" fill="var(--ball,#d9f43c)"/><path d="M${r(-br * .7)} ${r(-br * .7)}Q0 0 ${r(-br * .7)} ${r(br * .7)}M${r(br * .7)} ${r(-br * .7)}Q0 0 ${r(br * .7)} ${r(br * .7)}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.3"/></g>`;
+        for (const l of opts.labels || []) {
+          const p = at(l.t), end = l.t > .8, start = l.t < .05;
+          if (small && l.small === false) continue;
+          // Start und Ziel stehen außerhalb des Courts im freien Feld, der laufende Ball trägt sein Label über sich
+          let x = X(p[0]), y = Y(p[1]) - br - 12, a = 'middle';
+          if (start) { x = X(0) - 12; y = Y(p[1]); a = 'end'; }
+          if (end) { if (small) { x = X(20); y = Y(4) - 12; a = 'end'; } else { x = X(20) + 12; y = Y(.5); a = 'start'; } }
+          // Reicht der Platz neben dem Court nicht, steht das Label über der Seitenwand
+          const tw = l.text.length * 7.6;
+          if (start && x - tw < 4) { x = X(0); y = Y(4) - 12; a = 'start'; }
+          if (end && a === 'start' && x + tw > W - 4) { x = X(20); y = Y(4) - 12; a = 'end'; }
+          g += `<text x="${r(x)}" y="${r(y)}" text-anchor="${a}" class="cl ${l.strong ? 'cls' : ''}">${esc(l.text)}</text>`;
+        }
+      }
+      svg.innerHTML = g;
+    };
+    const play = () => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      cancelAnimationFrame(raf);
+      const end = opts.t ?? .5, t0 = performance.now(), dur = 1600;
+      const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - (1 - k) ** 3; ball = end * e; draw(); if (k < 1) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step);
+    };
+    const ro = new ResizeObserver(draw); ro.observe(svg);
+    draw();
+    if (opts.animate) play();
+    return { play, set: t => { opts.t = t; ball = t; draw(); } };
+  };
+  const fmt = n => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n);
+
+  return { esc, wordmark, flat, defs, court, fmt, types: Object.keys(F) };
+})();
+
+</script>
+<script>
+/* LOB Drop 01 "Court Club": Produktdaten (Beispielinhalte).
+   Eigene Fotos: Datei nach assets/img/ legen und den Pfad in photos eintragen,
+   Reihenfolge = Vorderseite, Rückseite, Detail, am Körper. Leere Einträge zeigen den Platzhalter. */
+window.LOB_COLORS = {
+  schwarz: { n: 'Schwarz', h: '#1c1c1e' },
+  black: { n: 'Washed Black', h: '#2a2a2c' },
+  weiss: { n: 'Weiß', h: '#f6f6f3' },
+  blau: { n: 'Court-Blau', h: '#1b3fa6' },
+  grau: { n: 'Nebelgrau', h: '#c9c9c5' },
+  gelb: { n: 'Ball-Gelb', h: '#d9f43c' }
+};
+/* Farbfilter fasst ähnliche Töne zusammen */
+window.LOB_GROUPS = { schwarz: ['schwarz', 'black'], weiss: ['weiss'], blau: ['blau'], grau: ['grau'], gelb: ['gelb'] };
+
+const TOPS = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+window.LOB_PRODUCTS = [
+  { id: 'court-hoodie', name: 'Court Hoodie', line: 'club', type: 'hoodie', price: 149, badge: 'Neu',
+    colors: ['black', 'blau', 'grau'], sizes: TOPS, out: ['XS'], low: { M: 3 },
+    desc: 'Schwerer Hoodie mit doppellagiger Kapuze und großem LOB-Druck auf dem Rücken. Für den Weg zum Court und alles danach.',
+    fit: 'Oversized mit überschnittener Schulter. Nimm deine normale Größe, für einen engeren Sitz eine kleiner.',
+    mat: '420 g/m² Loopback-Baumwolle, 100 % Bio-Baumwolle. Gerippte Bündchen, flache Kordeln.',
+    care: 'Auf links bei 30 °C waschen. Nicht in den Trockner. Druck nicht direkt bügeln.', photos: [] },
+  { id: 'lob-tee', name: 'Lob Heavy Tee', line: 'club', type: 'tee', price: 65, badge: '',
+    colors: ['weiss', 'schwarz', 'blau'], sizes: TOPS, out: [], low: { XL: 2 },
+    desc: 'Das Shirt, mit dem alles anfängt: dichter Jersey, kurzer Kragen, Rückendruck in Ton.',
+    fit: 'Boxy und etwas kürzer. Normale Größe für den lockeren Sitz.',
+    mat: '260 g/m² Single Jersey, 100 % Bio-Baumwolle, vorgewaschen.',
+    care: 'Bei 30 °C waschen, auf links trocknen.', photos: [] },
+  { id: 'glass-short', name: 'Glaswand Short', line: 'court', type: 'shorts', price: 79, badge: 'Neu',
+    colors: ['schwarz', 'weiss', 'blau'], sizes: TOPS, out: [], low: { S: 4 },
+    desc: 'Leichte Court-Short mit Innenslip und Balltasche hinten rechts, groß genug für einen zweiten Ball.',
+    fit: 'Gerader Schnitt, 7 Zoll Beinlänge. Normale Größe.',
+    mat: '86 % recyceltes Polyamid, 14 % Elastan. 4-Way-Stretch, schnelltrocknend, UPF 50+.',
+    care: 'Bei 30 °C waschen, ohne Weichspüler.', photos: [] },
+  { id: 'bandeja-polo', name: 'Bandeja Polo', line: 'court', type: 'polo', price: 95, badge: '',
+    colors: ['weiss', 'blau', 'schwarz'], sizes: TOPS, out: ['XXL'], low: {},
+    desc: 'Technisches Piqué-Polo mit verdeckter Knopfleiste und Belüftung im Rücken.',
+    fit: 'Athletisch, leicht tailliert. Zwischen zwei Größen die größere.',
+    mat: 'Funktions-Piqué aus 92 % recyceltem Polyester, 8 % Elastan. Feuchtigkeitstransport, UPF 50+.',
+    care: 'Bei 30 °C waschen, nicht bügeln.', photos: [] },
+  { id: 'vibora-skort', name: 'Víbora Skort', line: 'court', type: 'skirt', price: 85, badge: '',
+    colors: ['weiss', 'schwarz'], sizes: ['XS', 'S', 'M', 'L', 'XL'], out: [], low: { XS: 2 },
+    desc: 'Plissierter Skort mit integrierter Shorts und Balltasche am Bein.',
+    fit: 'Hoher Bund, normaler Sitz. Normale Größe.',
+    mat: '88 % recyceltes Polyester, 12 % Elastan. Innenshorts aus Mesh-Jersey.',
+    care: 'Bei 30 °C waschen, liegend trocknen, damit die Falten bleiben.', photos: [] },
+  { id: 'club-crew', name: 'Club Crewneck', line: 'club', type: 'crew', price: 135, badge: 'Limitiert',
+    colors: ['gelb', 'grau', 'schwarz'], sizes: TOPS, out: [], low: { L: 3 },
+    desc: 'Crewneck in der Farbe des Balls. 300 Stück pro Farbe, danach nie wieder in Ball-Gelb.',
+    fit: 'Relaxed. Normale Größe.',
+    mat: '400 g/m² gebürsteter Fleece, 100 % Bio-Baumwolle. Stick auf der Brust.',
+    care: 'Auf links bei 30 °C waschen.', photos: [] },
+  { id: 'por-tres-pant', name: 'Por Tres Track Pant', line: 'club', type: 'pant', price: 139, badge: '',
+    colors: ['schwarz', 'blau'], sizes: TOPS, out: [], low: {},
+    desc: 'Track Pant mit Seitenstreifen, Reißverschluss am Saum und Kordelzug.',
+    fit: 'Weites Bein, an den Knöcheln gerafft. Normale Größe.',
+    mat: 'Nylon-Twill, 100 % recyceltes Polyamid, wasserabweisend. Futter aus Mesh.',
+    care: 'Bei 30 °C waschen.', photos: [] },
+  { id: 'chiquita-tank', name: 'Chiquita Tank', line: 'court', type: 'tank', price: 55, badge: '',
+    colors: ['weiss', 'schwarz'], sizes: ['XS', 'S', 'M', 'L', 'XL'], out: [], low: {},
+    desc: 'Ärmelloses Court-Top mit tiefem Armausschnitt für volle Bewegung beim Überkopfball.',
+    fit: 'Gerade und lang. Normale Größe.',
+    mat: '90 % recyceltes Polyester, 10 % Elastan. Schnelltrocknend.',
+    care: 'Bei 30 °C waschen.', photos: [] },
+  { id: 'netz-cap', name: 'Netz Cap', line: 'acc', type: 'cap', price: 49, badge: '',
+    colors: ['schwarz', 'weiss', 'blau'], sizes: ['Einheitsgröße'], out: [], low: {},
+    desc: '5-Panel-Cap mit flachem Schirm und LOB-Stick vorne. Verstellbar über Klickverschluss.',
+    fit: 'Kopfumfang 55 bis 61 cm.',
+    mat: 'Leichter Ripstop aus recyceltem Polyester, Schweißband aus Frottee.',
+    care: 'Von Hand waschen.', photos: [] },
+  { id: 'court-socks', name: 'Court Socks, 3er-Pack', line: 'acc', type: 'socks', price: 29, badge: '',
+    colors: ['weiss', 'schwarz'], sizes: ['35–38', '39–42', '43–46'], out: [], low: {},
+    desc: 'Gepolsterte Sportsocken mit Streifen und verstärkter Ferse für seitliche Stopps.',
+    fit: 'Crew-Länge.',
+    mat: '78 % Bio-Baumwolle, 20 % Polyamid, 2 % Elastan.',
+    care: 'Bei 40 °C waschen.', photos: [] },
+  { id: 'racket-tote', name: 'Racket Tote', line: 'acc', type: 'bag', price: 119, badge: '',
+    colors: ['schwarz', 'grau'], sizes: ['Einheitsgröße'], out: [], low: {},
+    desc: 'Tote mit gepolstertem Fach für zwei Schläger, Außentasche für Bälle und Schlüssel.',
+    fit: '48 × 38 × 14 cm, 24 Liter.',
+    mat: 'Gewachstes Canvas aus Baumwolle, Boden aus recyceltem Nylon.',
+    care: 'Feucht abwischen.', photos: [] },
+  { id: 'smash-windbreaker', name: 'Smash Windbreaker', line: 'club', type: 'jacket', price: 189, badge: 'Limitiert',
+    colors: ['schwarz', 'blau'], sizes: TOPS, out: ['XS'], low: { L: 2 },
+    desc: 'Leichte Jacke mit durchgehendem Reißverschluss, Stehkragen und Brusttasche. Packt sich in die eigene Tasche.',
+    fit: 'Relaxed, Platz für einen Hoodie darunter. Normale Größe.',
+    mat: '100 % recyceltes Polyamid, wasserabweisend (PFC-frei). Futter aus Mesh.',
+    care: 'Bei 30 °C waschen, nicht in den Trockner.', photos: [] }
+];
+
+/* Lookbook: welche Teile in welchem Bild, und was fotografiert werden soll */
+window.LOB_LOOKS = [
+  { ids: ['court-hoodie', 'por-tres-pant'], shot: 'Glaswand im Gegenlicht, später Nachmittag. Spieler lehnt mit dem Schläger am Glas.', src: '' },
+  { ids: ['bandeja-polo', 'glass-short'], shot: 'Bandeja an der Seitenwand, von außen durch das Glas fotografiert.', src: '' },
+  { ids: ['vibora-skort', 'chiquita-tank'], shot: 'Aufschlag von hinten, Ball in der Luft, Linien des Courts sichtbar.', src: '' },
+  { ids: ['club-crew', 'netz-cap'], shot: 'Nach dem Match auf der Bank, Handtuch über der Schulter.', src: '' },
+  { ids: ['smash-windbreaker', 'racket-tote'], shot: 'Auf dem Weg zum Court, Parkdeck, Stadt im Hintergrund.', src: '' },
+  { ids: ['lob-tee', 'court-socks'], shot: 'Clubhaus-Terrasse, Getränke auf dem Tisch, Schläger daneben.', src: '' }
+];
+
+</script>
+<script>
+/* Lenis 1.3.27 – smooth scroll – MIT License – (c) darkroom.engineering – https://github.com/darkroomengineering/lenis */
+(function(){var e=`1.3.27`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.round(this.value)===Math.round(this.to)&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e));var p=class{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:p=.1,infinite:m=!1,orientation:h=`vertical`,gestureOrientation:g=h===`horizontal`?`both`:`vertical`,touchMultiplier:_=1,wheelMultiplier:v=1,autoResize:y=!0,prevent:b,virtualScroll:x,overscroll:S=!0,autoRaf:C=!1,anchors:w=!1,autoToggle:T=!1,allowNestedScroll:E=!1,__experimental__naiveDimensions:D=!1,naiveDimensions:O=D,stopInertiaOnNavigate:k=!1,respectReducedMotion:A=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,h===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),(!t||t===document.documentElement)&&(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:p,infinite:m,gestureOrientation:g,orientation:h,touchMultiplier:_,wheelMultiplier:v,autoResize:y,prevent:b,virtualScroll:x,overscroll:S,autoRaf:C,anchors:w,autoToggle:T,allowNestedScroll:E,naiveDimensions:O,stopInertiaOnNavigate:k,respectReducedMotion:A},this.dimensions=new s(t,n,{autoResize:y}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:_,wheelMultiplier:v}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),this.options.autoRaf&&(this._rafId=requestAnimationFrame(this.raf))}destroy(){this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}if(this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)){this.reset();return}};onPointerDown=e=>{e.button===1&&this.reset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.reset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0;if(o||s)return;let c=r.composedPath();c=c.slice(0,c.indexOf(this.rootElement));let l=this.options.prevent,u=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(c.find(e=>e instanceof HTMLElement&&(typeof l==`function`&&l?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||u===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||u===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n}))))return;if(this.isStopped||this.isLocked){r.cancelable&&r.preventDefault();return}if(!(this.options.syncTouch&&i||this.options.smoothWheel&&a)){this.isScrolling=`native`,this.animate.stop(),r.lenisStopPropagation=!0;return}let d=n;this.options.gestureOrientation===`both`?d=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(d=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&n>0||this.animatedScroll===this.limit&&n<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let f=i&&this.options.syncTouch,p=i&&r.type===`touchend`;p&&(d=Math.sign(d)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+d,{programmatic:!1,...f?{lerp:p?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent){this._preventNextNativeScrollEvent=!1;return}if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.velocity!==0&&(this._resetVelocityTimeout=setTimeout(()=>{this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit()},400))}};reset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}start(){if(this.isStopped){if(this.options.autoToggle){this.rootElement.style.removeProperty(`overflow`);return}this.internalStart()}}internalStart(){this.isStopped&&(this.reset(),this.isStopped=!1,this.emit())}stop(){if(!this.isStopped){if(this.options.autoToggle){this.rootElement.style.setProperty(`overflow`,`clip`);return}this.internalStop()}}internalStop(){this.isStopped||(this.reset(),this.isStopped=!0,this.emit())}raf=e=>{let t=e-(this.time||e);this.time=e,this.animate.advance(t*.001),this.options.autoRaf&&(this._rafId=requestAnimationFrame(this.raf))};scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this.isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);if(m===this.targetScroll){l?.(this),u?.(this);return}if(this.userData=p??{},r){this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.reset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()});return}a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.reset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}})}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)?!0:(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=p,globalThis.Lenis.prototype=p.prototype})();
+
+</script>
+<script>
+/* LOB Motion: Preloader, Smooth-Scroll (Lenis), Wort-Einblendungen, Wortfärbung beim Scrollen und Scroll-Szenen.
+   Alles ist zusätzlich: ohne JavaScript oder mit "Bewegung reduzieren" bleibt jeder Text lesbar. */
+window.LOBM = (() => {
+  const html = document.documentElement, $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+
+  /* Smooth-Scroll wie auf der Referenz; Overlays stoppen ihn */
+  let lenis = null;
+  if (!reduced && window.Lenis) {
+    try { lenis = new Lenis({ autoRaf: true, lerp: .1, smoothWheel: true }); } catch { lenis = null; }
+  }
+  const to = (target, opts = {}) => {
+    const off = opts.offset ?? -72;
+    if (lenis) lenis.scrollTo(target, { offset: off, immediate: !!opts.immediate, duration: 1.4 });
+    else if (typeof target === 'number') scrollTo({ top: target, behavior: opts.immediate || reduced ? 'auto' : 'smooth' });
+    else target.scrollIntoView({ behavior: opts.immediate || reduced ? 'auto' : 'smooth' });
+  };
+  let locks = 0;
+  const lock = on => {
+    locks = Math.max(0, locks + (on ? 1 : -1));
+    if (locks) { lenis?.stop(); document.body.style.overflow = 'hidden'; } else { lenis?.start(); document.body.style.overflow = ''; }
+  };
+
+  /* Text in Wörter teilen: 'w' = maskiert einblenden, 'fw' = beim Scrollen färben */
+  const split = (el, cls) => {
+    let i = 0;
+    const walk = node => {
+      for (const n of [...node.childNodes]) {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          for (const part of n.textContent.split(/(\s+)/)) {
+            if (!part) continue;
+            if (/^\s+$/.test(part)) { frag.append(' '); continue; }
+            const w = document.createElement('span');
+            w.className = cls; w.style.setProperty('--i', i++);
+            if (cls === 'w') { const inner = document.createElement('span'); inner.textContent = part; w.append(inner); } else w.textContent = part;
+            frag.append(w);
+          }
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.matches('.ic')) { n.classList.add(cls); n.style.setProperty('--i', i++); }
+        else if (n.nodeType === 1) walk(n);
+      }
+    };
+    walk(el);
+    return i;
+  };
+
+  /* Szenen: Funktionen, die bei jedem Scroll-Frame mit der Position ihres Elements laufen */
+  const scenes = [];
+  let raf = 0;
+  const tick = () => {
+    raf = 0;
+    const vh = innerHeight;
+    for (const s of scenes) {
+      if (!s.el.isConnected || !s.el.getClientRects().length) continue;
+      const r = s.el.getBoundingClientRect();
+      if (r.bottom < -vh * .5 || r.top > vh * 1.5) { if (!s.out) { s.out = true; s.fn(r, vh, true); } continue; }
+      s.out = false; s.fn(r, vh, false);
+    }
+  };
+  const request = () => { raf ||= requestAnimationFrame(tick); };
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', request);
+  const scene = (el, fn) => { if (el) { scenes.push({ el, fn }); request(); } };
+  const sticky = r => clamp(-r.top / Math.max(1, r.height - innerHeight));
+
+  /* Einblenden beim Erscheinen */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  const reveal = root => {
+    $$('[data-split]:not([data-done])', root).forEach(el => { el.dataset.done = 1; split(el, 'w'); if (el.dataset.split !== 'manual') io.observe(el); });
+    $$('[data-reveal]:not([data-done])', root).forEach(el => { el.dataset.done = 1; io.observe(el); });
+  };
+  const fill = root => $$('[data-fill]:not([data-done])', root).forEach(el => {
+    el.dataset.done = 1;
+    const n = split(el, 'fw'), ws = $$('.fw', el);
+    scene(el, (r, vh) => {
+      const p = clamp((vh * .82 - r.top) / (r.height + vh * .3));
+      const k = Math.round(p * n);
+      ws.forEach((w, i) => w.classList.toggle('on', i < k));
+    });
+  });
+
+  /* Preloader: dunkle Fläche, die drei Buchstaben fügen sich zum Dreieck, dann fährt die Fläche nach oben */
+  const queue = [];
+  let done = false;
+  const finish = () => { if (done) return; done = true; html.classList.remove('pre'); queue.splice(0).forEach(f => f()); request(); };
+  const ready = f => { done ? f() : queue.push(f); };
+  const pre = document.getElementById('pre');
+  if (pre && window.LOB) pre.querySelector('.pre-mark').innerHTML = LOB.wordmark('LOB');
+  if (!pre || reduced || !html.classList.contains('pre')) finish();
+  else {
+    requestAnimationFrame(() => requestAnimationFrame(() => pre.classList.add('go')));
+    const out = () => { pre.classList.add('out'); setTimeout(finish, 850); };
+    const t = setTimeout(out, 1500);
+    pre.addEventListener('click', () => { clearTimeout(t); out(); }, { once: true });
+  }
+
+  const init = (root = document) => { reveal(root); fill(root); };
+  init();
+  return { lenis, to, lock, split, scene, sticky, clamp, ease, ready, reveal: init, reduced, request };
+})();
+
+</script>
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const { esc, flat, wordmark, court, defs } = LOB, M = LOBM;
+  defs();
+  $$('[data-wm]').forEach(el => { el.innerHTML = wordmark('LOB'); });
+
+  /* Termine: Warteliste offen seit 1. Dezember, Drop am Freitag, 15. Januar 2027, 18 Uhr MEZ */
+  const OPEN = new Date('2026-12-01T00:00:00+01:00'), DROP = new Date('2027-01-15T18:00:00+01:00');
+  const frac = () => Math.min(1, Math.max(.03, (Date.now() - OPEN) / (DROP - OPEN)));
+  const fig = court($('#dropCourt'), { t: frac(), past: true, dims: false,
+    labels: [{ t: 0, text: '1. Dez: Liste offen', small: false }, { t: 1, text: '15. Jan: Drop' }, { t: frac(), text: 'Heute', strong: true }] });
+
+  /* Hero: Text steigt weg, der Rahmen öffnet sich zum Court */
+  const hero = $('#top');
+  M.scene(hero, r => hero.style.setProperty('--e', M.ease(M.clamp(M.sticky(r) / .7)).toFixed(4)));
+  M.ready(() => { fig.play(); $$('#dT,.dh-top [data-reveal]').forEach(el => el.classList.add('in')); });
+
+  const pad = n => String(n).padStart(2, '0');
+  let live = false;
+  const tick = () => {
+    const ms = Math.max(0, DROP - Date.now()), s = Math.floor(ms / 1000);
+    $('#cdD').textContent = pad(Math.floor(s / 86400));
+    $('#cdH').textContent = pad(Math.floor(s / 3600) % 24);
+    $('#cdM').textContent = pad(Math.floor(s / 60) % 60);
+    $('#cdS').textContent = pad(s % 60);
+    if (!ms && !live) {
+      live = true;
+      $('#dT').innerHTML = 'Drop 01 ist <em>live.</em>';
+      $('#dSub').innerHTML = 'Der Shop ist offen. <a href="lob-shop.html">Zur Kollektion</a>';
+      fig.set(1);
+    }
+  };
+  tick(); setInterval(tick, 1000);
+  setInterval(() => { if (!live) fig.set(frac()); }, 60000);
+
+  /* Teaser: drei Teile als Zeichnung, der Rest verschlossen */
+  const byId = Object.fromEntries(LOB_PRODUCTS.map(p => [p.id, p]));
+  const T = [['court-hoodie', 'grau', 'Schwere Baumwolle, Rückendruck'], ['glass-short', 'weiss', 'Mit Balltasche hinten'], ['club-crew', 'gelb', 'In der Farbe des Balls']];
+  $('#tg').innerHTML = T.map(([id, c, t], i) => { const p = byId[id]; return `<figure data-reveal style="--d:${i * .08}s"><div class="ph">${flat(p.type, LOB_COLORS[c].h, 'front', `${p.name} in ${LOB_COLORS[c].n}`)}<span class="tag">Drop 01</span></div><figcaption><span class="lbl" style="color:#efeee9">${esc(p.name)}</span><span>${esc(t)}</span></figcaption></figure>`; }).join('') +
+    `<div class="lock" data-reveal style="--d:.24s"><div><b>+9</b><span class="lbl">weitere Teile am 15. Januar</span></div></div>`;
+  M.reveal($('#tg'));
+
+  /* Warteliste: Prototyp, nur lokal gemerkt */
+  const KEY = 'lob-wl-v1', form = $('#wlForm'), SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+  let size = '';
+  const blank = () => {
+    size = '';
+    form.innerHTML = `<div class="field"><label class="sr" for="wlMail">E-Mail-Adresse</label><input id="wlMail" type="email" placeholder="E-Mail-Adresse" autocomplete="email" required></div>
+      <div class="cg"><span class="lbl mute" id="wlSizeL">Deine Größe, optional</span><div class="opts" role="group" aria-labelledby="wlSizeL" id="wlSize">${SIZES.map(s => `<button type="button" class="opt" data-s="${s}" aria-pressed="false">${s}</button>`).join('')}</div></div>
+      <label class="check" for="wlOk"><input id="wlOk" type="checkbox"> <span>Ich möchte per E-Mail über den Drop informiert werden und kann mich jederzeit abmelden.</span></label>
+      <button class="btn dark full" type="submit">Auf die Liste</button>
+      <p class="msg" id="wlMsg" aria-live="polite"></p>`;
+  };
+  const done = (mail, sz) => {
+    form.innerHTML = `<div class="ok"><p class="lbl mute">Bestätigt</p><h3>Du stehst <em>auf der Liste.</em></h3><p>Am Donnerstag, 14. Januar, um 18 Uhr kommt der Link an <b>${esc(mail)}</b>${sz ? `. Wir merken uns Größe ${esc(sz)}` : ''}.</p><p class="mute">Prototyp: Die Adresse wird noch nicht gespeichert. Im Live-Betrieb kommt hier eine Bestätigungsmail (Double-Opt-in).</p><button type="button" class="linkbtn lbl" id="wlReset">Andere Adresse eintragen</button></div>`;
+  };
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
+  const prev = read();
+  if (prev && prev.mail) done(prev.mail, prev.size); else blank();
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const mail = $('#wlMail').value.trim(), m = $('#wlMsg');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { m.textContent = 'Bitte gib eine gültige E-Mail-Adresse ein.'; $('#wlMail').focus(); return; }
+    if (!$('#wlOk').checked) { m.textContent = 'Bitte bestätige, dass wir dir schreiben dürfen.'; return; }
+    try { localStorage.setItem(KEY, JSON.stringify({ mail, size })); } catch { /* ohne Speicher */ }
+    done(mail, size);
+  });
+  form.addEventListener('click', e => {
+    const b = e.target.closest('[data-s]');
+    if (b) { size = size === b.dataset.s ? '' : b.dataset.s; $$('#wlSize .opt').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === size)); return; }
+    if (e.target.id !== 'wlReset') return;
+    try { localStorage.removeItem(KEY); } catch { /* ohne Speicher */ }
+    blank(); $('#wlMail').focus();
+  });
+
+  $('#copy').addEventListener('click', async () => {
+    const m = $('#copyMsg');
+    try { await navigator.clipboard.writeText(location.href.split('#')[0]); m.textContent = 'Link kopiert.'; }
+    catch { m.textContent = 'Kopieren ging nicht. Bitte den Link aus der Adresszeile teilen.'; }
+  });
+
+  /* Sprunglinks weich scrollen, Warteliste mit Fokus auf dem Feld */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute('href').slice(1), t = document.getElementById(id); if (!t) return;
+    e.preventDefault();
+    M.to(id === 'top' ? 0 : t, { offset: id === 'top' ? 0 : -40 });
+    if (id === 'warteliste') setTimeout(() => $('#wlMail')?.focus({ preventScroll: true }), 900);
+  });
+}
+</script>
+</body>
+</html>

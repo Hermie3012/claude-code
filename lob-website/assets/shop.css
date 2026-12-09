@@ -17,6 +17,7 @@
 .hero-sub{font-size:18px;color:rgba(255,255,255,.86)}
 .hero-copy .lbl{color:rgba(255,255,255,.66)}
 @media(max-width:700px){.hero{--ct0:36%;--cs0:4%;--s0:.86}.hero-court{top:14vh;height:48vh}.hero-note{display:none}}
+@media(max-height:760px) and (min-width:701px){.hero{--ct0:38%}.hero-wm{top:max(72px,12vh);height:min(21vh,42vw)}.hero-court{top:12vh;height:46vh}.hero-copy{gap:10px}.hero-copy h1{font-size:clamp(34px,3.6vw,52px)}}
 
 /* Statement: Wörter färben sich beim Scrollen */
 .state{padding:clamp(120px,26vh,260px) var(--pad);background:var(--paper)}
