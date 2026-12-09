@@ -4,137 +4,163 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LOB Padel Shop</title>
-<meta name="claude:search" content="Shop-Prototyp einer Luxury-Streetwear-Marke für Padel namens LOB. Man stöbert durch die Kollektion Drop 01 mit Filtern nach Linie, Farbe und Preis, öffnet Produktseiten mit Farben, Größen und Größentabelle und legt Teile in die Bag. Weiß und Schwarz mit Court-Blau, eine technische Zeichnung des Padel-Courts mit Lob-Flugbahn und Tech-Pack-Zeichnungen als Bildplatzhalter. Ähnlich einem Modelabel-Onlineshop oder E-Commerce-Template.">
+<meta name="claude:search" content="Shop-Prototyp einer Luxus-Padel-Modemarke namens LOB mit ruhigem Editorial-Look: warmes Off-White, leichte Serifenschrift, kleine Versal-Labels und Scroll-Animationen. Ein Preloader setzt die Wortmarke zusammen, ein Court-Bild öffnet sich beim Scrollen, Sätze färben sich Wort für Wort, eine Tagesuhr zeigt Outfits vom Match bis zum Club-Abend. Kollektion mit Filtern, Produktseiten, Konfigurator, Bag und Lookbook. Ähnlich einer Premium-E-Commerce- oder Brand-Landingpage.">
 <meta name="description" content="LOB: Kleidung für Padel und alles danach. Drop 01 Court Club, zwölf Teile, genäht in Portugal.">
+<script>document.documentElement.classList.add('js','pre');setTimeout(function(){document.documentElement.classList.remove('pre')},4000)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Zalando+Sans:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/shop.css">
 </head>
 <body>
+<div id="pre" aria-hidden="true"><div class="pre-mark"></div></div>
 <a class="skip" href="#kollektion">Zur Kollektion springen</a>
-<div class="ann"><span>Kostenloser Versand ab 120 € in Deutschland</span><span>30 Tage Rückgabe</span></div>
 
 <header class="hd" id="hd">
-  <div class="hd-in">
-    <button class="ib menu-btn" id="menuBtn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-    <nav class="nav" aria-label="Hauptnavigation">
-      <a href="#kollektion" data-line="all">Kollektion</a>
-      <a href="#kollektion" data-line="court">Court</a>
-      <a href="#kollektion" data-line="club">Club</a>
-      <a href="#lookbook">Lookbook</a>
-      <a href="#story">Story</a>
-    </nav>
-    <a class="logo" href="#top" aria-label="LOB, zur Startseite" data-wm></a>
-    <div class="tools">
-      <button class="ib" id="searchBtn" aria-label="Suche öffnen" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
-      <button class="bagbtn" id="bagBtn" aria-label="Bag öffnen" aria-controls="bag"><span class="bl">Bag</span><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="bagCount">0</span></button>
-    </div>
+  <div class="l">
+    <button class="pill" id="menuBtn" aria-expanded="false" aria-controls="menu"><span id="menuL">Menü</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+    <a class="pill hide-s" href="#kollektion" data-line="all">Shop</a>
   </div>
-  <div class="search" id="search" hidden>
-    <div class="wrap">
-      <label class="sr" for="q">Produkte suchen</label>
-      <input id="q" type="search" placeholder="Hoodie, Short, Court-Blau …" autocomplete="off">
-      <p class="mute shint" id="shint">Beliebt in Drop 01</p>
-      <div id="sres" class="sres"></div>
-    </div>
+  <a class="pill logo" href="#top" aria-label="LOB, zur Startseite" data-wm></a>
+  <div class="r">
+    <button class="pill" id="searchBtn" aria-expanded="false" aria-controls="search">Suche</button>
+    <button class="pill" id="bagBtn" aria-controls="bag"><span>Bag (<span id="bagCount">0</span>)</span></button>
   </div>
-  <nav class="mnav" id="mnav" hidden aria-label="Menü">
-    <a href="#kollektion" data-line="all">Kollektion</a>
-    <a href="#kollektion" data-line="court">Court</a>
-    <a href="#kollektion" data-line="club">Club</a>
-    <a href="#kollektion" data-line="acc">Accessoires</a>
-    <a href="#lookbook">Lookbook</a>
-    <a href="#story">Story</a>
-  </nav>
 </header>
+
+<nav class="menu" id="menu" hidden aria-label="Menü" data-lenis-prevent>
+  <ul class="menu-big">
+    <li><a href="#kollektion" data-line="all">Kollektion</a></li>
+    <li><a href="#kollektion" data-line="court">Court</a></li>
+    <li><a href="#kollektion" data-line="club">Club</a></li>
+    <li><a href="#kollektion" data-line="acc">Accessoires</a></li>
+    <li><a href="#tag"><em>Ein Tag in LOB</em></a></li>
+    <li><a href="#lookbook">Lookbook</a></li>
+  </ul>
+  <ul class="menu-small lbl">
+    <li><a href="#top" data-guide>Größentabelle</a></li>
+    <li><a href="#top" data-info="versand">Versand und Rückgabe</a></li>
+    <li><a href="#top" data-info="kontakt">Kontakt</a></li>
+    <li><a href="drop.html">Pre-Launch-Seite</a></li>
+  </ul>
+</nav>
+
+<div class="search" id="search" hidden data-lenis-prevent>
+  <label class="sr" for="q">Produkte suchen</label>
+  <input id="q" type="search" placeholder="Hoodie, Short, Court-Blau …" autocomplete="off">
+  <p class="lbl mute shint" id="shint">Beliebt in Drop 01</p>
+  <div id="sres" class="sres"></div>
+</div>
 
 <main>
 <div id="home">
-  <section class="hero" id="top">
-    <div class="hero-top wrap">
-      <div>
-        <p class="kick">Drop 01</p>
-        <h1 class="disp">Court<br>Club</h1>
+  <section class="hero" id="top" aria-label="Drop 01">
+    <div class="stick">
+      <div class="hero-wm" data-wm></div>
+      <div class="hero-media">
+        <svg class="hero-court" id="heroCourt" role="img" aria-label="Seitenansicht eines Padel-Courts: Glaswände, Netz und die Flugbahn eines Lobs."></svg>
+        <span class="hero-note lbl">Platzhalter: Kampagnenfilm folgt</span>
       </div>
       <div class="hero-copy">
-        <p>Zwölf Teile für Padel und alles danach. Technische Stoffe für den Court, schwere Baumwolle für den Club, genäht in Portugal.</p>
-        <div class="ctas"><a class="btn on-court" href="#kollektion" data-line="all">Kollektion ansehen</a><a class="btn on-court ghost" href="#lookbook">Lookbook</a></div>
+        <h1 class="h-xl" id="heroT" data-split="manual"><em>Gemacht für den Court.</em></h1>
+        <p class="hero-sub" data-reveal>Drop 01: zwölf Teile für Padel und alles danach.</p>
+        <a class="btn light" href="#kollektion" data-line="all" data-reveal style="--d:.15s">Drop 01 ansehen</a>
+        <p class="lbl" data-reveal style="--d:.25s">Versand frei ab 120 €</p>
       </div>
     </div>
-    <div class="hero-fig"><svg id="heroCourt" role="img" aria-label="Seitenansicht eines Padel-Courts: Glaswände, Netz und die Flugbahn eines Lobs. Antippen spielt den Lob erneut."></svg></div>
   </section>
 
-  <section class="band lines" aria-label="Linien">
-    <div class="wrap">
-      <a class="tile court" href="#kollektion" data-line="court">
-        <div class="tx"><h2 class="disp">Court</h2><div><p>Für das Spiel. 4-Way-Stretch, schnelltrocknend, mit Balltasche.</p><span class="go">4 Teile ansehen</span></div></div>
-        <div class="art" id="artCourt"></div>
-      </a>
-      <a class="tile club" href="#kollektion" data-line="club">
-        <div class="tx"><h2 class="disp">Club</h2><div><p>Für danach. Schwere Bio-Baumwolle, weite Schnitte, Rückendruck.</p><span class="go">5 Teile ansehen</span></div></div>
-        <div class="art" id="artClub"></div>
-      </a>
+  <section class="state" aria-label="Über LOB">
+    <p class="big" data-fill>LOB macht Kleidung für Padel <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#d9f43c"/><path d="M5.5 5.5Q12 12 5.5 18.5M18.5 5.5Q12 12 18.5 18.5" fill="none" stroke="#fff" stroke-width="1.4"/></svg></span> die auf dem Court arbeitet und danach in der Stadt besteht. Technische Stoffe, schwere <a class="ul" href="#story">Baumwolle</a>, genäht in Porto, ohne Kompromisse bei <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 4 4 7l2 3 2-1v11h8V9l2 1 2-3-4-3q-2 2-4 2T8 4z"/></svg></span> <a class="ul" href="#kollektion" data-line="all">Schnitt</a> oder Haltung.</p>
+  </section>
+
+  <section class="day" id="tag" aria-labelledby="dayT">
+    <div class="stick">
+      <div class="day-head"><p class="lbl">Ein Tag in LOB</p><h2 class="h-m" id="dayT">Vom ersten Aufschlag bis zum Club-Abend.</h2></div>
+      <div class="dial"><svg id="dialSvg" viewBox="-260 -260 520 520" aria-hidden="true"></svg><div class="dial-c" id="dialC" aria-live="polite"></div></div>
+      <p class="lbl day-hint">Weiterscrollen, der Tag läuft mit</p>
     </div>
   </section>
 
-  <section class="band shop" id="kollektion" aria-labelledby="kollT">
+  <section class="build" aria-labelledby="buildT">
+    <h2 class="h-l" id="buildT" data-split>Gebaut für das Spiel. <em>Getragen danach.</em></h2>
+    <p class="build-sub" data-reveal>Technische Stoffe für den Court, schwere Baumwolle für den Club.</p>
+    <p class="lbl mute" data-reveal>4-Way-Stretch · UPF 50+ · Balltasche</p>
+    <div class="build-fig" id="buildFig"></div>
+    <div class="cfg" id="cfg" data-reveal></div>
+  </section>
+
+  <section class="shop" id="kollektion" aria-labelledby="kollT">
     <div class="wrap">
-      <div class="gh"><h2 id="kollT">Drop 01: Court Club</h2><p class="mute" id="count" aria-live="polite">12 Teile</p></div>
-      <div class="filters">
-        <div class="chips" role="group" aria-label="Linie">
-          <button class="chip" data-f="all" aria-pressed="true">Alle <span class="n" data-n="all"></span></button>
-          <button class="chip" data-f="court" aria-pressed="false">Court <span class="n" data-n="court"></span></button>
-          <button class="chip" data-f="club" aria-pressed="false">Club <span class="n" data-n="club"></span></button>
-          <button class="chip" data-f="acc" aria-pressed="false">Accessoires <span class="n" data-n="acc"></span></button>
-        </div>
-        <div class="fr">
+      <div class="gh">
+        <div><h2 class="h-l" id="kollT">Drop 01</h2><p class="lbl mute" id="count" aria-live="polite">12 Teile</p></div>
+        <div class="filters">
+          <div class="chips" role="group" aria-label="Linie">
+            <button class="chip lbl" data-f="all" aria-pressed="true">Alle</button>
+            <button class="chip lbl" data-f="court" aria-pressed="false">Court</button>
+            <button class="chip lbl" data-f="club" aria-pressed="false">Club</button>
+            <button class="chip lbl" data-f="acc" aria-pressed="false">Accessoires</button>
+          </div>
           <div class="sws" role="group" aria-label="Farbe" id="colorF"></div>
-          <label class="sort"><span class="sr">Sortieren</span>
-            <select id="sort"><option value="rec">Empfohlen</option><option value="asc">Preis: niedrig</option><option value="desc">Preis: hoch</option></select>
-          </label>
+          <label class="sort"><span class="sr">Sortieren</span><select id="sort" class="lbl"><option value="rec">Empfohlen</option><option value="asc">Preis: niedrig</option><option value="desc">Preis: hoch</option></select></label>
         </div>
       </div>
       <div class="grid" id="grid"></div>
-      <p class="mute small proto-line">Die Bildflächen sind Platzhalter für eure Fotos. Die Zeichnungen zeigen Schnitt und Farbe, der Hinweis darunter beschreibt das geplante Foto.</p>
+      <p class="lbl mute proto-line">Bildflächen sind Platzhalter für eure Fotos. Die Zeichnungen zeigen Schnitt und Farbe, beim Darüberfahren die Rückseite.</p>
+    </div>
+  </section>
+
+  <section class="story" id="story" aria-labelledby="storyT">
+    <div class="arcs-fig"><svg id="arcs" role="img" aria-label="Viele Lob-Flugbahnen über einem Padel-Court, die sich beim Scrollen zeichnen."></svg></div>
+    <h2 class="h-l" id="storyT" data-split>Jeder Lob ist <em>anders.</em></h2>
+    <p class="lbl mute" data-reveal>Höhe · Tiefe · Timing</p>
+    <p class="story-p" data-reveal>Wir testen jeden Schnitt in echten Matches: Overhead, Bandeja, Víbora. Was beim Strecken hochrutscht oder an der Glaswand scheuert, kommt nicht in den Drop. Zugeschnitten und genäht wird in einer kleinen Familienmanufaktur in Porto.</p>
+    <dl class="facts" data-reveal>
+      <div><dt>Porto</dt><dd class="lbl mute">Zuschnitt und Naht</dd></div>
+      <div><dt>420 g/m²</dt><dd class="lbl mute">Loopback im Hoodie</dd></div>
+      <div><dt>UPF 50+</dt><dd class="lbl mute">Alle Court-Teile</dd></div>
+      <div><dt>300</dt><dd class="lbl mute">Stück pro Farbe</dd></div>
+    </dl>
+  </section>
+
+  <section class="lines" aria-labelledby="linesT">
+    <div class="lines-in">
+      <div class="ls-nav">
+        <p class="lbl mute" id="linesT">Was dich erwartet</p>
+        <ol class="ls-list" id="lsList">
+          <li data-k="0" class="on"><h3><a href="#kollektion" data-line="court">Court</a></h3><p>Für das Spiel. Stretch, schnelltrocknend, mit Balltasche. Vier Teile.</p></li>
+          <li data-k="1"><h3><a href="#kollektion" data-line="club">Club</a></h3><p>Für danach. Schwere Bio-Baumwolle, weite Schnitte, Rückendruck. Fünf Teile.</p></li>
+          <li data-k="2"><h3><a href="#kollektion" data-line="acc">Accessoires</a></h3><p>Für den Weg. Cap, Socken und eine Tote für zwei Schläger.</p></li>
+        </ol>
+      </div>
+      <div class="ls-media" id="lsMedia"></div>
+    </div>
+  </section>
+
+  <section class="hsec" id="details" aria-labelledby="hsT">
+    <div class="stick">
+      <div class="hs-head"><h2 class="h-l" id="hsT" data-split>Weniger Sportkleidung. <em>Mehr Haltung.</em></h2><p data-reveal>Die Details, die man erst auf dem Court bemerkt.</p></div>
+      <div class="htrack" id="htrack"></div>
     </div>
   </section>
 
   <section class="look" id="lookbook" aria-labelledby="lookT">
-    <div class="wrap lh">
-      <div><h2 id="lookT">Lookbook Drop 01</h2><p>Sechs Looks zwischen Glaswand und Stadt. Jede Fläche beschreibt das geplante Kampagnenfoto.</p></div>
-      <div class="arrows"><button id="lkPrev" aria-label="Vorheriger Look"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button id="lkNext" aria-label="Nächster Look"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="lh">
+      <div><h2 class="h-l" id="lookT" data-split>Lookbook</h2><p class="lbl mute">Sechs Looks zwischen Glaswand und Stadt</p></div>
+      <div class="arrows"><button class="pill" id="lkPrev" aria-label="Vorheriger Look">←</button><button class="pill" id="lkNext" aria-label="Nächster Look">→</button></div>
     </div>
-    <div class="lscroll" id="looks" tabindex="0" aria-label="Looks, mit Pfeiltasten blättern"></div>
+    <div class="lscroll" id="looks" tabindex="0" aria-label="Looks, mit Pfeiltasten blättern" data-lenis-prevent-horizontal></div>
   </section>
 
-  <section class="band story" id="story" aria-labelledby="storyT">
-    <div class="wrap story-in">
-      <div class="ph story-ph" id="storyPh"></div>
-      <div>
-        <h2 id="storyT">Der Lob gewinnt Zeit.</h2>
-        <p>Im Padel ist der Lob kein Notschlag. Er schickt die Gegner vom Netz zurück an die Glaswand und gibt dir die Zeit, selbst nach vorne zu gehen.</p>
-        <p>So bauen wir Kleidung: wenige Teile pro Drop, schwere Stoffe, Schnitte, die beim Überkopfball nicht hochrutschen und danach in der Stadt nicht nach Sport aussehen. Jedes Teil wird in einer kleinen Familienmanufaktur in Porto zugeschnitten und genäht.</p>
-        <dl class="facts">
-          <div><dt>Porto</dt><dd>Zuschnitt und Naht in Portugal</dd></div>
-          <div><dt>420 g/m²</dt><dd>Loopback-Baumwolle im Court Hoodie</dd></div>
-          <div><dt>UPF 50+</dt><dd>Alle Court-Teile, recyceltes Polyamid</dd></div>
-          <div><dt>300</dt><dd>Stück pro Farbe in der Erstauflage</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="band club" id="club" aria-labelledby="clubT">
-    <div class="wrap">
-      <div><h2 id="clubT">Drop 02 zuerst sehen</h2><p>Neue Teile, Restocks und Club-Abende auf dem Court. Höchstens zwei Mails im Monat.</p></div>
-      <form id="nl" novalidate>
-        <div class="field"><label class="sr" for="nlMail">E-Mail-Adresse</label><input id="nlMail" type="email" placeholder="E-Mail-Adresse" autocomplete="email" required><button class="btn on-court" type="submit">Anmelden</button></div>
-        <label class="check" for="nlOk"><input id="nlOk" type="checkbox"> <span>Ich möchte den LOB-Newsletter erhalten und kann mich jederzeit abmelden. Hinweise in der Datenschutzerklärung.</span></label>
-        <p class="msg" id="nlMsg" aria-live="polite"></p>
-      </form>
-    </div>
+  <section class="club" id="club" aria-labelledby="clubT">
+    <h2 class="h-l" id="clubT" data-split>Drop 02 <em>zuerst sehen.</em></h2>
+    <p data-reveal>Neue Teile, Restocks und Club-Abende auf dem Court. Höchstens zwei Mails im Monat.</p>
+    <form id="nl" novalidate data-reveal>
+      <div class="field"><label class="sr" for="nlMail">E-Mail-Adresse</label><input id="nlMail" type="email" placeholder="E-Mail-Adresse" autocomplete="email" required><button class="btn dark" type="submit">Anmelden</button></div>
+      <label class="check" for="nlOk"><input id="nlOk" type="checkbox"> <span>Ich möchte den LOB-Newsletter erhalten und kann mich jederzeit abmelden. Hinweise in der Datenschutzerklärung.</span></label>
+      <p class="msg" id="nlMsg" aria-live="polite"></p>
+    </form>
   </section>
 </div>
 
@@ -149,7 +175,7 @@
     <div><h3>Marke</h3><ul><li><a href="#story">Story</a></li><li><a href="#lookbook">Lookbook</a></li><li><a href="drop.html">Pre-Launch-Seite</a></li></ul></div>
     <div><h3>Rechtliches</h3><ul><li><a href="#top" data-info="recht">Impressum</a></li><li><a href="#top" data-info="recht">Datenschutz</a></li><li><a href="#top" data-info="recht">AGB und Widerruf</a></li></ul></div>
   </div>
-  <div class="legal">
+  <div class="legal lbl">
     <span>© 2026 LOB. Prototyp: Produkte, Preise und Texte sind Beispielinhalte.</span>
     <div class="pay" aria-label="Zahlarten"><span>PayPal</span><span>Klarna</span><span>Apple Pay</span><span>Visa</span><span>Mastercard</span></div>
   </div>
@@ -157,18 +183,20 @@
 
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="bag" aria-labelledby="bagT" inert>
-  <div class="dh"><h2 id="bagT">Bag</h2><button class="ib" id="bagClose" aria-label="Bag schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dh"><h2 class="h-m" id="bagT">Bag</h2><button class="pill" id="bagClose">Schließen</button></div>
   <div class="ship" id="ship"></div>
-  <div class="items" id="items"></div>
+  <div class="items" id="items" data-lenis-prevent></div>
   <div class="df" id="df"></div>
 </aside>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT">
-  <div class="mbox"><div class="mh"><h2 id="mT"></h2><button class="ib" id="mClose" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="mBody"></div></div>
+  <div class="mbox" data-lenis-prevent><div class="mh"><h2 class="h-m" id="mT"></h2><button class="pill" id="mClose">Schließen</button></div><div id="mBody"></div></div>
 </div>
 
 <script src="assets/lob.js"></script>
 <script src="assets/products.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/motion.js"></script>
 <script src="assets/shop.js"></script>
 </body>
 </html>

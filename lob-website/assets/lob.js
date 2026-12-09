@@ -3,9 +3,14 @@
 window.LOB = (() => {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  /* Wortmarke als Pfad, damit sie ohne geladene Schrift immer gleich aussieht */
+  /* Wortmarke als Pfad, damit sie ohne geladene Schrift immer gleich aussieht.
+     L und B stehen auf der Grundlinie, das O ist um RISE nach oben gesetzt: die drei Buchstaben bilden ein Dreieck,
+     das O ist der Ball am höchsten Punkt des Lobs. */
+  const RISE = 46;
+  const PL = 'M0 0H26V76H86V100H0Z', PB = 'M228 0H274C292 0 302 11 302 25C302 36 296 44 287 48C298 52 304 61 304 74C304 90 292 100 274 100H228Z M254 22H270C276 22 279 25 279 30C279 35 276 38 270 38H254Z M254 59H272C279 59 282 63 282 68C282 74 279 78 272 78H254Z';
+  const PO = 'M146 0H166A50 50 0 0 1 166 100H146A50 50 0 0 1 146 0Z M146 26H166A24 24 0 0 1 166 74H146A24 24 0 0 1 146 26Z';
   const wordmark = (label = 'LOB') =>
-    `<svg class="wm" viewBox="0 0 304 100" role="img" aria-label="${esc(label)}"><path fill="currentColor" fill-rule="evenodd" d="M0 0H26V76H86V100H0Z M146 0H166A50 50 0 0 1 166 100H146A50 50 0 0 1 146 0Z M146 26H166A24 24 0 0 1 166 74H146A24 24 0 0 1 146 26Z M228 0H274C292 0 302 11 302 25C302 36 296 44 287 48C298 52 304 61 304 74C304 90 292 100 274 100H228Z M254 22H270C276 22 279 25 279 30C279 35 276 38 270 38H254Z M254 59H272C279 59 282 63 282 68C282 74 279 78 272 78H254Z"/></svg>`;
+    `<svg class="wm" viewBox="0 0 304 ${100 + RISE}" role="img" aria-label="${esc(label)}"><g fill="currentColor" fill-rule="evenodd"><g transform="translate(0 ${RISE})"><path class="wl" d="${PL}"/><path class="wb" d="${PB}"/></g><path class="wo" d="${PO}"/></g></svg>`;
 
   /* Technische Flats (viewBox 0 0 200 220). o = Umriss, d = Nähte/Details vorne,
      b = Details hinten, s = Kontraststreifen, logo = [x, y, Größe], z = Ausschnitt für die Detailansicht */
@@ -66,67 +71,76 @@ window.LOB = (() => {
       `<path d="${f.o}" vector-effect="non-scaling-stroke" stroke-width="1.6"/></g>${txt}</svg>`;
   };
 
-  /* Einmal pro Seite: gemeinsame Verläufe und Muster */
+  /* Einmal pro Seite: gemeinsame Verläufe und Muster (hell auf Blau und dunkel auf Papier) */
   const defs = () => {
     if (document.getElementById('lobDefs')) return;
     document.body.insertAdjacentHTML('afterbegin', `<svg id="lobDefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
       <linearGradient id="lobShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
       <pattern id="lobMesh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7M0 0H7" stroke="#fff" stroke-opacity=".22" stroke-width="1"/></pattern>
+      <pattern id="lobMeshInk" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7M0 0H7" stroke="#0f0f0f" stroke-opacity=".12" stroke-width="1"/></pattern>
       <linearGradient id="lobGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/></linearGradient>
+      <linearGradient id="lobGlassInk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f0f0f" stop-opacity=".07"/><stop offset="1" stop-color="#0f0f0f" stop-opacity=".01"/></linearGradient>
     </defs></svg>`);
   };
 
   /* Seitenansicht eines Padel-Courts (20 m) mit Lob-Flugbahn.
-     opts: { t: Ballposition 0..1 entlang der Bahn, past: Bahn bis t durchgezogen, labels: [{t, text}], animate } */
+     opts: t (Ballposition 0..1), past (Bahn bis t durchgezogen), labels [{t, text}], animate, dims (Maßangaben),
+     ink (dunkle Linien für helle Flächen), arcs (weitere Bahnen [[x0,h0],[xc,hc],[x1,h1]], gezeichnet über --draw), noBall */
+  const LOB_ARC = [[1.6, 1.05], [9.4, 15], [17.7, 0]];
   const court = (svg, opts = {}) => {
-    const P0 = [1.6, 1.05], P1 = [9.4, 15], P2 = [17.7, 0];
+    const [P0, P1, P2] = LOB_ARC;
     const at = t => [(1 - t) ** 2 * P0[0] + 2 * (1 - t) * t * P1[0] + t * t * P2[0], (1 - t) ** 2 * P0[1] + 2 * (1 - t) * t * P1[1] + t * t * P2[1]];
+    const ink = opts.ink, C = ink ? 'currentColor' : '#fff', mesh = ink ? 'lobMeshInk' : 'lobMesh', glass = ink ? 'lobGlassInk' : 'lobGlass';
     let ball = opts.t ?? .5, raf = 0;
     const draw = () => {
       const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
-      const small = W < 520, padB = small ? 34 : 44, padT = 12;
-      const s = Math.min((W - 24) / 21, (H - padB - padT) / 8.2);
+      const small = W < 520, padB = small ? 34 : 44, padT = 12, top = opts.arcs ? 10.5 : 8.2;
+      const s = Math.min((W - 24) / 21, (H - padB - padT) / top);
       const ox = (W - 20 * s) / 2, gy = H - padB;
       const X = m => ox + m * s, Y = m => gy - m * s, r = n => n.toFixed(1);
       let g = '';
-      // Seitenwände: Glas 3 m / 2 m, darüber Gitter
-      const panel = (a, b, h, mesh) => `<rect x="${r(X(a))}" y="${r(Y(h))}" width="${r((b - a) * s)}" height="${r(h * s)}" fill="url(#${mesh ? 'lobMesh' : 'lobGlass'})" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>`;
-      for (const [a, b] of [[0, 2], [18, 20]]) g += panel(a, b, 3, 0) + `<rect x="${r(X(a))}" y="${r(Y(4))}" width="${r(2 * s)}" height="${r(s)}" fill="url(#lobMesh)" stroke="#fff" stroke-opacity=".35"/>`;
-      for (const [a, b] of [[2, 4], [16, 18]]) g += panel(a, b, 2, 0) + `<rect x="${r(X(a))}" y="${r(Y(3))}" width="${r(2 * s)}" height="${r(s)}" fill="url(#lobMesh)" stroke="#fff" stroke-opacity=".35"/>`;
-      g += `<rect x="${r(X(4))}" y="${r(Y(3))}" width="${r(12 * s)}" height="${r(3 * s)}" fill="url(#lobMesh)" opacity=".55"/>`;
-      for (let m = 4; m <= 16; m += 2) g += `<path d="M${r(X(m))} ${r(gy)}V${r(Y(3))}" stroke="#fff" stroke-opacity=".28"/>`;
-      // Netz
-      g += `<rect x="${r(X(10) - 1)}" y="${r(Y(.88))}" width="2" height="${r(.88 * s)}" fill="#fff"/><path d="M${r(X(10) - s * .9)} ${r(Y(.9))}H${r(X(10) + s * .9)}" stroke="#fff" stroke-width="2"/>`;
-      // Boden + Maßlinie
-      g += `<path d="M0 ${r(gy)}H${W}" stroke="#fff" stroke-width="1.5"/>`;
+      const panel = (a, b, h, m) => `<rect x="${r(X(a))}" y="${r(Y(h))}" width="${r((b - a) * s)}" height="${r(h * s)}" fill="url(#${m ? mesh : glass})" stroke="${C}" stroke-opacity=".5" stroke-width="1"/>`;
+      for (const [a, b] of [[0, 2], [18, 20]]) g += panel(a, b, 3, 0) + `<rect x="${r(X(a))}" y="${r(Y(4))}" width="${r(2 * s)}" height="${r(s)}" fill="url(#${mesh})" stroke="${C}" stroke-opacity=".35"/>`;
+      for (const [a, b] of [[2, 4], [16, 18]]) g += panel(a, b, 2, 0) + `<rect x="${r(X(a))}" y="${r(Y(3))}" width="${r(2 * s)}" height="${r(s)}" fill="url(#${mesh})" stroke="${C}" stroke-opacity=".35"/>`;
+      g += `<rect x="${r(X(4))}" y="${r(Y(3))}" width="${r(12 * s)}" height="${r(3 * s)}" fill="url(#${mesh})" opacity=".55"/>`;
+      for (let m = 4; m <= 16; m += 2) g += `<path d="M${r(X(m))} ${r(gy)}V${r(Y(3))}" stroke="${C}" stroke-opacity=".28"/>`;
+      g += `<rect x="${r(X(10) - 1)}" y="${r(Y(.88))}" width="2" height="${r(.88 * s)}" fill="${C}"/><path d="M${r(X(10) - s * .9)} ${r(Y(.9))}H${r(X(10) + s * .9)}" stroke="${C}" stroke-width="2"/>`;
+      g += `<path d="M0 ${r(gy)}H${W}" stroke="${C}" stroke-width="1.5"/>`;
       const dy = gy + (small ? 18 : 24);
-      g += `<path d="M${r(X(0))} ${r(dy)}H${r(X(20))}M${r(X(0))} ${r(dy - 5)}v10M${r(X(20))} ${r(dy - 5)}v10" stroke="#fff" stroke-opacity=".6"/><text x="${r(X(10))}" y="${r(dy + 1)}" text-anchor="middle" dominant-baseline="middle" class="cl">20 m</text>`;
+      g += `<path d="M${r(X(0))} ${r(dy)}H${r(X(20))}M${r(X(0))} ${r(dy - 5)}v10M${r(X(20))} ${r(dy - 5)}v10" stroke="${C}" stroke-opacity=".6"/><text x="${r(X(10))}" y="${r(dy + 1)}" text-anchor="middle" dominant-baseline="middle" class="cl">20 m</text>`;
       if (!small && opts.dims !== false) g += `<text x="${r(X(.15))}" y="${r(Y(3) - 12)}" class="cl">Glas 3 m</text><text x="${r(X(10) + 10)}" y="${r(Y(.88) - 14)}" class="cl">Netz 88 cm</text><text x="${r(X(19.85))}" y="${r(Y(4) - 12)}" text-anchor="end" class="cl">Gitter 4 m</text>`;
-      // Flugbahn
-      const path = `M${r(X(P0[0]))} ${r(Y(P0[1]))}Q${r(X(P1[0]))} ${r(Y(P1[1]))} ${r(X(P2[0]))} ${r(Y(P2[1]))}`;
-      if (opts.past) {
-        const pts = []; for (let i = 0; i <= 40; i++) { const p = at(ball * i / 40); pts.push(`${r(X(p[0]))} ${r(Y(p[1]))}`); }
-        g += `<path d="${path}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M${pts.join('L')}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`;
-      } else g += `<path d="${path}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round"/>`;
-      // Ball + Schatten
-      const b = at(ball), bx = X(b[0]), by = Y(b[1]), br = Math.max(6, Math.min(11, s * .17));
-      g += `<ellipse cx="${r(bx)}" cy="${r(gy - 1)}" rx="${r(br * 1.4)}" ry="${r(br * .35)}" fill="#000" opacity=".22"/>`;
-      g += `<g transform="translate(${r(bx)} ${r(by)})"><circle r="${r(br)}" fill="var(--ball,#d9f43c)"/><path d="M${r(-br * .7)} ${r(-br * .7)}Q0 0 ${r(-br * .7)} ${r(br * .7)}M${r(br * .7)} ${r(-br * .7)}Q0 0 ${r(br * .7)} ${r(br * .7)}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.3"/></g>`;
-      for (const l of opts.labels || []) {
-        const p = at(l.t), end = l.t > .8, start = l.t < .05;
-        if (small && l.small === false) continue;
-        // Start und Ziel stehen außerhalb des Courts im freien Feld, der laufende Ball trägt sein Label über sich
-        let x = X(p[0]), y = Y(p[1]) - br - 12, a = 'middle';
-        if (start) { x = X(0) - 12; y = Y(p[1]); a = 'end'; }
-        if (end) { if (small) { x = X(20); y = Y(4) - 12; a = 'end'; } else { x = X(20) + 12; y = Y(.5); a = 'start'; } }
-        g += `<text x="${r(x)}" y="${r(y)}" text-anchor="${a}" class="cl ${l.strong ? 'cls' : ''}">${esc(l.text)}</text>`;
+      for (const [i, [a, c, e]] of (opts.arcs || []).entries())
+        g += `<path class="arc" style="--i:${i}" pathLength="1" d="M${r(X(a[0]))} ${r(Y(a[1]))}Q${r(X(c[0]))} ${r(Y(c[1]))} ${r(X(e[0]))} ${r(Y(e[1]))}" fill="none" stroke="${C}" stroke-width="1.2"/>`;
+      if (!opts.noBall) {
+        const path = `M${r(X(P0[0]))} ${r(Y(P0[1]))}Q${r(X(P1[0]))} ${r(Y(P1[1]))} ${r(X(P2[0]))} ${r(Y(P2[1]))}`;
+        g += `<path d="${path}" fill="none" stroke="${C}" stroke-opacity=".8" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round"/>`;
+        if (opts.past) {
+          const pts = []; for (let i = 0; i <= 40; i++) { const p = at(ball * i / 40); pts.push(`${r(X(p[0]))} ${r(Y(p[1]))}`); }
+          g += `<path d="M${pts.join('L')}" fill="none" stroke="${C}" stroke-width="2.4" stroke-linecap="round"/>`;
+        }
+        const b = at(ball), bx = X(b[0]), by = Y(b[1]), br = Math.max(6, Math.min(11, s * .17));
+        g += `<ellipse cx="${r(bx)}" cy="${r(gy - 1)}" rx="${r(br * 1.4)}" ry="${r(br * .35)}" fill="#000" opacity=".22"/>`;
+        g += `<g transform="translate(${r(bx)} ${r(by)})"><circle r="${r(br)}" fill="var(--ball,#d9f43c)"/><path d="M${r(-br * .7)} ${r(-br * .7)}Q0 0 ${r(-br * .7)} ${r(br * .7)}M${r(br * .7)} ${r(-br * .7)}Q0 0 ${r(br * .7)} ${r(br * .7)}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.3"/></g>`;
+        for (const l of opts.labels || []) {
+          const p = at(l.t), end = l.t > .8, start = l.t < .05;
+          if (small && l.small === false) continue;
+          // Start und Ziel stehen außerhalb des Courts im freien Feld, der laufende Ball trägt sein Label über sich
+          let x = X(p[0]), y = Y(p[1]) - br - 12, a = 'middle';
+          if (start) { x = X(0) - 12; y = Y(p[1]); a = 'end'; }
+          if (end) { if (small) { x = X(20); y = Y(4) - 12; a = 'end'; } else { x = X(20) + 12; y = Y(.5); a = 'start'; } }
+          // Reicht der Platz neben dem Court nicht, steht das Label über der Seitenwand
+          const tw = l.text.length * 7.6;
+          if (start && x - tw < 4) { x = X(0); y = Y(4) - 12; a = 'start'; }
+          if (end && a === 'start' && x + tw > W - 4) { x = X(20); y = Y(4) - 12; a = 'end'; }
+          g += `<text x="${r(x)}" y="${r(y)}" text-anchor="${a}" class="cl ${l.strong ? 'cls' : ''}">${esc(l.text)}</text>`;
+        }
       }
       svg.innerHTML = g;
     };
     const play = () => {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       cancelAnimationFrame(raf);
-      const end = opts.t ?? .5, t0 = performance.now(), dur = 1500;
+      const end = opts.t ?? .5, t0 = performance.now(), dur = 1600;
       const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - (1 - k) ** 3; ball = end * e; draw(); if (k < 1) raf = requestAnimationFrame(step); };
       raf = requestAnimationFrame(step);
     };
@@ -135,7 +149,6 @@ window.LOB = (() => {
     if (opts.animate) play();
     return { play, set: t => { opts.t = t; ball = t; draw(); } };
   };
-
   const fmt = n => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n);
 
   return { esc, wordmark, flat, defs, court, fmt, types: Object.keys(F) };

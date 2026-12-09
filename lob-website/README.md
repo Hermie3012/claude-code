@@ -4,13 +4,24 @@ Zwei Seiten, ohne Build-Schritt, reines HTML/CSS/JS:
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | Shop-Prototyp: Startseite, Kollektion mit Filtern (Linie, Farbe, Preis), Produktseiten (`#p-…`), Bag mit Versandschwelle, Suche, Lookbook, Story, Newsletter |
-| `drop.html` | Pre-Launch-Seite: Countdown bis zum Drop, Warteliste, drei Teaser-Teile, FAQ |
+| `index.html` | Shop-Prototyp: Preloader, Court-Hero, Statement, „Ein Tag in LOB“ (Uhr), Konfigurator, Kollektion mit Filtern, Story, Linien, Details, Lookbook, Newsletter, Produktseiten (`#p-…`), Bag, Suche, Menü |
+| `drop.html` | Pre-Launch-Seite: Countdown, Court-Rahmen mit Fortschritts-Ball, Warteliste mit Größenwahl, drei Teaser-Teile, FAQ |
 | `assets/products.js` | **Alle Produkte, Preise, Farben, Größen, Texte, Lookbook-Bilder** – hier wird gepflegt |
 | `assets/lob.js` | Zeichnungen: Wortmarke, technische Flats der Kleidung, Court mit Lob-Flugbahn |
 | `assets/base.css`, `assets/shop.css` | Gestaltung (Farben ganz oben in `base.css` unter `:root`) |
-| `assets/shop.js` | Shop-Logik |
+| `assets/shop.js` | Shop-Logik und Scroll-Szenen der Startseite |
+| `assets/motion.js` | Bewegung: weiches Scrollen, Preloader, Wort-Einblendungen, Wort-für-Wort-Färbung, Sticky-Szenen |
+| `assets/vendor/lenis.min.js` | Lenis 1.3.27 (MIT-Lizenz, siehe `LENIS-LICENSE.txt`) für das weiche Scrollen |
 | `assets/img/` | Ablage für eure Fotos |
+
+## Gestaltung und Bewegung
+
+Der Look orientiert sich am Stil von vonder.ai (ruhiges Off-White, leichte Serifenschrift, kleine Versal-Labels, Pill-Navigation), mit eigenen Inhalten und eigener Marke. Schriften: Newsreader und Zalando Sans (Google Fonts).
+
+- **Wortmarke:** L und B stehen auf der Grundlinie, das O ist nach oben gesetzt. Die drei Buchstaben bilden ein Dreieck, das O ist der Ball am höchsten Punkt des Lobs. Höhe einstellbar über `RISE` in `assets/lob.js`.
+- **Preloader:** L und B steigen auf, das O fällt von oben ein; danach gleitet die Fläche nach oben weg. Klick überspringt.
+- **Scroll-Szenen:** Hero-Rahmen öffnet sich zur Vollfläche, die Uhr läuft von 06 bis 24 Uhr mit wechselnden Outfits, Lob-Bahnen zeichnen sich, Detail-Karten laufen seitlich.
+- **Barrierearm:** Bei „Bewegung reduzieren“ im Betriebssystem entfallen Preloader, weiches Scrollen und Animationen.
 
 ## Lokal ansehen
 

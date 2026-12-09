@@ -4,152 +4,159 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LOB Drop 01</title>
-<meta name="claude:search" content="Pre-Launch-Seite der Padel-Streetwear-Marke LOB für Drop 01 Court Club. Ein Countdown bis zum Launch-Termin, eine Warteliste mit E-Mail und Größe, drei vorab gezeigte Teile, Vorteile für die Liste und häufige Fragen. Court-blauer Hintergrund mit der Zeichnung eines Padel-Courts, auf der der Ball als Fortschrittsanzeige entlang einer Lob-Flugbahn wandert. Ähnlich einer Coming-soon- oder Waitlist-Landingpage.">
+<meta name="claude:search" content="Pre-Launch-Seite der Luxus-Padel-Modemarke LOB für Drop 01 Court Club, im ruhigen Editorial-Look: warmes Off-White, leichte Serifenschrift, kleine Versal-Labels. Ein Preloader setzt die Wortmarke zusammen, darunter ein Countdown bis zum Launch und ein Court-Bild, das sich beim Scrollen öffnet; der Ball auf der Lob-Bahn zeigt, wie viel Zeit schon vergangen ist. Warteliste mit Größenwahl, drei vorab gezeigte Teile, Vorteile und Fragen. Ähnlich einer Coming-soon- oder Waitlist-Landingpage.">
 <meta name="description" content="LOB Drop 01: Court Club erscheint am 15. Januar 2027. Jetzt auf die Warteliste und 24 Stunden früher kaufen.">
+<script>document.documentElement.classList.add('js','pre');setTimeout(function(){document.documentElement.classList.remove('pre')},4000)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Zalando+Sans:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/base.css">
 <style>
-/* Pre-Launch: eine feste Welt in Court-Blau, in hellem und dunklem Theme gleich.
-   Der Ball auf der Lob-Bahn zeigt, wie weit die Zeit bis zum Drop schon gelaufen ist. */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#1b3fa6;--ink:#ffffff;--mute:#c9d3f2;--line:rgba(255,255,255,.22);--court:#1b3fa6;--studio:#16358f;--night:#0b0b0c}
-.btn.light{border-color:#fff;background:#fff;color:var(--court)}
-.btn.light:hover{background:transparent;color:#fff}
-.dtop{max-width:calc(1240px + 2 * max(5vw,16px));margin-inline:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px max(5vw,16px)}
-.dtop .logo{height:28px;display:block}
-.dtop a.tl{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
-.dhero{display:grid;grid-template-rows:auto minmax(240px,1fr);min-height:min(calc(100svh - 72px),900px)}
-.dgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);max-width:calc(1240px + 2 * max(5vw,16px));margin-inline:auto;gap:32px clamp(32px,5vw,80px);align-items:end;width:100%;padding:clamp(8px,2vw,24px) max(5vw,16px) 0}
-.kick{font-size:17px;font-weight:600;margin-bottom:14px}
-.dl h1{font-size:clamp(50px,7.6vw,116px)}
-.sub{font-size:18px;max-width:40ch;margin-top:20px}
-.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;max-width:560px;border-top:1px solid var(--line)}
-.cd div{padding:12px 12px 0 0;border-right:1px solid var(--line);margin-right:12px}
-.cd div:last-child{border-right:0;margin-right:0}
-.cd b{display:block;font-size:clamp(34px,4.4vw,56px);font-weight:800;font-stretch:125%;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.cd span{font-size:14px;color:var(--mute)}
-.wl{color-scheme:light;display:grid;gap:14px;padding:clamp(20px,2.4vw,32px);background:#fff;color:#0a0a0b}
-.wl h2{font-size:clamp(26px,2.6vw,34px)}
-.wl p{font-size:15px;color:#4c4c52}
-.wl .field input{color:#0a0a0b}
-.wl select{width:100%;min-height:50px;padding:0 14px;font-size:16px;border:1.5px solid #0a0a0b;border-radius:0;background:#fff;color:#0a0a0b}
-.wl label.lb{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-.wl .btn{background:#0a0a0b;color:#fff;border-color:#0a0a0b}
-.wl .btn:hover{background:var(--court);border-color:var(--court);color:#fff}
-.wl .msg{color:#0a0a0b}
-.wl .ok h2{margin-bottom:10px}
-.wl .ok p{margin-bottom:12px}
-.wl .row2{display:flex;flex-wrap:wrap;gap:8px}
-.wl .linkbtn{min-height:44px;padding:0;background:none;border:0;cursor:pointer;font-size:15px;text-decoration:underline;text-underline-offset:4px;color:#0a0a0b}
-.dfig{position:relative}
-.dfig svg{position:absolute;inset:0;width:100%;height:100%}
-.cl{fill:#fff;font-size:14px;paint-order:stroke;stroke:var(--court);stroke-width:4px;font-family:var(--f)}
+/* Pre-Launch: dieselbe ruhige Welt wie der Shop. Oben Datum und Countdown, darunter ein Rahmen,
+   der sich beim Scrollen zum Court öffnet. Der Ball auf der Lob-Bahn zeigt, wie viel Zeit bis zum Drop vergangen ist. */
+.cl{fill:#fff;font:500 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:var(--court);stroke-width:4px}
 .cls{font-weight:700}
-.tease{background:var(--night);color:#f2f2f0}
-.th{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:28px}
-.th h2,.why h2,.faq h2{font-size:clamp(32px,4vw,52px)}
-.th p{color:#a9a9ae;max-width:44ch}
-.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.tg figure{margin:0;display:grid;gap:10px;align-content:start}
-.tg figcaption{font-size:15px}
-.tg figcaption b{display:block;font-weight:650}
-.tg figcaption span{color:#a9a9ae}
-.lock{display:grid;place-items:center;text-align:center;aspect-ratio:4/5;border:1.5px dashed #3a3a3f;color:#a9a9ae;padding:16px}
-.lock b{display:block;font-size:clamp(40px,5vw,64px);font-weight:800;font-stretch:125%;letter-spacing:-.03em;color:#fff;line-height:1}
-.why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 64px;align-items:start}
-.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
-.pk li{border-top:1px solid var(--line);padding-top:14px}
-.pk b{display:block;font-size:clamp(36px,4vw,52px);font-weight:800;font-stretch:125%;letter-spacing:-.03em;line-height:1.05;margin-bottom:8px;white-space:nowrap}
-.pk span{color:var(--mute);font-size:15px}
-.share{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
-.share p{max-width:46ch}
-.faq{background:#fff;color:#0a0a0b}
-.faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px}
-.faq details{border-top:1px solid #e2e2e2}
-.faq details:last-child{border-bottom:1px solid #e2e2e2}
-.faq summary{display:flex;justify-content:space-between;gap:16px;padding:18px 0;cursor:pointer;font-size:17px;font-weight:650;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-weight:400;font-size:22px;line-height:1}
-.faq details[open] summary::after{content:"–"}
-.faq details p{padding-bottom:18px;color:#4c4c52;max-width:60ch}
-.foot .cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hd .logo{opacity:1;transform:none;pointer-events:auto}
 
-@media(max-width:900px){.dhero{min-height:0;grid-template-rows:none}.dgrid{display:contents}.dl{order:1;padding:8px max(5vw,16px) 0}.dfig{order:2;min-height:230px;margin-top:8px}.wl-wrap{order:3;padding:0 max(5vw,16px) clamp(32px,6vw,56px)}.tg{grid-template-columns:repeat(2,minmax(0,1fr))}.why .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.pk{grid-template-columns:minmax(0,1fr)}.cd b{font-size:34px}.cd div{padding-right:6px;margin-right:6px}.sub{font-size:17px}.foot .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Hero */
+.dh{position:relative;height:230vh;--ct0:62%;--cs0:14%;--s0:.5}
+.dh-top{position:absolute;left:0;right:0;top:max(84px,12vh);display:grid;justify-items:center;gap:14px;padding:0 var(--pad);text-align:center;transform:translateY(calc(var(--e,0) * -10vh));opacity:calc(1 - var(--e,0) * 1.8)}
+.dh h1{font-size:clamp(44px,6.2vw,94px)}
+.dh-sub{max-width:46ch;font-size:18px}
+.cd{display:flex;gap:clamp(20px,3.4vw,52px);margin:4px 0 6px}
+.cd div{display:grid;justify-items:center;gap:6px;min-width:2.2ch}
+.cd b{font-size:clamp(34px,4vw,60px);font-weight:300;line-height:1;font-variant-numeric:tabular-nums}
+.cd span{color:var(--mute)}
+.dh-media{position:absolute;inset:0;background:var(--court);clip-path:inset(calc((1 - var(--e,0)) * var(--ct0)) calc((1 - var(--e,0)) * var(--cs0)) 0 calc((1 - var(--e,0)) * var(--cs0)) round calc((1 - var(--e,0)) * 8px))}
+.dh-court{position:absolute;left:0;top:34vh;width:100%;height:54vh;transform-origin:50% 100%;transform:scale(calc(var(--s0) + (1 - var(--s0)) * var(--e,0)))}
+.dh .cl{opacity:calc(var(--e,0) * 2 - .8)}
+.dh-cap{position:absolute;left:var(--pad);right:var(--pad);top:max(84px,13vh);display:grid;justify-items:center;gap:10px;text-align:center;color:#fff;opacity:calc(var(--e,0) * 2.2 - 1.2)}
+.dh-cap h2{font-size:clamp(28px,3vw,44px)}
+.dh-cap p{color:rgba(255,255,255,.72)}
+@media(max-width:700px){.dh{--ct0:60%;--cs0:4%;--s0:.92}.dh-court{top:30vh;height:58vh}.dh-sub{font-size:17px}.dh-cap{top:42vh}}
+@media(max-height:760px) and (min-width:701px){.dh-sub{display:none}}
+
+/* Statement */
+.state{padding:clamp(110px,22vh,230px) var(--pad);background:var(--paper)}
+.state .big{max-width:860px;margin:0 auto;text-align:center;font-size:clamp(28px,3.3vw,46px);font-weight:300;line-height:1.14;letter-spacing:-.01em}
+.ic{display:inline-grid;place-items:center;width:1.1em;height:1.1em;vertical-align:-.14em;border-radius:50%;background:var(--chip)}
+.ic svg{width:.7em;height:.7em}
+
+/* Warteliste */
+.wls{display:grid;justify-items:center;gap:16px;padding:clamp(100px,16vh,180px) var(--pad);text-align:center}
+.wls>p{max-width:46ch;font-size:19px}
+.wl{display:grid;gap:16px;width:min(580px,100%);margin-top:12px;padding:clamp(20px,3vw,32px);border-radius:10px;background:var(--paper);text-align:left}
+.cg{display:grid;gap:8px}
+.opts{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:10px;background:var(--bg);width:max-content;max-width:100%}
+.opt{min-width:44px;min-height:40px;padding:0 12px;border:0;border-radius:7px;background:transparent;cursor:pointer;font:400 16px var(--serif)}
+.opt:hover{background:var(--chip)}
+.opt[aria-pressed=true]{background:var(--chip);box-shadow:inset 0 0 0 1px var(--ink)}
+.wl .ok{display:grid;gap:12px}
+.wl .ok h3{font-size:clamp(26px,2.6vw,34px)}
+.linkbtn{justify-self:start;min-height:40px;padding:0;border:0;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+
+/* Teaser */
+.tease{padding:clamp(90px,14vh,160px) var(--pad);background:var(--night);color:#efeee9;--studio:#1b1b1b;--paper:#262626;--ink:#efeee9;--mute:#8e8e8e;--chip:#262626}
+.th{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;max-width:1320px;margin:0 auto 32px}
+.th p{max-width:44ch;color:#9b9b9b}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1320px;margin:0 auto}
+.tg figure{display:grid;gap:12px;align-content:start;margin:0}
+.tg figcaption{display:grid;gap:4px}
+.tg figcaption span{color:#9b9b9b}
+.lock{display:grid;place-items:center;aspect-ratio:4/5;border:1px dashed #3a3a3a;border-radius:6px;text-align:center;color:#9b9b9b}
+.lock b{display:block;margin-bottom:8px;font-size:clamp(48px,5vw,72px);font-weight:300;line-height:1;color:#efeee9}
+@media(max-width:860px){.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Warum, Teilen, Fragen */
+.why{display:grid;justify-items:center;gap:14px;padding:clamp(100px,16vh,180px) var(--pad);background:var(--paper);text-align:center}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:min(900px,100%);margin:26px 0 0;padding-top:26px;border-top:1px solid var(--line)}
+.facts dt{font-size:clamp(34px,3.6vw,52px);font-weight:300;white-space:nowrap}
+.facts dd{max-width:24ch;margin:8px auto 0}
+.share{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 20px;margin-top:40px}
+.share p{max-width:40ch}
+.share .msg{width:100%}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px clamp(24px,5vw,80px);max-width:1320px;margin:0 auto;padding:clamp(90px,14vh,160px) var(--pad)}
+.acc details{border-top:1px solid var(--line)}
+.acc details:last-child{border-bottom:1px solid var(--line)}
+.acc summary{display:flex;justify-content:space-between;gap:16px;padding:18px 0;cursor:pointer;font-size:20px;list-style:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-weight:300;font-size:22px;line-height:1}
+.acc details[open] summary::after{content:"–"}
+.acc p{max-width:60ch;padding-bottom:18px;color:var(--mute)}
+.foot .cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}.faq{grid-template-columns:minmax(0,1fr)}.foot .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header class="dtop">
-  <span class="logo" data-wm></span>
-  <a class="tl" href="#warteliste">Zur Warteliste</a>
+<div id="pre" aria-hidden="true"><div class="pre-mark"></div></div>
+
+<header class="hd logo-on" id="hd">
+  <div class="l"><a class="pill" href="index.html"><span aria-hidden="true">←</span><span>Shop<span class="hide-s">-Vorschau</span></span></a></div>
+  <a class="pill logo" href="#top" aria-label="LOB, nach oben" data-wm></a>
+  <div class="r"><a class="pill dark" href="#warteliste">Warteliste</a></div>
 </header>
 
 <main>
-  <section class="dhero" aria-labelledby="dT">
-    <div class="dgrid">
-      <div class="dl">
-        <p class="kick">Drop 01: Court Club</p>
-        <h1 class="disp" id="dT">15. Januar<br>2027</h1>
-        <p class="sub" id="dSub">Freitag, 18 Uhr. Zwölf Teile für Padel und alles danach, genäht in Portugal. Die Warteliste kauft 24 Stunden früher.</p>
-        <div class="cd" id="cd" role="timer" aria-label="Zeit bis zum Drop">
-          <div><b id="cdD">00</b><span>Tage</span></div>
-          <div><b id="cdH">00</b><span>Stunden</span></div>
-          <div><b id="cdM">00</b><span>Minuten</span></div>
-          <div><b id="cdS">00</b><span>Sekunden</span></div>
+  <section class="dh" id="top" aria-labelledby="dT">
+    <div class="stick">
+      <div class="dh-media">
+        <svg class="dh-court" id="dropCourt" role="img" aria-label="Seitenansicht eines Padel-Courts. Der Ball fliegt auf einer Lob-Bahn vom Start der Warteliste bis zum Drop und zeigt, wie viel Zeit schon vergangen ist."></svg>
+        <div class="dh-cap" aria-hidden="true"><p class="lbl">Seit 1. Dezember unterwegs</p><h2>Der Ball landet <em>am 15. Januar.</em></h2></div>
+      </div>
+      <div class="dh-top">
+        <p class="lbl mute" data-reveal>Drop 01 · Court Club</p>
+        <h1 id="dT" data-split="manual">15. Januar <em>2027</em></h1>
+        <p class="dh-sub" id="dSub" data-reveal style="--d:.1s">Freitag, 18 Uhr. Zwölf Teile für Padel und alles danach, genäht in Porto.</p>
+        <div class="cd" id="cd" role="timer" aria-label="Zeit bis zum Drop" data-reveal style="--d:.2s">
+          <div><b id="cdD">00</b><span class="lbl">Tage</span></div>
+          <div><b id="cdH">00</b><span class="lbl">Stunden</span></div>
+          <div><b id="cdM">00</b><span class="lbl">Minuten</span></div>
+          <div><b id="cdS">00</b><span class="lbl">Sekunden</span></div>
         </div>
-      </div>
-      <div class="wl-wrap">
-        <form class="wl" id="warteliste" novalidate aria-labelledby="wlT">
-          <h2 id="wlT">Auf die Warteliste</h2>
-          <p>Du bekommst den Shop-Link am Donnerstag, 14. Januar, um 18 Uhr, einen Tag vor allen anderen.</p>
-          <div class="field"><label class="sr" for="wlMail">E-Mail-Adresse</label><input id="wlMail" type="email" placeholder="E-Mail-Adresse" autocomplete="email" required></div>
-          <div><label class="lb" for="wlSize">Deine Größe (optional)</label>
-            <select id="wlSize"><option value="">Keine Angabe</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
-          <label class="check" for="wlOk"><input id="wlOk" type="checkbox"> <span>Ich möchte per E-Mail über den Drop informiert werden und kann mich jederzeit abmelden.</span></label>
-          <button class="btn full" type="submit">Auf die Liste</button>
-          <p class="msg" id="wlMsg" aria-live="polite"></p>
-        </form>
-      </div>
-    </div>
-    <div class="dfig"><svg id="dropCourt" role="img" aria-label="Seitenansicht eines Padel-Courts. Der Ball fliegt auf einer Lob-Bahn vom Start der Warteliste bis zum Drop und zeigt, wie viel Zeit schon vergangen ist."></svg></div>
-  </section>
-
-  <section class="band tease" aria-labelledby="tT">
-    <div class="wrap">
-      <div class="th"><h2 id="tT">Drei der zwölf Teile</h2><p>Der Rest bleibt bis zum 15. Januar unter Verschluss. Die Zeichnungen zeigen Schnitt und Farbe, Fotos folgen zum Launch.</p></div>
-      <div class="tg" id="tg"></div>
-    </div>
-  </section>
-
-  <section class="band why" aria-labelledby="wT">
-    <div class="wrap">
-      <h2 id="wT">Warum auf die Liste</h2>
-      <div>
-        <ul class="pk">
-          <li><b>24 h</b><span>früher kaufen, bevor der Shop für alle öffnet</span></li>
-          <li><b>300</b><span>Stück pro Farbe, danach wird nicht nachproduziert</span></li>
-          <li><b>0 €</b><span>Versand auf deine erste Bestellung</span></li>
-        </ul>
-        <div class="share">
-          <p>Padel spielt man zu zweit. Schick die Seite an deine Partnerin oder deinen Partner.</p>
-          <button type="button" class="btn light" id="copy">Link kopieren</button>
-          <span class="msg" id="copyMsg" aria-live="polite"></span>
-        </div>
+        <a class="btn dark" href="#warteliste" data-reveal style="--d:.3s">Auf die Warteliste</a>
       </div>
     </div>
   </section>
 
-  <section class="band faq" aria-labelledby="fT">
-    <div class="wrap">
-      <h2 id="fT">Fragen</h2>
-      <div>
-        <details open><summary>Wann genau startet der Drop?</summary><p>Am Freitag, 15. Januar 2027, um 18 Uhr deutscher Zeit. Die Warteliste bekommt den Link am Donnerstag, 14. Januar, um 18 Uhr.</p></details>
-        <details><summary>Was kostet die Kollektion?</summary><p>Von 29 € für die Court Socks im 3er-Pack bis 189 € für den Smash Windbreaker. Der Court Hoodie kostet 149 €.</p></details>
-        <details><summary>Welche Größen gibt es?</summary><p>Die meisten Teile in XS bis XXL, unisex geschnitten. Skort und Tank in XS bis XL. Die Größentabelle steht zum Launch im Shop.</p></details>
-        <details><summary>Wohin wird geliefert?</summary><p>Nach Deutschland, Österreich, in die Schweiz und in die EU. Innerhalb Deutschlands in 1–3 Werktagen.</p></details>
-        <details><summary>Kann ich zurückgeben?</summary><p>Ja, innerhalb von 30 Tagen. In Deutschland liegt jedem Paket ein Rücksendeetikett bei.</p></details>
-      </div>
+  <section class="state" aria-label="Über Drop 01">
+    <p class="big" data-fill>Zwölf Teile für Padel <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#d9f43c"/><path d="M5.5 5.5Q12 12 5.5 18.5M18.5 5.5Q12 12 18.5 18.5" fill="none" stroke="#fff" stroke-width="1.4"/></svg></span> und alles danach. Wer auf der Liste steht, kauft einen Tag früher. Von jeder Farbe gibt es 300 Stück, <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 4 4 7l2 3 2-1v11h8V9l2 1 2-3-4-3q-2 2-4 2T8 4z"/></svg></span> danach wird nicht nachproduziert.</p>
+  </section>
+
+  <section class="wls" id="warteliste" aria-labelledby="wlT">
+    <p class="lbl mute">Warteliste</p>
+    <h2 class="h-l" id="wlT" data-split>24 Stunden <em>früher.</em></h2>
+    <p data-reveal>Du bekommst den Shop-Link am Donnerstag, 14. Januar, um 18 Uhr, einen Tag vor allen anderen.</p>
+    <form class="wl" id="wlForm" novalidate data-reveal></form>
+  </section>
+
+  <section class="tease" aria-labelledby="tT">
+    <div class="th"><h2 class="h-l" id="tT" data-split>Drei der <em>zwölf Teile.</em></h2><p data-reveal>Der Rest bleibt bis zum 15. Januar unter Verschluss. Die Zeichnungen zeigen Schnitt und Farbe, Fotos folgen zum Launch.</p></div>
+    <div class="tg" id="tg"></div>
+  </section>
+
+  <section class="why" aria-labelledby="wT">
+    <h2 class="h-l" id="wT" data-split>Warum auf <em>die Liste.</em></h2>
+    <dl class="facts" data-reveal>
+      <div><dt>24 h</dt><dd class="lbl mute">früher kaufen, bevor der Shop für alle öffnet</dd></div>
+      <div><dt>300</dt><dd class="lbl mute">Stück pro Farbe, danach keine Nachproduktion</dd></div>
+      <div><dt>0 €</dt><dd class="lbl mute">Versand auf deine erste Bestellung</dd></div>
+    </dl>
+    <div class="share" data-reveal>
+      <p>Padel spielt man zu zweit. Schick die Seite an deine Partnerin oder deinen Partner.</p>
+      <button type="button" class="btn" id="copy">Link kopieren</button>
+      <p class="msg" id="copyMsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="fT">
+    <h2 class="h-l" id="fT" data-split>Fragen</h2>
+    <div class="acc" data-reveal>
+      <details open><summary>Wann genau startet der Drop?</summary><p>Am Freitag, 15. Januar 2027, um 18 Uhr deutscher Zeit. Die Warteliste bekommt den Link am Donnerstag, 14. Januar, um 18 Uhr.</p></details>
+      <details><summary>Was kostet die Kollektion?</summary><p>Von 29 € für die Court Socks im 3er-Pack bis 189 € für den Smash Windbreaker. Der Court Hoodie kostet 149 €.</p></details>
+      <details><summary>Welche Größen gibt es?</summary><p>Die meisten Teile in XS bis XXL, unisex geschnitten. Skort und Tank in XS bis XL. Die Größentabelle steht zum Launch im Shop.</p></details>
+      <details><summary>Wohin wird geliefert?</summary><p>Nach Deutschland, Österreich, in die Schweiz und in die EU. Innerhalb Deutschlands in 1–3 Werktagen.</p></details>
+      <details><summary>Kann ich zurückgeben?</summary><p>Ja, innerhalb von 30 Tagen. In Deutschland liegt jedem Paket ein Rücksendeetikett bei.</p></details>
     </div>
   </section>
 </main>
@@ -157,27 +164,34 @@
 <footer class="foot">
   <div class="big" data-wm></div>
   <div class="cols">
-    <div><h3>Kontakt</h3><ul><li><span style="color:#b9b9be">hallo@lob.example</span></li><li><a href="#warteliste">Warteliste</a></li></ul></div>
+    <div><h3>Kontakt</h3><ul><li><span style="color:#bdbdbd">hallo@lob.example</span></li><li><a href="#warteliste">Warteliste</a></li></ul></div>
     <div><h3>Rechtliches</h3><ul><li><a href="index.html">Impressum</a></li><li><a href="index.html">Datenschutz</a></li></ul></div>
     <div><h3>Prototyp</h3><ul><li><a href="index.html">Shop-Vorschau ansehen</a></li></ul></div>
   </div>
-  <div class="legal"><span>© 2026 LOB. Prototyp: Termine, Preise und Texte sind Beispielinhalte.</span></div>
+  <div class="legal lbl"><span>© 2026 LOB. Prototyp: Termine, Preise und Texte sind Beispielinhalte.</span></div>
 </footer>
 
 <script src="assets/lob.js"></script>
 <script src="assets/products.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/motion.js"></script>
 <script>
 {
-  const $ = s => document.querySelector(s);
-  const { esc, flat, wordmark, court, defs } = LOB;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const { esc, flat, wordmark, court, defs } = LOB, M = LOBM;
   defs();
-  document.querySelectorAll('[data-wm]').forEach(el => { el.innerHTML = wordmark('LOB'); });
+  $$('[data-wm]').forEach(el => { el.innerHTML = wordmark('LOB'); });
 
-  /* Termine: Warteliste offen seit 1. Dezember, Drop am 15. Januar 2027, 18 Uhr MEZ */
+  /* Termine: Warteliste offen seit 1. Dezember, Drop am Freitag, 15. Januar 2027, 18 Uhr MEZ */
   const OPEN = new Date('2026-12-01T00:00:00+01:00'), DROP = new Date('2027-01-15T18:00:00+01:00');
   const frac = () => Math.min(1, Math.max(.03, (Date.now() - OPEN) / (DROP - OPEN)));
-  const fig = court($('#dropCourt'), { t: frac(), past: true, dims: false, animate: true,
+  const fig = court($('#dropCourt'), { t: frac(), past: true, dims: false,
     labels: [{ t: 0, text: '1. Dez: Liste offen', small: false }, { t: 1, text: '15. Jan: Drop' }, { t: frac(), text: 'Heute', strong: true }] });
+
+  /* Hero: Text steigt weg, der Rahmen öffnet sich zum Court */
+  const hero = $('#top');
+  M.scene(hero, r => hero.style.setProperty('--e', M.ease(M.clamp(M.sticky(r) / .7)).toFixed(4)));
+  M.ready(() => { fig.play(); $$('#dT,.dh-top [data-reveal]').forEach(el => el.classList.add('in')); });
 
   const pad = n => String(n).padStart(2, '0');
   let live = false;
@@ -189,7 +203,7 @@
     $('#cdS').textContent = pad(s % 60);
     if (!ms && !live) {
       live = true;
-      $('#dT').textContent = 'Drop 01 ist live.';
+      $('#dT').innerHTML = 'Drop 01 ist <em>live.</em>';
       $('#dSub').innerHTML = 'Der Shop ist offen. <a href="index.html">Zur Kollektion</a>';
       fig.set(1);
     }
@@ -200,35 +214,56 @@
   /* Teaser: drei Teile als Zeichnung, der Rest verschlossen */
   const byId = Object.fromEntries(LOB_PRODUCTS.map(p => [p.id, p]));
   const T = [['court-hoodie', 'grau', 'Schwere Baumwolle, Rückendruck'], ['glass-short', 'weiss', 'Mit Balltasche hinten'], ['club-crew', 'gelb', 'In der Farbe des Balls']];
-  $('#tg').innerHTML = T.map(([id, c, t]) => { const p = byId[id]; return `<figure><div class="ph dark">${flat(p.type, LOB_COLORS[c].h, 'front', p.name)}</div><figcaption><b>${esc(p.name)}</b><span>${esc(t)}</span></figcaption></figure>`; }).join('') +
-    `<div class="lock"><div><b>+9</b>weitere Teile am 15. Januar</div></div>`;
+  $('#tg').innerHTML = T.map(([id, c, t], i) => { const p = byId[id]; return `<figure data-reveal style="--d:${i * .08}s"><div class="ph">${flat(p.type, LOB_COLORS[c].h, 'front', `${p.name} in ${LOB_COLORS[c].n}`)}<span class="tag">Drop 01</span></div><figcaption><span class="lbl" style="color:#efeee9">${esc(p.name)}</span><span>${esc(t)}</span></figcaption></figure>`; }).join('') +
+    `<div class="lock" data-reveal style="--d:.24s"><div><b>+9</b><span class="lbl">weitere Teile am 15. Januar</span></div></div>`;
+  M.reveal($('#tg'));
 
   /* Warteliste: Prototyp, nur lokal gemerkt */
-  const KEY = 'lob-wl-v1', form = $('#warteliste'), base = form.innerHTML;
-  const done = (mail, size) => {
-    form.innerHTML = `<div class="ok"><h2>Du stehst auf der Liste.</h2><p>Am Donnerstag, 14. Januar, um 18 Uhr kommt der Link an <b>${esc(mail)}</b>${size ? `. Wir merken uns Größe ${esc(size)}` : ''}.</p><p>Prototyp: Die Adresse wird noch nicht gespeichert. Im Live-Betrieb kommt hier eine Bestätigungsmail (Double-Opt-in).</p><div class="row2"><button type="button" class="linkbtn" id="wlReset">Andere Adresse eintragen</button></div></div>`;
+  const KEY = 'lob-wl-v1', form = $('#wlForm'), SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+  let size = '';
+  const blank = () => {
+    size = '';
+    form.innerHTML = `<div class="field"><label class="sr" for="wlMail">E-Mail-Adresse</label><input id="wlMail" type="email" placeholder="E-Mail-Adresse" autocomplete="email" required></div>
+      <div class="cg"><span class="lbl mute" id="wlSizeL">Deine Größe, optional</span><div class="opts" role="group" aria-labelledby="wlSizeL" id="wlSize">${SIZES.map(s => `<button type="button" class="opt" data-s="${s}" aria-pressed="false">${s}</button>`).join('')}</div></div>
+      <label class="check" for="wlOk"><input id="wlOk" type="checkbox"> <span>Ich möchte per E-Mail über den Drop informiert werden und kann mich jederzeit abmelden.</span></label>
+      <button class="btn dark full" type="submit">Auf die Liste</button>
+      <p class="msg" id="wlMsg" aria-live="polite"></p>`;
+  };
+  const done = (mail, sz) => {
+    form.innerHTML = `<div class="ok"><p class="lbl mute">Bestätigt</p><h3>Du stehst <em>auf der Liste.</em></h3><p>Am Donnerstag, 14. Januar, um 18 Uhr kommt der Link an <b>${esc(mail)}</b>${sz ? `. Wir merken uns Größe ${esc(sz)}` : ''}.</p><p class="mute">Prototyp: Die Adresse wird noch nicht gespeichert. Im Live-Betrieb kommt hier eine Bestätigungsmail (Double-Opt-in).</p><button type="button" class="linkbtn lbl" id="wlReset">Andere Adresse eintragen</button></div>`;
   };
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
-  const prev = read(); if (prev && prev.mail) done(prev.mail, prev.size);
+  const prev = read();
+  if (prev && prev.mail) done(prev.mail, prev.size); else blank();
   form.addEventListener('submit', e => {
     e.preventDefault();
     const mail = $('#wlMail').value.trim(), m = $('#wlMsg');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { m.textContent = 'Bitte gib eine gültige E-Mail-Adresse ein.'; $('#wlMail').focus(); return; }
     if (!$('#wlOk').checked) { m.textContent = 'Bitte bestätige, dass wir dir schreiben dürfen.'; return; }
-    const size = $('#wlSize').value;
     try { localStorage.setItem(KEY, JSON.stringify({ mail, size })); } catch { /* ohne Speicher */ }
     done(mail, size);
   });
   form.addEventListener('click', e => {
+    const b = e.target.closest('[data-s]');
+    if (b) { size = size === b.dataset.s ? '' : b.dataset.s; $$('#wlSize .opt').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === size)); return; }
     if (e.target.id !== 'wlReset') return;
     try { localStorage.removeItem(KEY); } catch { /* ohne Speicher */ }
-    form.innerHTML = base; $('#wlMail').focus();
+    blank(); $('#wlMail').focus();
   });
 
   $('#copy').addEventListener('click', async () => {
     const m = $('#copyMsg');
     try { await navigator.clipboard.writeText(location.href.split('#')[0]); m.textContent = 'Link kopiert.'; }
     catch { m.textContent = 'Kopieren ging nicht. Bitte den Link aus der Adresszeile teilen.'; }
+  });
+
+  /* Sprunglinks weich scrollen, Warteliste mit Fokus auf dem Feld */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute('href').slice(1), t = document.getElementById(id); if (!t) return;
+    e.preventDefault();
+    M.to(id === 'top' ? 0 : t, { offset: id === 'top' ? 0 : -40 });
+    if (id === 'warteliste') setTimeout(() => $('#wlMail')?.focus({ preventScroll: true }), 900);
   });
 }
 </script>
