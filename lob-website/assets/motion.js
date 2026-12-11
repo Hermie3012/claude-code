@@ -145,5 +145,13 @@ window.LOBM = (() => {
 
   reveal();
   requestAnimationFrame(pick);
-  return { lenis, to, lock, split, lines, scene, sticky, clamp, lerp, ease, ready, reveal, tone: pick, cover, header, reduced, request };
+  /* Formularfeld als fehlerhaft markieren (Rahmen am Feld oder am Kästchen), bei der nächsten Eingabe wieder frei */
+  const invalid = (el, bad) => {
+    if (!el) return;
+    const box = el.closest('.field, .check') || el;
+    if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    box.classList.toggle('bad', bad);
+    if (bad) el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => { el.removeAttribute('aria-invalid'); box.classList.remove('bad'); }, { once: true });
+  };
+  return { lenis, to, lock, split, lines, scene, sticky, clamp, lerp, ease, ready, reveal, tone: pick, cover, header, reduced, request, invalid };
 })();

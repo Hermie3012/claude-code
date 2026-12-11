@@ -26,6 +26,8 @@ a{color:inherit}
 button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
 button{text-transform:inherit}
 h1,h2,h3,h4,p,figure,ul,ol,dl,dd{margin:0}
+/* Gewichte kommen nur aus den Typo-Klassen (400, 500 Mono, 900): keine Browser-Fettung 700 */
+h1,h2,h3,h4,b,strong{font-weight:inherit}
 ul,ol{padding:0;list-style:none}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -74,6 +76,10 @@ html[data-tone=black] main [data-bg]:not(.hero):not(.plx):not(.nl),html[data-ton
 /* Felder */
 .field{display:flex;align-items:center;gap:var(--g13);padding:var(--g13);border-radius:var(--g13);background:rgba(17,17,17,.06)}
 .on-dark .field,[data-bg=black] .field{background:rgba(255,255,255,.08)}
+.field{transition:box-shadow var(--hover) ease}
+.field.bad{box-shadow:inset 0 0 0 1px currentColor}
+[data-bg=black] .field.bad,.on-dark .field.bad{box-shadow:inset 0 0 0 1px var(--yellow)}
+.check.bad i{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow)}
 .field input{flex:1;height:3.4285em;padding:0 var(--g13);border:0;background:transparent;font:500 clamp(14px,.92vw,18px) var(--mono);text-transform:uppercase;outline:none}
 .field input::placeholder{color:inherit;opacity:.7}
 .field:focus-within{box-shadow:inset 0 0 0 1px currentColor}
@@ -136,8 +142,10 @@ html[data-tone=black] .hd.compact .hd-logo .lt-O,html[data-tone=accent] .hd.comp
 .menu,.search{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;overflow:auto;visibility:hidden;opacity:0;transition:opacity .45s var(--io),visibility .45s}
 .menu{background:var(--black);color:var(--cream)}
 .menu.open,.search.open{visibility:visible;opacity:1;transition:opacity .45s var(--io),visibility 0s}
-.ov-top{display:flex;justify-content:space-between;align-items:center;min-height:var(--bar,74px);padding:0 var(--g)}
-.ov-top .wm{display:block;width:85px;height:auto;color:var(--accent)}
+.ov-top{display:flex;justify-content:space-between;align-items:center;min-height:74px;padding:0 var(--g)}
+/* Gleiche Größe und Lage wie das kleine Logo in der Leiste (LOBM.header: 24 px Buchstabenhöhe, Handy 20 px) */
+.ov-top .wm{display:block;width:73px;height:auto;color:var(--accent)}
+@media(max-width:767px){.ov-top{min-height:60px}.ov-top .wm{width:61px}}
 .menu .ov-top .wm{color:var(--cream)}
 .ov-top button{padding:8px 2px;border:0;background:none;cursor:pointer}
 .menu nav{display:flex;flex-direction:column;justify-content:space-between;gap:var(--sec);flex:1;padding:var(--g)}
@@ -178,7 +186,7 @@ html[data-tone=black] .hd.compact .hd-logo .lt-O,html[data-tone=accent] .hd.comp
 .tagq{position:absolute;left:var(--g13);top:var(--g13);z-index:2}
 
 /* Newsletter-Block und Fuß */
-.nl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--g24);min-height:clamp(450px,52vw,860px);padding:var(--sec) var(--g);overflow:hidden;background:var(--black);color:var(--cream);text-align:center}
+.nl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--g24);min-height:clamp(420px,40vw,720px);padding:var(--sec) var(--g);overflow:hidden;background:var(--black);color:var(--cream);text-align:center}
 .nl h2{position:relative;z-index:1}
 .nl form{position:relative;z-index:1;display:grid;gap:var(--g23);width:min(31.14em,100%);text-align:left}
 .nl-art{position:absolute;inset:0;opacity:.18;color:var(--cream)}
@@ -197,7 +205,7 @@ html[data-tone=black] .hd.compact .hd-logo .lt-O,html[data-tone=accent] .hd.comp
 .ft-mark .lt-B{width:calc(var(--fl) * .76)}
 .ft-float{position:absolute;right:0;bottom:90px;width:max(129px,18.4vw);pointer-events:none;opacity:0;transition:opacity 1s var(--io) .3s}
 .ft-float.in{opacity:1}
-.ft-float .flat{display:block;width:100%;height:auto;transform:rotate(-8deg);filter:drop-shadow(0 24px 30px rgba(0,0,0,.25))}
+.ft-float .flat{display:block;width:100%;height:auto;transform:rotate(-8deg)}
 @media(max-width:767px){.ft-float{top:90px;bottom:auto;right:var(--g)}.ft small{padding-right:140px}}
 @media(min-width:1024px){.ft-float{right:24vw;bottom:3.5vw}}
 .ft small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px var(--g)}

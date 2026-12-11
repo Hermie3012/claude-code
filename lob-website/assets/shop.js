@@ -93,11 +93,14 @@
     ['Kapitel Vier', 'Der Test', 'Jeder Schnitt geht durch echte Matches. Was bei der Bandeja hochrutscht, kommt nicht in den Drop.', [['vibora-skort', 'weiss'], ['chiquita-tank', 'schwarz']]],
     ['Kapitel Fünf', 'Der Drop', 'Drop 01 heißt Court Club: zwölf Teile, sechs Farben und ein Logo, das steigt wie ein Lob.', [['netz-cap', 'blau'], ['racket-tote', 'grau']]]
   ];
+  /* Render und Zeichnung nie im selben Bild: eine Folie zeigt nur Renders, wenn es für jedes Teil einen gibt */
+  const hasCut = (p, c) => !!(p.cut && p.cut[0] && (!p.photoColor || p.photoColor === c));
+  const renders = l => l.every(([id, c]) => hasCut(byId[id], c));
   const track = $('#chTrack');
   track.innerHTML = CH.map(([k, n, t, imgs], i) => {
     const pos = i % 2 ? ['tl', 'br'] : ['bl', 'tr'];
     return `<div class="ch-slide" role="group" aria-roledescription="Folie" aria-label="${i + 1} von ${CH.length}">
-      ${imgs.map(([id, c], j) => `<div class="ch-img ${pos[j]}">${art(byId[id], c)}</div>`).join('')}
+      ${imgs.map(([id, c], j) => `<div class="ch-img ${pos[j]}">${renders(imgs) ? art(byId[id], c) : flat(byId[id].type, C[c].h, 'front', '')}</div>`).join('')}
       <div class="ch-txt"><p class="t3" data-lines="manual">${esc(t)}</p></div>
       <div class="ch-meta"><span class="m14" data-lines="manual">${esc(k)}</span><h3 class="m14 mute" data-lines="manual">${esc(n)}</h3></div></div>`;
   }).join('');
@@ -125,7 +128,14 @@
   $('#chNext').addEventListener('click', () => step(1));
   $('#chPrev').addEventListener('click', () => step(-1));
   const ch = $('#ch'), chCur = $('#chCur');
-  ch.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = ch.getBoundingClientRect(); chCur.style.transform = `translate3d(${(e.clientX - r.left).toFixed(0)}px,${(e.clientY - r.top).toFixed(0)}px,0)`; chCur.classList.add('on'); });
+  /* Über dem Text zieht sich die Pille auf den Pfeil zusammen, damit sie keine Zeile verdeckt */
+  ch.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = ch.getBoundingClientRect(), t = $('.ch-slide.on .ch-txt p', ch)?.getBoundingClientRect();
+    const over = t && e.clientX > t.left - 24 && e.clientX < t.right + 8 && e.clientY > t.top - 24 && e.clientY < t.bottom + 8;
+    chCur.style.transform = `translate3d(${(e.clientX - r.left).toFixed(0)}px,${(e.clientY - r.top).toFixed(0)}px,0)`;
+    chCur.classList.add('on'); chCur.classList.toggle('min', !!over);
+  });
   ch.addEventListener('pointerleave', () => chCur.classList.remove('on'));
   $('#story').addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
   let sx = null;
@@ -134,7 +144,7 @@
 
   /* ---------- Auswahl: Hover tauscht das Bild ---------- */
   const SEL = [['court-hoodie', 'blau'], ['bandeja-shirt', 'weiss'], ['glass-short', 'schwarz'], ['club-crew', 'gelb'], ['smash-windbreaker', 'schwarz']];
-  $('#selMedia').innerHTML = SEL.map(([id, c], k) => { const p = byId[id], f = shot(p, c, 0); return `<div class="ph${k ? '' : ' on'}" data-k="${k}">${f ? img(f) : flat(p.type, C[c].h, 'front', '') + note('Foto folgt: ' + p.name)}</div>`; }).join('');
+  $('#selMedia').innerHTML = SEL.map(([id, c], k) => { const p = byId[id], f = shot(p, c, 0); return `<div class="ph${k ? '' : ' on'}" data-k="${k}">${f ? img(f) : flat(p.type, C[c].h, 'front', '')}</div>`; }).join('');
   const setSel = k => $$('#selMedia .ph').forEach(el => el.classList.toggle('on', el.dataset.k === k));
   for (const ev of ['pointerover', 'focusin']) $('#selList').addEventListener(ev, e => { const a = e.target.closest('a[data-k]'); if (a) setSel(a.dataset.k); });
 
@@ -184,7 +194,6 @@
     const l = list(), n = (st.line !== 'all') + !!st.color + (st.sort !== 'rec');
     $('#grid').innerHTML = l.length ? l.map(card).join('') : `<div class="empty"><p>Keine Teile in dieser Kombination.</p><button type="button" class="btn" data-reset>Filter zurücksetzen</button></div>`;
     $('#count').textContent = `${l.length} ${l.length === 1 ? 'Teil' : 'Teile'}`;
-    $('#protoLine').hidden = l.every(p => shot(p, pick(p), 0));
     $('#fBtn').textContent = n ? `Filter (${n})` : 'Filter';
     $$('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === st.line));
     $$('#colorF button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === st.color));
@@ -463,11 +472,17 @@
   /* ---------- Menü und Suche ---------- */
   const popular = ['bandeja-shirt', 'court-hoodie', 'glass-short', 'club-crew'];
   const renderSearch = () => {
-    const raw = $('#q').value.trim(), q = raw.toLowerCase();
-    const hits = q ? P.filter(p => [p.name, TYPES[p.type], LINES[p.line], ...p.colors.map(c => C[c].n)].join(' ').toLowerCase().includes(q)) : popular.map(id => byId[id]);
+    const raw = $('#q').value.trim(), q = raw.toLowerCase(), toks = q.split(/\s+/).filter(Boolean);
+    /* Jedes Wort muss passen („hoodie blau“). Nennt die Suche eine Farbe, zeigt der Treffer genau diese Farbe */
+    const tone = (p, c) => [c, C[c].n, ...Object.keys(G).filter(g => G[g].includes(c))].join(' ').toLowerCase();
+    const hay = p => [p.name, TYPES[p.type], LINES[p.line], ...p.colors.map(c => tone(p, c))].join(' ').toLowerCase();
+    const hits = q ? P.filter(p => toks.every(t => hay(p).includes(t))) : popular.map(id => byId[id]);
+    const colOf = p => (q && p.colors.find(c => toks.some(t => t.length > 2 && tone(p, c).includes(t)))) || pick(p);
     $('#shint').textContent = q ? (hits.length ? `${hits.length} Treffer` : `Nichts gefunden für „${raw}“. Versuch es mit Hoodie, Shirt oder Court-Blau.`) : 'Beliebt in Drop 01';
-    $('#sres').innerHTML = hits.slice(0, 8).map(p => `<a href="#p-${p.id}"><span class="ph">${media(p, pick(p), 'front', '')}</span><span class="t7">${esc(p.name)}</span><span class="m14 mute">${fmt(p.price)}</span></a>`).join('');
+    $('#sres').innerHTML = hits.slice(0, 8).map(p => { const c = colOf(p); return `<a href="#p-${p.id}" data-col="${c}"><span class="ph">${media(p, c, 'front', '')}</span><span class="t7">${esc(p.name)}</span><span class="m14 mute">${fmt(p.price)}</span></a>`; }).join('');
   };
+  /* Der Treffer öffnet die Produktseite in der Farbe, die er zeigt */
+  $('#sres').addEventListener('click', e => { const a = e.target.closest('a[data-col]'); if (a) chosen[a.getAttribute('href').slice(3)] = a.dataset.col; }, true);
   $$('#menu li').forEach((li, i) => li.style.setProperty('--i', i));
   const panels = { menu: false, search: false };
   const setPanel = (name, open) => {
@@ -502,8 +517,13 @@
   $('#nl').addEventListener('submit', e => {
     e.preventDefault();
     const mail = $('#nlMail').value.trim(), m = $('#nlMsg');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { m.textContent = 'Bitte gib eine gültige E-Mail-Adresse ein.'; $('#nlMail').focus(); return; }
-    if (!$('#nlOk').checked) { m.textContent = 'Bitte bestätige die Einwilligung.'; return; }
+    /* Beide Felder auf einmal prüfen: wer abschickt, sieht alles, was fehlt, in einer Meldung */
+    const badMail = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail), badOk = !$('#nlOk').checked;
+    M.invalid($('#nlMail'), badMail); M.invalid($('#nlOk'), badOk);
+    if (badMail || badOk) {
+      m.textContent = badMail && badOk ? 'Bitte gib eine gültige E-Mail-Adresse ein und bestätige die Einwilligung.' : badMail ? 'Bitte gib eine gültige E-Mail-Adresse ein.' : 'Bitte bestätige die Einwilligung.';
+      (badMail ? $('#nlMail') : $('#nlOk')).focus(); return;
+    }
     m.textContent = 'Danke. Im Live-Shop kommt jetzt eine Bestätigungsmail. Prototyp: Die Adresse wird noch nicht gespeichert.';
     e.target.reset();
   });

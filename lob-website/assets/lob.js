@@ -110,7 +110,7 @@ window.LOB = (() => {
     let ball = opts.t ?? .5, raf = 0;
     const draw = () => {
       const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
-      const small = W < 520, padB = small ? 34 : 44, padT = 12, top = opts.arcs ? 10.5 : 8.2;
+      const small = W < 520, padB = small ? 54 : 44, padT = 12, top = opts.arcs ? 10.5 : 8.2;
       const s = Math.min((W - 24) / 21, (H - padB - padT) / top);
       const ox = (W - 20 * s) / 2, gy = H - padB;
       const X = m => ox + m * s, Y = m => gy - m * s, r = n => n.toFixed(1);
@@ -122,7 +122,7 @@ window.LOB = (() => {
       for (let m = 4; m <= 16; m += 2) g += `<path d="M${r(X(m))} ${r(gy)}V${r(Y(3))}" stroke="${C}" stroke-opacity=".28"/>`;
       g += `<rect x="${r(X(10) - 1)}" y="${r(Y(.88))}" width="2" height="${r(.88 * s)}" fill="${C}"/><path d="M${r(X(10) - s * .9)} ${r(Y(.9))}H${r(X(10) + s * .9)}" stroke="${C}" stroke-width="2"/>`;
       g += `<path d="M0 ${r(gy)}H${W}" stroke="${C}" stroke-width="1.5"/>`;
-      const dy = gy + (small ? 18 : 24);
+      const dy = gy + (small ? 38 : 24);
       g += `<path d="M${r(X(0))} ${r(dy)}H${r(X(20))}M${r(X(0))} ${r(dy - 5)}v10M${r(X(20))} ${r(dy - 5)}v10" stroke="${C}" stroke-opacity=".6"/><text x="${r(X(10))}" y="${r(dy + 1)}" text-anchor="middle" dominant-baseline="middle" class="cl">20 m</text>`;
       if (!small && opts.dims !== false) g += `<text x="${r(X(.15))}" y="${r(Y(3) - 12)}" class="cl">Glas 3 m</text><text x="${r(X(10) + 10)}" y="${r(Y(.88) - 14)}" class="cl">Netz 88 cm</text><text x="${r(X(19.85))}" y="${r(Y(4) - 12)}" text-anchor="end" class="cl">Gitter 4 m</text>`;
       for (const [i, [a, c, e]] of (opts.arcs || []).entries())
@@ -143,7 +143,8 @@ window.LOB = (() => {
           // Start und Ziel stehen außerhalb des Courts im freien Feld, der laufende Ball trägt sein Label über sich
           let x = X(p[0]), y = Y(p[1]) - br - 12, a = 'middle';
           if (start) { x = X(0) - 12; y = Y(p[1]); a = 'end'; }
-          if (end) { if (small) { x = X(20); y = Y(4) - 12; a = 'end'; } else { x = X(20) + 12; y = Y(.5); a = 'start'; } }
+          /* Auf schmalen Karten kreuzt die fallende Bahn alles über dem Gitter: das Ziel steht unter der Grundlinie */
+          if (end) { if (small) { x = X(20); y = gy + 17; a = 'end'; } else { x = X(20) + 12; y = Y(.5); a = 'start'; } }
           // Reicht der Platz neben dem Court nicht, steht das Label über der Seitenwand
           const tw = l.text.length * 7.6;
           if (start && x - tw < 4) { x = X(0); y = Y(4) - 12; a = 'start'; }

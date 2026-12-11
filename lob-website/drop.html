@@ -270,7 +270,10 @@
       <label class="check m14" for="wlOk"><input id="wlOk" type="checkbox"><i></i><span>Ich möchte per E-Mail über den Drop informiert werden und kann mich jederzeit abmelden. <a href="index.html#info-recht">Datenschutz</a></span></label>
       <p class="msg m14" id="wlMsg" aria-live="polite"></p>`;
   };
+  /* Der Hero weiß Bescheid: wer auf der Liste steht, sieht es schon oben am Knopf */
+  const heroCta = on => { const b = $('.dh-sub .btn'); if (b) b.textContent = on ? 'Du stehst auf der Liste' : 'Auf die Warteliste'; requestAnimationFrame(arcGeo); };
   const done = (mail, sz) => {
+    heroCta(true);
     form.innerHTML = `<div class="ok"><p class="m14 sq">Bestätigt</p><h3 class="t3">Du stehst auf der Liste</h3><p>Am Donnerstag, 14. Januar, um 18 Uhr kommt der Link an <b>${esc(mail)}</b>${sz ? `. Wir merken uns Größe ${esc(sz)}` : ''}.</p><p class="m12" style="opacity:.7">Prototyp: Die Adresse wird noch nicht gespeichert. Im Live-Betrieb kommt hier eine Bestätigungsmail (Double-Opt-in).</p><button type="button" class="linkbtn m14" id="wlReset">Andere Adresse eintragen</button></div>`;
   };
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
@@ -279,8 +282,13 @@
   form.addEventListener('submit', e => {
     e.preventDefault();
     const mail = $('#wlMail').value.trim(), m = $('#wlMsg');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { m.textContent = 'Bitte gib eine gültige E-Mail-Adresse ein.'; $('#wlMail').focus(); return; }
-    if (!$('#wlOk').checked) { m.textContent = 'Bitte bestätige, dass wir dir schreiben dürfen.'; return; }
+    /* Beide Felder auf einmal prüfen: eine Meldung nennt alles, was fehlt */
+    const badMail = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail), badOk = !$('#wlOk').checked;
+    M.invalid($('#wlMail'), badMail); M.invalid($('#wlOk'), badOk);
+    if (badMail || badOk) {
+      m.textContent = badMail && badOk ? 'Bitte gib eine gültige E-Mail-Adresse ein und bestätige, dass wir dir schreiben dürfen.' : badMail ? 'Bitte gib eine gültige E-Mail-Adresse ein.' : 'Bitte bestätige, dass wir dir schreiben dürfen.';
+      (badMail ? $('#wlMail') : $('#wlOk')).focus(); return;
+    }
     try { localStorage.setItem(KEY, JSON.stringify({ mail, size })); } catch { /* ohne Speicher */ }
     done(mail, size);
   });
@@ -289,7 +297,7 @@
     if (b) { size = size === b.dataset.s ? '' : b.dataset.s; $$('#wlSize .opt').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === size)); return; }
     if (e.target.id !== 'wlReset') return;
     try { localStorage.removeItem(KEY); } catch { /* ohne Speicher */ }
-    blank(); $('#wlMail').focus();
+    blank(); heroCta(false); $('#wlMail').focus();
   });
 
   $('#copy').addEventListener('click', async () => {
