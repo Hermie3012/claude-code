@@ -27,6 +27,12 @@
    Court-Karte mit dem Ball auf der Lob-Bahn als Fortschritt bis zum Drop. */
 .dhero{display:flex;flex-direction:column;justify-content:flex-end;gap:var(--g24);min-height:100svh;padding:calc(20vw * 1.46 + 96px) var(--g) var(--g);color:var(--cream)}
 @media(min-width:768px){.dhero{padding-top:calc(min(13vw, 230px, 26vh) * 1.46 + 110px)}}
+/* Lob-Bahn: der Ball (das O) fällt auf die Warteliste. Nur ab Tablet, auf dem Handy liegt der Knopf unter dem Text */
+.dhero{position:relative}
+.dh-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.dh-arc .dot{fill:none;stroke:var(--cream);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:7 21;opacity:.6}
+.dh-arc .rv{fill:none;stroke:#fff;stroke-width:12;stroke-dasharray:1 1}
+.dh-row,.dh-sub{position:relative}
 .dh-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--g24) var(--g)}
 .dhero h1{max-width:9em}
 .cd{display:flex;gap:var(--g24)}
@@ -86,6 +92,7 @@
 
 <main>
   <section class="dhero" id="top" data-bg="black" aria-labelledby="dT">
+    <svg class="dh-arc" id="dhArc" aria-hidden="true" hidden><mask id="dhArcM" maskUnits="userSpaceOnUse"><path class="rv" id="dhArcR" pathLength="1"/><ellipse id="dhArcO" fill="#000"/></mask><path class="dot" id="dhArcP" mask="url(#dhArcM)"/></svg>
     <div class="dh-row">
       <div>
         <p class="m14 sq" data-fade>Drop 01 · Court Club</p>
@@ -179,6 +186,39 @@
   $$('[data-letters]').forEach(el => { el.insertAdjacentHTML('afterbegin', letter('L') + letter('O') + letter('B')); });
   M.header($('#top'));
 
+  /* Lob-Bahn im Hero: vom O (Scheitel) auf den Wartelisten-Knopf. Quadratische Kurve mit dem Kontrollpunkt
+     auf halber Breite in Scheitelhöhe: x läuft gleichmäßig, y wächst mit dem Quadrat, also ein echter Fall. */
+  const arc = $('#dhArc'), arcBtn = $('.dh-sub .btn'), hero = $('#top');
+  let arcLen = [], arcDrawn = false;
+  const arcGeo = () => {
+    const W = innerWidth, g = M.clamp(W * .0156, 16, 40);
+    const lh = Math.max(24, Math.min(W * .13, 230, innerHeight * .26));
+    const ox = g + .86 * lh + (W - 2 * g - 2.82 * lh) / 2 + .6 * lh, oy = g + lh / 2;
+    const r = arcBtn.getBoundingClientRect(), h = hero.getBoundingClientRect();
+    const xl = r.left + r.width / 2, yl = r.top - h.top - 10;
+    arc.hidden = W < 768 || xl < ox + 160;
+    if (arc.hidden) return;
+    arc.setAttribute('viewBox', `0 0 ${W} ${hero.offsetHeight}`);
+    const d = `M${ox.toFixed(1)} ${oy.toFixed(1)}Q${((ox + xl) / 2).toFixed(1)} ${oy.toFixed(1)} ${xl.toFixed(1)} ${yl.toFixed(1)}`;
+    $('#dhArcP').setAttribute('d', d); $('#dhArcR').setAttribute('d', d);
+    const e = $('#dhArcO'); e.setAttribute('cx', ox.toFixed(1)); e.setAttribute('cy', oy.toFixed(1)); e.setAttribute('rx', (.6 * lh + 14).toFixed(1)); e.setAttribute('ry', (.5 * lh + 14).toFixed(1));
+    /* Bogenlänge nach gleichen Zeitschritten: daraus die Keyframes, damit die Linie wie ein fallender Ball schneller wird */
+    let s = 0, px = ox, py = oy; arcLen = [0];
+    for (let i = 1; i <= 40; i++) { const u = i / 40, x = ox + (xl - ox) * u, y = oy + (yl - oy) * u * u; s += Math.hypot(x - px, y - py); arcLen.push(s); px = x; py = y; }
+    if (arcDrawn) $('#dhArcR').style.strokeDashoffset = 0;
+  };
+  const arcDraw = () => {
+    arcDrawn = true; const rv = $('#dhArcR');
+    if (arc.hidden || M.reduced) { rv.style.strokeDashoffset = 0; return; }
+    const S = arcLen[arcLen.length - 1];
+    rv.animate(arcLen.map((l, i) => ({ strokeDashoffset: 1 - l / S, offset: i / (arcLen.length - 1) })), { duration: 1150, easing: 'linear', fill: 'forwards' })
+      .finished.then(() => { rv.style.strokeDashoffset = 0; arcBtn.animate([{ transform: 'none' }, { transform: 'scale(1.06,.9)', offset: .28 }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.34,1.56,.64,1)' }); });
+  };
+  $('#dhArcR').style.strokeDashoffset = 1;
+  arcGeo(); addEventListener('resize', () => requestAnimationFrame(arcGeo));
+  document.fonts?.ready?.then(arcGeo);
+  M.ready(() => setTimeout(arcDraw, 700));
+
   /* Termine: Warteliste offen seit 1. Dezember, Drop am Freitag, 15. Januar 2027, 18 Uhr MEZ */
   const OPEN = new Date('2026-12-01T00:00:00+01:00'), DROP = new Date('2027-01-15T18:00:00+01:00');
   const frac = () => Math.min(1, Math.max(.03, (Date.now() - OPEN) / (DROP - OPEN)));
@@ -206,10 +246,10 @@
   tick(); setInterval(tick, 1000);
   setInterval(() => { if (!live) { fig.set(frac()); pct(); } }, 60000);
 
-  /* Teaser: drei Teile als Zeichnung, der Rest verschlossen */
+  /* Teaser: drei Teile, freigestellt wo es ein Render gibt, sonst als Zeichnung; der Rest verschlossen */
   const byId = Object.fromEntries(LOB_PRODUCTS.map(p => [p.id, p]));
   const T = [['bandeja-shirt', 'weiss', 'Signature, 98 Gramm'], ['court-hoodie', 'blau', 'Schwere Baumwolle, Rückendruck'], ['club-crew', 'gelb', 'In der Farbe des Balls']];
-  $('#tg').innerHTML = T.map(([id, c, t], i) => { const p = byId[id]; return `<figure class="card" data-fade style="--d:${(i * .1).toFixed(1)}s;margin:0"><div class="ph">${p.photos && p.photos[0] && (!p.photoColor || p.photoColor === c) ? `<img src="${esc(p.photos[0])}" alt="${esc(`${p.name} in ${LOB_COLORS[c].n}`)}" loading="lazy" decoding="async">` : flat(p.type, LOB_COLORS[c].h, 'front', `${p.name} in ${LOB_COLORS[c].n}`)}<span class="tag">Drop 01</span></div><figcaption class="card-t"><span class="t7">${esc(p.name)}</span><span class="m14">${esc(t)}</span></figcaption></figure>`; }).join('') +
+  $('#tg').innerHTML = T.map(([id, c, t], i) => { const p = byId[id]; return `<figure class="card" data-fade style="--d:${(i * .1).toFixed(1)}s;margin:0"><div class="ph">${p.cut && (!p.photoColor || p.photoColor === c) ? `<img class="cut" src="${esc(p.cut[0])}" alt="${esc(`${p.name} in ${LOB_COLORS[c].n}`)}" loading="lazy" decoding="async">` : flat(p.type, LOB_COLORS[c].h, 'front', `${p.name} in ${LOB_COLORS[c].n}`)}<span class="tag">Drop 01</span></div><figcaption class="card-t"><span class="t7">${esc(p.name)}</span><span class="m14">${esc(t)}</span></figcaption></figure>`; }).join('') +
     `<div class="lock" data-fade style="--d:.3s"><div><b class="t1">+9</b><span class="m14">weitere Teile am 15. Januar</span></div></div>`;
   const cut = (byId['bandeja-shirt'].cut || [])[1], ff = $('#ftFloat');
   ff.innerHTML = cut ? `<img class="cut" src="${esc(cut)}" alt="" decoding="async">` : flat('jersey', LOB_COLORS.weiss.h, 'back', '');

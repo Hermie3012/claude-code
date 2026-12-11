@@ -40,7 +40,7 @@ window.LOB_PRODUCTS = [
     care: 'Bei 30 °C auf links waschen, nicht in den Trockner, Reflexdruck nicht bügeln.',
     /* 3D-Renderings des weißen Shirts; bei Blau und Schwarz bleibt die Zeichnung */
     photos: ['assets/img/bandeja-shirt-front.jpg', 'assets/img/bandeja-shirt-back.jpg', 'assets/img/bandeja-shirt-detail.jpg'], photoColor: 'weiss',
-    cut: ['assets/img/bandeja-shirt-front-cut.png', 'assets/img/bandeja-shirt-back-cut.png'] },
+    cut: ['assets/img/bandeja-shirt-front-cut.webp', 'assets/img/bandeja-shirt-back-cut.webp'] },
   { id: 'vibora-skort', name: 'Víbora Skort', line: 'court', type: 'skirt', price: 85, badge: '',
     colors: ['weiss', 'schwarz'], sizes: ['XS', 'S', 'M', 'L', 'XL'], out: [], low: { XS: 2 },
     desc: 'Plissierter Skort mit integrierter Shorts und Balltasche am Bein.',

@@ -3,6 +3,7 @@
    Intro aus schrägen Lamellen, Zeilen steigen aus einer Maske, Hintergrundfarbe wechselt pro Abschnitt.
    Akzent = Court-Blau aus der Kollektion; für ein anderes Signal nur --accent ändern. */
 @font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-arrows.woff2) format("woff2");unicode-range:U+2190-2193}
 @font-face{font-family:"DM Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/dm-mono-500-latin.woff2) format("woff2")}
 @font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin.woff2) format("woff2")}
 :root{color-scheme:light;--cream:#fdf8f2;--black:#111111;--grey:#e6e6e6;--mgrey:#6e6e6e;--peach:#e3d6c9;--accent:#1b3fa6;--yellow:#d9f43c;
@@ -185,7 +186,7 @@ p,dd,figcaption{text-wrap:pretty}
 .ft-float{position:absolute;right:0;bottom:90px;width:max(129px,18.4vw);pointer-events:none;opacity:0;transition:opacity 1s var(--io) .3s}
 .ft-float.in{opacity:1}
 .ft-float .flat{display:block;width:100%;height:auto;transform:rotate(-8deg);filter:drop-shadow(0 24px 30px rgba(0,0,0,.25))}
-@media(max-width:767px){.ft-float{top:90px;bottom:auto;right:var(--g)}}
+@media(max-width:767px){.ft-float{top:90px;bottom:auto;right:var(--g)}.ft small{padding-right:140px}}
 @media(min-width:1024px){.ft-float{right:24vw;bottom:3.5vw}}
 .ft small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px var(--g)}
 

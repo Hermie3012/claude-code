@@ -47,7 +47,7 @@
   /* ---------- Hero: das Signature-Shirt über dem Court, eine Lob-Bahn hat ihren Scheitel genau im O des großen Logos ---------- */
   const sig = byId['bandeja-shirt'];
   const heroArt = $('#heroArt'), heroCut = (sig.cut || [])[0];
-  heroArt.innerHTML = `<svg class="hero-arc" aria-hidden="true"><mask id="heroArcM" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="#fff"/><ellipse id="heroArcO" fill="#000"/></mask><path id="heroArc" pathLength="1" mask="url(#heroArcM)"/></svg>` +
+  heroArt.innerHTML = `<svg class="hero-arc" aria-hidden="true"><mask id="heroArcM" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="#fff"/><ellipse id="heroArcO" fill="#000"/></mask><path id="heroArc" mask="url(#heroArcM)"/></svg>` +
     (heroCut ? `<img class="hero-shirt" src="${esc(heroCut)}" alt="" decoding="async" fetchpriority="high">` : `<div class="hero-shirt">${flat(sig.type, C.weiss.h, 'front', '')}</div>`) + '<i class="hero-floor"></i>';
   /* Lage des O, wenn das Logo groß ist (wie in LOBM.header): daraus die Bahn, symmetrisch um das O */
   const heroArc = () => {
@@ -126,6 +126,9 @@
 
   /* ---------- Kollektion ---------- */
   const cardMedia = (p, col) => {
+    const tag = p.badge ? `<span class="tag">${esc(p.badge)}</span>` : '';
+    /* Freigestellt auf Pfirsich: gleicher Rand wie die Zeichnungen, egal wie eng der Render gerahmt ist */
+    if (p.cut && (!p.photoColor || p.photoColor === col)) return img(p.cut[0], `${p.name} in ${C[col].n}`, 'cut front') + (p.cut[1] ? img(p.cut[1], '', 'cut back') : '') + tag;
     const f = shot(p, col, 0), b = shot(p, col, 1);
     const front = f ? img(f, `${p.name} in ${C[col].n}`, 'front') : flat(p.type, C[col].h, 'front', `${p.name} in ${C[col].n}`).replace('class="flat"', 'class="flat front"');
     /* Ohne Rückenfoto bleibt das Foto stehen und zoomt beim Hover leicht, statt auf eine Zeichnung zu springen */
