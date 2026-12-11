@@ -123,7 +123,7 @@ p,dd,figcaption{text-wrap:pretty}
 /* Menü: schwarze Fläche, große Versalien, andere Einträge werden beim Hover grau */
 .menu,.search{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;overflow:auto;visibility:hidden;opacity:0;transition:opacity .45s var(--io),visibility .45s}
 .menu{background:var(--black);color:var(--cream)}
-.menu.open,.search.open{visibility:visible;opacity:1}
+.menu.open,.search.open{visibility:visible;opacity:1;transition:opacity .45s var(--io),visibility 0s}
 .ov-top{display:flex;justify-content:space-between;align-items:center;min-height:var(--bar,74px);padding:0 var(--g)}
 .ov-top .wm{display:block;width:85px;height:auto;color:var(--accent)}
 .menu .ov-top .wm{color:var(--cream)}
@@ -192,9 +192,9 @@ p,dd,figcaption{text-wrap:pretty}
 
 /* Bag und Dialoge */
 .scrim{position:fixed;inset:0;z-index:80;background:rgba(17,17,17,.45);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
-.scrim.on{opacity:1;visibility:visible}
+.scrim.on{opacity:1;visibility:visible;transition:opacity .4s,visibility 0s}
 .drawer{position:fixed;top:0;right:0;bottom:0;z-index:90;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;width:min(520px,100%);background:var(--cream);color:var(--black);transform:translateX(100%);visibility:hidden;transition:transform .7s var(--out),visibility .7s}
-.drawer.open{transform:none;visibility:visible}
+.drawer.open{transform:none;visibility:visible;transition:transform .7s var(--out),visibility 0s}
 .dh{display:flex;justify-content:space-between;align-items:center;min-height:var(--bar,74px);padding:0 var(--g);border-bottom:1px solid var(--grey)}
 .dh button{padding:8px 2px;border:0;background:none;cursor:pointer}
 .ship{padding:var(--g);border-bottom:1px solid var(--grey)}

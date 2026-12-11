@@ -284,7 +284,7 @@
     <div class="pi">
       <div class="pi-h">
         ${p.badge ? `<span class="m12 sq">${esc(p.badge)}</span>` : ''}
-        <h1 class="t7">${esc(p.name)}</h1>
+        <h1 class="t7" tabindex="-1">${esc(p.name)}</h1>
         <p class="m14">${fmt(p.price)} <span class="mute">inkl. MwSt., zzgl. Versand</span></p>
         <p class="d">${esc(p.desc)}</p>
         <div class="buy" id="buy">
@@ -353,19 +353,24 @@
   const flyToBag = (from, p, color, done) => {
     const btn = $('#bagBtn'), tgt = $('#bagCount');
     if (M.reduced || !from || !tgt.getClientRects().length) { done(); return; }
-    const a = from.getBoundingClientRect(), b = tgt.getBoundingClientRect();
+    /* Start am Foto, wenn es im Bild ist; sonst (auf dem Handy oft weggescrollt) am Knopf, auf den getippt wurde */
+    let a = from.getBoundingClientRect(); const b = tgt.getBoundingClientRect();
+    const vt = Math.max(a.top, 0), vb = Math.min(a.bottom, innerHeight);
+    if (vb - vt < 120) { const r = $('#add').getBoundingClientRect(), s = Math.min(160, innerWidth * .36); a = { left: r.left + r.width / 2 - s / 2, width: s, vy: r.top + r.height / 2 }; }
     const c = p.cut && p.cut[0] && (!p.photoColor || p.photoColor === color) ? p.cut[0] : '';
     const w = Math.min(a.width * .8, 220), h = w * 4 / 3;
     const g = document.createElement('div');
     g.className = 'fly'; g.setAttribute('aria-hidden', 'true'); g.style.width = w + 'px'; g.style.height = h + 'px';
     g.innerHTML = c ? `<img src="${esc(c)}" alt="">` : flat(p.type, C[color].h, 'front', '');
     document.body.append(g);
-    const x0 = a.left + a.width / 2, y0 = a.top + Math.min(a.height, innerHeight) / 2, x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
-    const top = Math.max(24, Math.min(y0, y1) - Math.max(90, Math.abs(x1 - x0) * .3)), cx = (x0 + x1) / 2, cy = 2 * top - (y0 + y1) / 2;
+    const x0 = a.left + a.width / 2, y0 = a.vy ?? (Math.max(a.top, 0) + Math.min(a.bottom, innerHeight)) / 2, x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
+    /* Die Bag sitzt oben am Rand: der Scheitel liegt knapp über ihr (A), damit das Teil im Bild bleibt und zum Schluss
+       hineinfällt. Kontrollpunkt so gewählt, dass die Kurve genau A erreicht: cy = A - sqrt((A - y0)(A - y1)). */
+    const lo = Math.min(y0, y1), A = Math.min(Math.max(14, lo - 18), lo - 1), cx = (x0 + x1) / 2, cy = A - Math.sqrt(Math.max(0, (A - y0) * (A - y1)));
     const end = 30 / w, N = 30, k = [];
     for (let i = 0; i <= N; i++) {
       const t = i / N, x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * x1, y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * y1;
-      const sc = 1 + (end - 1) * t ** 1.4;
+      const sc = 1 + (end - 1) * t;
       k.push({ transform: `translate(${(x - w / 2).toFixed(1)}px,${(y - h / 2).toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${(-10 * t).toFixed(1)}deg)`, opacity: t > .92 ? (1 - t) / .08 : 1 });
     }
     g.animate(k, { duration: 640, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' }).onfinish = () => {
@@ -417,7 +422,8 @@
     panels[name] = open;
     const el = $('#' + name), btn = $(name === 'menu' ? '#menuBtn' : '#searchBtn');
     btn.setAttribute('aria-expanded', open);
-    if (open) { el.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('open'))); M.lock(true); $(name === 'menu' ? '#menuClose' : '#q').focus(); }
+    /* Fokus erst setzen, wenn das Panel sichtbar ist: an einem visibility:hidden-Element prallt focus() ab */
+    if (open) { el.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('open'); if (panels[name]) $(name === 'menu' ? '#menuClose' : '#q').focus({ preventScroll: true }); })); M.lock(true); }
     else { el.classList.remove('open'); el.hidden = true; M.lock(false); if (el.contains(document.activeElement) || document.activeElement === document.body) btn.focus({ preventScroll: true }); }
   };
   const closeHeader = () => { setPanel('menu', false); setPanel('search', false); };
@@ -479,7 +485,8 @@
     }
     requestAnimationFrame(() => { onHead(); M.tone(); });
   };
-  addEventListener('hashchange', () => { closeBag(); closeModal(); closeHeader(); show(location.hash.slice(1)); });
+  /* Beim Wechsel auf eine Produktseite verschwindet der angeklickte Link: Fokus auf den Produktnamen, damit Tastatur und Screenreader nicht im Leeren landen */
+  addEventListener('hashchange', () => { closeBag(); closeModal(); closeHeader(); show(location.hash.slice(1)); if (onPDP()) $('#pdp h1')?.focus({ preventScroll: true }); });
 
   renderGrid();
   renderBag();
