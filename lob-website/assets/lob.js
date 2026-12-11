@@ -9,6 +9,9 @@ window.LOB = (() => {
   const RISE = 46;
   const PL = 'M0 0H26V76H86V100H0Z', PB = 'M228 0H274C292 0 302 11 302 25C302 36 296 44 287 48C298 52 304 61 304 74C304 90 292 100 274 100H228Z M254 22H270C276 22 279 25 279 30C279 35 276 38 270 38H254Z M254 59H272C279 59 282 63 282 68C282 74 279 78 272 78H254Z';
   const PO = 'M146 0H166A50 50 0 0 1 166 100H146A50 50 0 0 1 146 0Z M146 26H166A24 24 0 0 1 166 74H146A24 24 0 0 1 146 26Z';
+  /* Einzelne Buchstaben für die Kopfzeile: dort laufen L, O und B beim Scrollen auseinander und wieder zusammen */
+  const LETTERS = { L: ['0 0 86 100', PL], O: ['96 0 120 100', PO], B: ['228 0 76 100', PB] };
+  const letter = k => `<svg class="lt lt-${k}" viewBox="${LETTERS[k][0]}" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="${LETTERS[k][1]}"/></svg>`;
   const wordmark = (label = 'LOB') =>
     `<svg class="wm" viewBox="0 0 304 ${100 + RISE}" role="img" aria-label="${esc(label)}"><g fill="currentColor" fill-rule="evenodd"><g transform="translate(0 ${RISE})"><path class="wl" d="${PL}"/><path class="wb" d="${PB}"/></g><path class="wo" d="${PO}"/></g></svg>`;
 
@@ -29,6 +32,14 @@ window.LOB = (() => {
     jacket: { o: 'M78 20H122L124 34L160 44L190 172L170 180L150 92L150 194L50 194L50 92L30 180L10 172L40 44L76 34Z',
       d: ['M76 34Q100 42 124 34', 'M100 22V194', 'M97 44H103V56H97Z', 'M112 74L138 70', 'M50 184H150', 'M13 160L33 168', 'M187 160L167 168', 'M64 40L50 92', 'M136 40L150 92'],
       b: ['M44 64Q100 74 156 64', 'M50 184H150', 'M64 40L50 92', 'M136 40L150 92'], logo: [72, 74, 8], back: [100, 104, 28], z: '70 16 76 70' },
+    /* Signature-Shirt: Raglan ohne Schulternaht, Mesh an den Seiten und im Rücken, Laser-Lochung, reflektierender Lob-Bogen hinten */
+    jersey: { o: 'M80 22Q100 38 120 22L156 34L188 74L166 92L148 80L150 198Q100 210 50 198L52 80L34 92L12 74L44 34Z',
+      d: ['M82 25Q100 46 118 25', 'M84 27L52 80', 'M116 27L148 80', 'M16 68L38 86', 'M184 68L162 86', 'M50 189Q100 199 150 189', 'M100 40V58'],
+      b: ['M82 24Q100 32 118 24', 'M84 26L52 80', 'M116 26L148 80', 'M50 189Q100 201 150 189'],
+      m: ['M52 80L66 92L64 196L50 194Z', 'M148 80L134 92L136 196L150 194Z'],
+      mb: ['M52 80L66 92L64 196L50 194Z', 'M148 80L134 92L136 196L150 194Z', 'M84 26Q100 34 116 26L136 58Q100 70 64 58Z'],
+      pf: [...Array(5)].flatMap((_, r) => [...Array(4)].map((_, c) => [[71 + c * 6 + (r % 2) * 3, 100 + r * 6], [111 + c * 6 + (r % 2) * 3, 100 + r * 6]]).flat()),
+      sb: ['M70 160Q100 104 130 160'], dot: [100, 124, 5], logo: [119, 64, 7], back: [100, 176, 12], z: '60 14 80 80' },
     polo: { o: 'M78 24Q100 34 122 24L158 36L184 72L164 88L148 76L150 200L50 200L52 76L36 88L16 72L42 36Z',
       d: ['M80 22L68 42L97 52', 'M120 22L132 42L103 52', 'M96 40V84H104V40', 'M98 58A2 2 0 1 0 102 58A2 2 0 1 0 98 58', 'M98 72A2 2 0 1 0 102 72A2 2 0 1 0 98 72', 'M20 66L39 82', 'M180 66L161 82', 'M50 190H150'],
       b: ['M80 24Q100 30 120 24', 'M76 22L70 34Q100 42 130 34L124 22', 'M50 190H150'], logo: [128, 70, 8], back: [100, 100, 24], z: '62 14 76 80' },
@@ -61,11 +72,16 @@ window.LOB = (() => {
     const line = dark ? 'rgba(255,255,255,.62)' : 'rgba(12,12,14,.74)';
     const stripe = dark ? '#f4f4f2' : (lum(hex) > .6 ? '#141416' : '#ffffff');
     const det = view === 'back' ? (f.b || []) : (f.d || []);
+    const back = view === 'back', mz = back ? f.mb : f.m, st = back ? (f.sb || f.s) : f.s;
+    const mesh = mz ? `<g fill="url(#${dark ? 'lobMesh' : 'lobMeshInk'})" stroke="${line}" stroke-width="1" vector-effect="non-scaling-stroke">${mz.map(p => `<path d="${p}" vector-effect="non-scaling-stroke"/>`).join('')}</g>` : '';
+    const holes = f.pf && !back ? `<g fill="${line}" opacity=".7">${f.pf.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.1"/>`).join('')}</g>` : '';
+    const ball = f.dot && back ? `<circle cx="${f.dot[0]}" cy="${f.dot[1]}" r="${f.dot[2]}" fill="${stripe}"/>` : '';
     const lg = view === 'back' ? f.back : f.logo;
     const vb = view === 'detail' ? f.z : '0 0 200 220';
     const txt = lg ? `<text x="${lg[0]}" y="${lg[1]}" font-size="${lg[2]}" text-anchor="middle" dominant-baseline="middle" fill="${line}" style="font-weight:800;font-stretch:125%;letter-spacing:-.02em">LOB</text>` : '';
     return `<svg class="flat" viewBox="${vb}" role="img" aria-label="${esc(label)}"><path d="${f.o}" fill="${hex}"/><path d="${f.o}" fill="url(#lobShade)"/>` +
-      (f.s ? `<g fill="none" stroke="${stripe}" stroke-width="4" stroke-linecap="square">${f.s.map(p => `<path d="${p}"/>`).join('')}</g>` : '') +
+      mesh + holes +
+      (st ? `<g fill="none" stroke="${stripe}" stroke-width="4" stroke-linecap="square">${st.map(p => `<path d="${p}"/>`).join('')}</g>` : '') + ball +
       `<g fill="none" stroke="${line}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">` +
       det.map(p => `<path d="${p}" vector-effect="non-scaling-stroke"/>`).join('') +
       `<path d="${f.o}" vector-effect="non-scaling-stroke" stroke-width="1.6"/></g>${txt}</svg>`;
@@ -151,5 +167,5 @@ window.LOB = (() => {
   };
   const fmt = n => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n);
 
-  return { esc, wordmark, flat, defs, court, fmt, types: Object.keys(F) };
+  return { esc, wordmark, letter, flat, defs, court, fmt, types: Object.keys(F) };
 })();

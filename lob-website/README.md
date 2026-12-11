@@ -4,24 +4,31 @@ Zwei Seiten, ohne Build-Schritt, reines HTML/CSS/JS:
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | Shop-Prototyp: Preloader, Court-Hero, Statement, „Ein Tag in LOB“ (Uhr), Konfigurator, Kollektion mit Filtern, Story, Linien, Details, Lookbook, Newsletter, Produktseiten (`#p-…`), Bag, Suche, Menü |
-| `drop.html` | Pre-Launch-Seite: Countdown, Court-Rahmen mit Fortschritts-Ball, Warteliste mit Größenwahl, drei Teaser-Teile, FAQ |
+| `index.html` | Shop-Prototyp: Hero mit Court-Luftbild, Kapitel-Slider, Auswahl-Liste, Kollektion mit Filtern, Court-Statement, Drop-Termin, Signature-Karte „Bandeja Shirt“ mit Hotspots, Archiv, Lookbook, Produktseiten (`#p-…`), Bag, Suche, Menü, Newsletter |
+| `drop.html` | Pre-Launch-Seite: Countdown, Court-Karte mit Fortschritts-Ball, Warteliste mit Größenwahl, Teaser, Fakten, FAQ |
 | `assets/products.js` | **Alle Produkte, Preise, Farben, Größen, Texte, Lookbook-Bilder** – hier wird gepflegt |
-| `assets/lob.js` | Zeichnungen: Wortmarke, technische Flats der Kleidung, Court mit Lob-Flugbahn |
-| `assets/base.css`, `assets/shop.css` | Gestaltung (Farben ganz oben in `base.css` unter `:root`) |
-| `assets/shop.js` | Shop-Logik und Scroll-Szenen der Startseite |
-| `assets/motion.js` | Bewegung: weiches Scrollen, Preloader, Wort-Einblendungen, Wort-für-Wort-Färbung, Sticky-Szenen |
+| `assets/lob.js` | Zeichnungen: Wortmarke, technische Flats der Kleidung (inkl. Jersey), Court mit Lob-Flugbahn |
+| `assets/base.css` | Farben, Schriften, Abstände (alles ganz oben unter `:root`), Header, Splash, Menü, Footer |
+| `assets/shop.css` | Sektionen der Startseite und Produktseite |
+| `assets/shop.js` | Shop-Logik, Slider, Hotspots, Drag-Leisten |
+| `assets/motion.js` | Bewegung: weiches Scrollen, Splash-Balken, Zeilen-Einblendungen, Hintergrund-Wechsel, Header-Logo, Parallax |
 | `assets/vendor/lenis.min.js` | Lenis 1.3.27 (MIT-Lizenz, siehe `LENIS-LICENSE.txt`) für das weiche Scrollen |
 | `assets/img/` | Ablage für eure Fotos |
 
 ## Gestaltung und Bewegung
 
-Der Look orientiert sich am Stil von vonder.ai (ruhiges Off-White, leichte Serifenschrift, kleine Versal-Labels, Pill-Navigation), mit eigenen Inhalten und eigener Marke. Schriften: Newsreader und Zalando Sans (Google Fonts).
+Aufbau, Typografie und Animationen orientieren sich an carlossainz.es: breite, schwere Versal-Headlines, kursive Serif-Akzente, Mono-Labels mit Quadrat, durchgehende Farbflächen pro Sektion. Inhalte, Bilder und Marke sind komplett eigene (LOB), es wird nichts von der Vorlage übernommen.
 
-- **Wortmarke:** L und B stehen auf der Grundlinie, das O ist nach oben gesetzt. Die drei Buchstaben bilden ein Dreieck, das O ist der Ball am höchsten Punkt des Lobs. Höhe einstellbar über `RISE` in `assets/lob.js`.
-- **Preloader:** L und B steigen auf, das O fällt von oben ein; danach gleitet die Fläche nach oben weg. Klick überspringt.
-- **Scroll-Szenen:** Hero-Rahmen öffnet sich zur Vollfläche, die Uhr läuft von 06 bis 24 Uhr mit wechselnden Outfits, Lob-Bahnen zeichnen sich, Detail-Karten laufen seitlich.
-- **Barrierearm:** Bei „Bewegung reduzieren“ im Betriebssystem entfallen Preloader, weiches Scrollen und Animationen.
+- **Farben:** Creme `#fdf8f2`, Schwarz `#111111`, Pfirsich `#e3d6c9`, Akzent Court-Blau `#1b3fa6`, Ball-Gelb `#d9f43c`. Der Akzent steckt in einer einzigen Variable `--accent` in `assets/base.css`; für Rot z. B. `#e8092b` eintragen.
+- **Schriften:** Archivo (breit, 900), Instrument Serif (kursiv) und DM Mono, alle frei über Google Fonts. Sie ersetzen die kommerziellen Schriften der Vorlage.
+- **Wortmarke:** L und B auf der Grundlinie, das O nach oben gesetzt: ein Dreieck, das O ist der Ball am höchsten Punkt des Lobs. Höhe über `RISE` in `assets/lob.js`.
+- **Splash:** Zwei Reihen schräger Balken klappen beim Laden weg und beim Seitenwechsel wieder zu.
+- **Header:** Das Logo steht über die ganze Breite im Hero und schrumpft beim Scrollen in die Leiste, die Navigation rückt nach.
+- **Zeilen-Einblendung:** Headlines steigen Zeile für Zeile aus einer Maske auf; der Seitenhintergrund wechselt weich pro Sektion.
+- **Kapitel-Slider:** Am Desktop folgt ein „Nächste Folie“-Cursor der Maus, sonst runde Pfeile; Fortschrittsbalken, Tastatur und Wischen.
+- **Signature „Bandeja Shirt“:** Vorder- und Rückseite mit sechs Hotspots (Plus dreht sich, Text klappt auf).
+- **Drag-Leisten:** Lookbook, Produktgalerie und „Passt dazu“ lassen sich mit der Maus ziehen („Ziehen“-Cursor).
+- **Barrierearm:** Bei „Bewegung reduzieren“ im Betriebssystem entfallen Splash, weiches Scrollen und Animationen.
 
 ## Ansehen
 

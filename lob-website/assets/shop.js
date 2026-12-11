@@ -1,12 +1,13 @@
-/* LOB Shop-Prototyp: Szenen, Kollektion, Produktseite (#p-…), Bag, Suche, Menü, Dialoge */
+/* LOB Shop-Prototyp: Kopfzeile mit schrumpfendem Logo, Kapitel-Slider, Auswahl, Kollektion, Signature-Shirt mit Hotspots,
+   Parallax-Flächen, Lookbook zum Ziehen, Produktseite (#p-…), Bag, Suche, Menü, Dialoge */
 {
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const { esc, flat, fmt, wordmark, court, defs } = LOB;
-  const M = LOBM, { clamp, ease, sticky } = M;
+  const { esc, flat, fmt, wordmark, letter, court, defs } = LOB;
+  const M = LOBM, { clamp } = M;
   const P = LOB_PRODUCTS, C = LOB_COLORS, G = LOB_GROUPS, LOOKS = LOB_LOOKS;
   const byId = Object.fromEntries(P.map(p => [p.id, p]));
   const LINES = { court: 'Court', club: 'Club', acc: 'Accessoires' };
-  const TYPES = { hoodie: 'Hoodie Kapuzenpullover', tee: 'T-Shirt Tee', crew: 'Sweatshirt Pullover Crewneck', jacket: 'Jacke Windbreaker', polo: 'Polo Shirt', tank: 'Top Tank', shorts: 'Shorts kurze Hose', skirt: 'Rock Skort', pant: 'Hose Jogger Track', cap: 'Kappe Mütze Cap', socks: 'Socken', bag: 'Tasche Bag Tote' };
+  const TYPES = { hoodie: 'Hoodie Kapuzenpullover', tee: 'T-Shirt Tee', jersey: 'Shirt T-Shirt Trikot Funktionsshirt Signature', crew: 'Sweatshirt Pullover Crewneck', jacket: 'Jacke Windbreaker', polo: 'Polo Shirt', tank: 'Top Tank', shorts: 'Shorts kurze Hose', skirt: 'Rock Skort', pant: 'Hose Jogger Track', cap: 'Kappe Mütze Cap', socks: 'Socken', bag: 'Tasche Bag Tote' };
   const FREE = 120, SHIP = 4.9, KEY = 'lob-bag-v1';
   const VIEWS = [
     { k: 'front', n: 'Vorderseite', note: 'Vorderseite, Studio' },
@@ -14,44 +15,124 @@
     { k: 'detail', n: 'Detail', note: 'Detail, Stoff und Naht' },
     { k: 'body', n: 'Am Körper', note: 'Am Körper auf dem Court' }
   ];
-  const sv = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">${d}</svg>`;
+  const sv = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">${d}</svg>`;
   const ICON = {
     cam: sv('<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),
-    truck: sv('<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'),
-    ret: sv('<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>'),
-    pin: sv('<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>'),
-    ball: sv('<circle cx="12" cy="12" r="8"/><path d="M6.3 6.3Q12 12 6.3 17.7M17.7 6.3Q12 12 17.7 17.7"/>'),
-    stretch: sv('<path d="M3 12h18M6 9l-3 3 3 3M18 9l3 3-3 3M12 3v18M9 6l3-3 3 3M9 18l3 3 3-3"/>'),
-    sun: sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'),
-    layers: sv('<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>')
+    plus: sv('<path d="M12 4v16M4 12h16"/>')
   };
+  const note = t => `<span class="note">${ICON.cam}<span>${esc(t)}</span></span>`;
 
   defs();
   $$('[data-wm]').forEach(el => { el.innerHTML = wordmark('LOB'); });
-  const hd = $('#hd');
+  $$('[data-letters]').forEach(el => { el.insertAdjacentHTML('afterbegin', letter('L') + letter('O') + letter('B')); });
+  const hero = $('#top');
+  const onPDP = () => !$('#pdp').hidden;
 
   /* ---------- Zustand ---------- */
-  const st = { line: 'all', color: '', sort: 'rec' };
+  const st = { line: 'all', color: '', sort: 'rec', view: 4 };
   const chosen = {};
   let cur = { id: '', color: '', size: '' };
   const load = () => { try { const b = JSON.parse(localStorage.getItem(KEY)) || []; return b.filter(i => byId[i.id] && C[i.color] && i.qty > 0); } catch { return []; } };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(bag)); } catch { /* Speicher nicht verfügbar */ } };
   let bag = load();
 
-  /* ---------- Bausteine ---------- */
-  const courtPlan = () => `<svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".6" opacity=".75"><rect x="20" y="-8" width="60" height="140"/><path d="M20 62.5H80" stroke-width="1.4"/><path d="M20 20.8H80M20 104.2H80M50 20.8V104.2"/></g></svg>`;
-  const note = t => `<span class="note">${ICON.cam}<span>${esc(t)}</span></span>`;
-  const media = (p, color, view, txt, tag) => {
-    const i = VIEWS.findIndex(v => v.k === view), src = p.photos && p.photos[i];
-    const label = `${p.name} in ${C[color].n}, ${VIEWS[i].n}`;
-    const inner = src ? `<img src="${esc(src)}" alt="${esc(label)}" loading="lazy">` : view === 'body' ? courtPlan() : flat(p.type, C[color].h, view, label);
-    return inner + (txt && !src ? note(txt) : '') + (tag ? `<span class="tag">${esc(tag)}</span>` : '');
+  /* ---------- Kopfzeile: großes Logo schrumpft in die Leiste, auf der Produktseite immer klein ---------- */
+  const onHead = M.header(hero, onPDP);
+
+  /* ---------- Hero: Court von oben als Platzhalter fürs Kampagnenfoto, leichte Parallaxe ---------- */
+  const courtTop = cx => {
+    let g = `<g transform="translate(${cx} 0)">`;
+    g += `<rect x="-330" y="-660" width="660" height="1320" fill="url(#hTurf)"/>`;
+    g += `<path d="M-330 -660H330V-575H-330Z M-330 -660H-262V-380H-330Z M-330 380H-262V660H-330Z" fill="#000" opacity=".26"/>`;
+    g += `<path d="M-330 660H330L372 742H-288Z M330 -660L372 -578V742L330 660Z" fill="#000" opacity=".3"/>`;
+    g += `<g stroke="#fdf8f2" stroke-width="4" fill="none" opacity=".92"><path d="M-330 -459H330M-330 459H330M0 -459V459"/></g>`;
+    g += `<path d="M-322 22L338 22L338 34L-322 34Z" fill="#000" opacity=".22"/><path d="M-336 0H336" stroke="#111" stroke-width="5"/><path d="M-336 0H336" stroke="#fdf8f2" stroke-width="1.5" opacity=".8"/>`;
+    g += `<g stroke="#dfeaff" stroke-width="6" opacity=".75"><path d="M-330 -660H330M-330 660H330M-330 -660V-396M330 -660V-396M-330 660V396M330 660V396"/></g>`;
+    g += `<g stroke="url(#hFence)" stroke-width="8"><path d="M-330 -396V396M330 -396V396"/></g>`;
+    for (const [x, y] of [[-338, -668], [338, -668], [-338, 668], [338, 668]]) g += `<circle cx="${x}" cy="${y}" r="7" fill="#2b2c30"/><path d="M${x} ${y}l70 150" stroke="#000" stroke-width="6" opacity=".25"/>`;
+    return g + '</g>';
   };
+  $('#heroArt').innerHTML = `<svg viewBox="0 0 1500 1210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+    <pattern id="hTurf" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(68)"><rect width="9" height="9" fill="#1b3fa6"/><path d="M0 4.5H9" stroke="#3358c8" stroke-opacity=".55"/></pattern>
+    <pattern id="hFence" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#26272b"/><path d="M0 0L8 8M8 0L0 8" stroke="#8b8c90" stroke-width=".8"/></pattern>
+    <radialGradient id="hSun" cx=".28" cy=".18" r=".9"><stop offset="0" stop-color="#fff3df" stop-opacity=".22"/><stop offset=".6" stop-color="#fff3df" stop-opacity="0"/></radialGradient>
+    <pattern id="hGround" width="140" height="140" patternUnits="userSpaceOnUse"><rect width="140" height="140" fill="#1a1b1e"/><path d="M0 0H140V140" fill="none" stroke="#24262a" stroke-width="2"/></pattern></defs>
+    <rect width="1500" height="1210" fill="url(#hGround)"/>
+    <g transform="translate(760 610) rotate(-22)">${courtTop(-790)}${courtTop(0)}${courtTop(790)}
+      <ellipse cx="146" cy="-150" rx="13" ry="6" fill="#000" opacity=".3"/><circle cx="128" cy="-176" r="9" fill="#d9f43c"/><path d="M122 -182Q128 -176 122 -170M134 -182Q128 -176 134 -170" stroke="#fff" stroke-width="1.2" fill="none"/></g>
+    <rect width="1500" height="1210" fill="url(#hSun)"/></svg>`;
+  $('#heroNote').innerHTML = ICON.cam + '<span>Platzhalter: Kampagnenfoto von oben, Court im Morgenlicht</span>';
+  const sig = byId['bandeja-shirt'];
+  $('#hcardTh').innerHTML = flat(sig.type, C.weiss.h, 'front', '');
+  $('#hcardPr').textContent = fmt(sig.price);
+  const heroArt = $('#heroArt');
+  M.scene(hero, r => { heroArt.style.transform = `translate3d(0,${Math.max(0, -r.top * .25).toFixed(1)}px,0)`; });
+
+  /* ---------- Kapitel-Slider ---------- */
+  const CH = [
+    ['Kapitel Eins', 'Der Anfang', 'Padel-Kleidung sah nach Tennisclub oder Fitnessstudio aus. LOB sollte nach keinem von beiden aussehen.', [['tee', 'weiss'], ['jersey', 'blau']]],
+    ['Kapitel Zwei', 'Der Stoff', 'Recyceltes Polyamid für das Match, 420 Gramm Bio-Baumwolle für danach. Jeder Stoff muss beides können.', [['shorts', 'schwarz'], ['hoodie', 'grau']]],
+    ['Kapitel Drei', 'Die Naht', 'Zugeschnitten und genäht in einer Familienmanufaktur in Porto. 300 Stück pro Farbe, dann ist Schluss.', [['crew', 'gelb'], ['jacket', 'schwarz']]],
+    ['Kapitel Vier', 'Der Test', 'Jeder Schnitt geht durch echte Matches. Was bei der Bandeja hochrutscht, kommt nicht in den Drop.', [['skirt', 'weiss'], ['tank', 'blau']]],
+    ['Kapitel Fünf', 'Der Drop', 'Drop 01 heißt Court Club: zwölf Teile, sechs Farben und ein Logo, das steigt wie ein Lob.', [['cap', 'schwarz'], ['bag', 'grau']]]
+  ];
+  const track = $('#chTrack');
+  track.innerHTML = CH.map(([k, n, t, imgs], i) => {
+    const pos = i % 2 ? ['tl', 'br'] : ['bl', 'tr'];
+    return `<div class="ch-slide" role="group" aria-roledescription="Folie" aria-label="${i + 1} von ${CH.length}">
+      ${imgs.map(([ty, c], j) => `<div class="ch-img ${pos[j]}">${flat(ty, C[c].h, 'front', '')}</div>`).join('')}
+      <div class="ch-txt"><p class="t3" data-lines="manual">${esc(t)}</p></div>
+      <div class="ch-meta"><span class="m14" data-lines="manual">${esc(k)}</span><h3 class="m14 mute" data-lines="manual">${esc(n)}</h3></div></div>`;
+  }).join('');
+  M.reveal(track);
+  const slides = $$('.ch-slide', track), txt = s => $$('[data-lines]', s);
+  let ci = 0, chOn = false;
+  const goCh = (i, first) => {
+    const n = slides.length; i = (i + n) % n;
+    if (!first && i === ci) return;
+    const prev = slides[ci];
+    if (!first) { txt(prev).forEach(el => { el.classList.remove('in'); el.classList.add('out'); }); prev.classList.remove('on'); }
+    ci = i;
+    const s = slides[i];
+    track.style.transform = `translate3d(${-i * 100}%,0,0)`;
+    txt(s).forEach(el => { el.classList.add('snap'); el.classList.remove('out', 'in'); void el.offsetWidth; el.classList.remove('snap'); });
+    requestAnimationFrame(() => requestAnimationFrame(() => { txt(s).forEach(el => el.classList.add('in')); s.classList.add('on'); }));
+    $('#chProg').style.width = `${(i + 1) / n * 100}%`;
+    slides.forEach((x, k) => { x.inert = k !== i; x.setAttribute('aria-hidden', k !== i); });
+  };
+  slides.forEach((x, k) => { x.inert = k !== 0; });
+  $('#chProg').style.width = `${100 / slides.length}%`;
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting && !chOn) { chOn = true; goCh(0, true); o.disconnect(); } }), { rootMargin: '0px 0px -25% 0px' }).observe($('#ch'));
+  const step = d => { if (!chOn) { chOn = true; goCh(0, true); } goCh(ci + d); };
+  $('#chHit').addEventListener('click', () => step(1));
+  $('#chNext').addEventListener('click', () => step(1));
+  $('#chPrev').addEventListener('click', () => step(-1));
+  const ch = $('#ch'), chCur = $('#chCur');
+  ch.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = ch.getBoundingClientRect(); chCur.style.transform = `translate3d(${(e.clientX - r.left).toFixed(0)}px,${(e.clientY - r.top).toFixed(0)}px,0)`; chCur.classList.add('on'); });
+  ch.addEventListener('pointerleave', () => chCur.classList.remove('on'));
+  $('#story').addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+  let sx = null;
+  $('.ch-view').addEventListener('pointerdown', e => { sx = e.clientX; });
+  addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); });
+
+  /* ---------- Auswahl: Hover tauscht das Bild ---------- */
+  const SEL = [['court-hoodie', 'blau'], ['bandeja-shirt', 'weiss'], ['glass-short', 'schwarz'], ['club-crew', 'gelb'], ['smash-windbreaker', 'schwarz']];
+  $('#selMedia').innerHTML = SEL.map(([id, c], k) => `<div class="ph${k ? '' : ' on'}" data-k="${k}">${flat(byId[id].type, C[c].h, 'front', '')}${note('Foto folgt: ' + byId[id].name)}</div>`).join('');
+  const setSel = k => $$('#selMedia .ph').forEach(el => el.classList.toggle('on', el.dataset.k === k));
+  for (const ev of ['pointerover', 'focusin']) $('#selList').addEventListener(ev, e => { const a = e.target.closest('a[data-k]'); if (a) setSel(a.dataset.k); });
+
+  /* ---------- Kollektion ---------- */
   const cardMedia = (p, col) => {
     const [f, b] = p.photos || [];
     const front = f ? `<img class="front" src="${esc(f)}" alt="${esc(p.name)}" loading="lazy">` : flat(p.type, C[col].h, 'front', `${p.name} in ${C[col].n}`).replace('class="flat"', 'class="flat front"');
     const back = b ? `<img class="back" src="${esc(b)}" alt="" loading="lazy">` : flat(p.type, C[col].h, 'back', '').replace('class="flat"', 'class="flat back"');
     return front + back + (p.badge ? `<span class="tag">${esc(p.badge)}</span>` : '');
+  };
+  const media = (p, color, view, txt) => {
+    const i = VIEWS.findIndex(v => v.k === view), src = p.photos && p.photos[i];
+    const label = `${p.name} in ${C[color].n}, ${VIEWS[i].n}`;
+    if (src) return `<img src="${esc(src)}" alt="${esc(label)}" loading="lazy">`;
+    return (view === 'body' ? flat(p.type, C[color].h, 'front', label).replace('class="flat"', 'class="flat body"') : flat(p.type, C[color].h, view, label)) + (txt ? note(txt) : '');
   };
   const pick = p => {
     if (st.color) { const c = p.colors.find(k => G[st.color].includes(k)); if (c) return c; }
@@ -61,98 +142,11 @@
     const col = pick(p);
     return `<article class="card" data-id="${p.id}">
       <a class="ph" href="#p-${p.id}" tabindex="-1" aria-hidden="true">${cardMedia(p, col)}</a>
-      <div class="row"><h3 class="lbl"><a href="#p-${p.id}">${esc(p.name)}</a>${p.line !== 'acc' ? '<span class="tg">Unisex</span>' : ''}</h3><span class="lbl price">${fmt(p.price)}</span></div>
-      <div class="row sub"><span class="lbl mute">${p.colors.length} ${p.colors.length === 1 ? 'Farbe' : 'Farben'}</span><span class="cw" role="group" aria-label="Farben von ${esc(p.name)}">${p.colors.map(k => `<button type="button" class="sw s" style="--c:${C[k].h}" data-c="${k}" aria-label="${esc(C[k].n)}" aria-pressed="${k === col}"><i></i></button>`).join('')}</span></div>
+      <div class="card-t"><h3 class="t7"><a href="#p-${p.id}">${esc(p.name)}</a></h3><span class="m14 price">${fmt(p.price)}</span></div>
+      <div class="sqs" role="group" aria-label="Farben von ${esc(p.name)}">${p.colors.map(k => `<button type="button" style="--c:${C[k].h}" data-c="${k}" aria-label="${esc(C[k].n)}" aria-pressed="${k === col}"></button>`).join('')}</div>
     </article>`;
   };
-
-  /* ---------- Hero: Rahmen öffnet sich, Court wächst ---------- */
-  const hero = $('#top');
-  const heroCourt = court($('#heroCourt'), { t: .5 });
-  M.scene(hero, r => {
-    const e = ease(clamp(sticky(r) / .75));
-    hero.style.setProperty('--e', e.toFixed(4));
-    if ($('#pdp').hidden) hd.classList.toggle('logo-on', r.bottom < 140);
-  });
-  M.ready(() => { heroCourt.play(); $$('#heroT,.hero-copy [data-reveal]').forEach(el => el.classList.add('in')); });
-
-  /* ---------- Ein Tag in LOB ---------- */
-  const MOM = [
-    { t: 'Frühes Match', ids: ['glass-short', 'bandeja-polo'], cols: ['schwarz', 'weiss'], until: 540 },
-    { t: 'Kaffee danach', ids: ['court-hoodie', 'por-tres-pant'], cols: ['grau', 'blau'], until: 780 },
-    { t: 'Zurück in der Stadt', ids: ['club-crew', 'lob-tee'], cols: ['gelb', 'weiss'], until: 1050 },
-    { t: 'Club-Abend', ids: ['smash-windbreaker', 'netz-cap'], cols: ['schwarz', 'weiss'], until: 1441 }
-  ];
-  const dial = $('#dialSvg'), dialC = $('#dialC');
-  dialC.innerHTML = `<p class="time" id="dTime">06:00</p><div class="m" id="dM"></div>`;
-  let dGeom = null, dIdx = -1, dP = 0;
-  const hhmm = m => { const k = Math.floor(m / 5) * 5; return `${String(Math.floor(k / 60) % 24).padStart(2, '0')}:${String(k % 60).padStart(2, '0')}`; };
-  const drawDial = () => {
-    const W = dial.clientWidth; if (!W) return;
-    const c = W / 2, R = c - 30, pt = (deg, rr) => [c + rr * Math.cos(deg * Math.PI / 180), c + rr * Math.sin(deg * Math.PI / 180)];
-    dial.setAttribute('viewBox', `0 0 ${W} ${W}`);
-    let g = `<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="#efeee9" stroke-opacity=".12"/>`;
-    for (let i = 0; i < 72; i++) {
-      const a = -90 + i * 5, mj = i % 12 === 0, [x1, y1] = pt(a, R - (mj ? 14 : 6)), [x2, y2] = pt(a, R);
-      g += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="#efeee9" stroke-opacity="${mj ? .75 : .28}"/>`;
-      if (mj) { const [lx, ly] = pt(a, R + 17); g += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#8e8e8e" style="font:500 11px var(--sans);letter-spacing:.06em">${String(6 + i / 4).padStart(2, '0')}</text>`; }
-    }
-    for (const m of [450, 600, 840, 1170]) { const [x, y] = pt(-90 + (m - 360) / 1080 * 360, R); g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" fill="#efeee9" opacity=".5"/>`; }
-    g += `<path id="dTrail" fill="none" stroke="#efeee9" stroke-width="1.5"/><circle id="dDot" r="5" fill="#efeee9"/>`;
-    dial.innerHTML = g;
-    dGeom = { c, R, pt };
-    setDay(dP);
-  };
-  const setDay = p => {
-    dP = p;
-    const m = 360 + p * 1080;
-    $('#dTime').textContent = hhmm(Math.min(m, 1435));
-    const i = MOM.findIndex(x => m < x.until);
-    if (i !== dIdx) {
-      const el = $('#dM'), mo = MOM[i], first = dIdx < 0;
-      dIdx = i;
-      const put = () => {
-        const [a, b] = mo.ids.map(id => byId[id]);
-        el.innerHTML = `<div class="duo">${flat(a.type, C[mo.cols[0]].h, 'front', a.name)}${flat(b.type, C[mo.cols[1]].h, 'front', b.name)}</div><p class="mt">${esc(mo.t)}</p><p class="lbl items"><a href="#p-${a.id}">${esc(a.name)}</a>, <a href="#p-${b.id}">${esc(b.name)}</a></p>`;
-        el.classList.remove('sw');
-      };
-      if (first || M.reduced) put(); else { el.classList.add('sw'); setTimeout(put, 220); }
-    }
-    if (!dGeom) return;
-    const { c, R, pt } = dGeom, f = Math.min(p, .9999), [x, y] = pt(-90 + f * 360, R);
-    $('#dDot').setAttribute('cx', x.toFixed(1)); $('#dDot').setAttribute('cy', y.toFixed(1));
-    $('#dTrail').setAttribute('d', f > .001 ? `M${c} ${c - R}A${R} ${R} 0 ${f > .5 ? 1 : 0} 1 ${x.toFixed(1)} ${y.toFixed(1)}` : '');
-  };
-  const dialRO = new ResizeObserver(drawDial); dialRO.observe(dial);
-  M.scene($('#tag'), r => setDay(sticky(r)));
-
-  /* ---------- Gebaut für das Spiel: großer Flat + Konfigurator ---------- */
-  const CFG = { 'court-hoodie': 'Hoodie', 'club-crew': 'Crewneck', 'lob-tee': 'Tee' };
-  const cfg = { id: 'court-hoodie', color: 'black', size: '' };
-  const renderCfg = () => {
-    const p = byId[cfg.id];
-    $('#buildFig').innerHTML = flat(p.type, C[cfg.color].h, 'front', `${p.name} in ${C[cfg.color].n}`);
-    $('#cfg').innerHTML = `
-      <div class="cg"><span class="lbl">Modell</span><div class="opts">${Object.keys(CFG).map(id => `<button type="button" class="opt" data-cid="${id}" aria-pressed="${id === cfg.id}">${CFG[id]}</button>`).join('')}</div></div>
-      <div class="cg"><span class="lbl">Farbe: ${esc(C[cfg.color].n)}</span><div class="opts">${p.colors.map(k => `<button type="button" class="opt swo" data-cc="${k}" style="--c:${C[k].h}" aria-label="${esc(C[k].n)}" aria-pressed="${k === cfg.color}"><i></i></button>`).join('')}</div></div>
-      <div class="cg"><span class="lbl">Größe</span><div class="opts">${p.sizes.map(s => `<button type="button" class="opt" data-cs="${esc(s)}" aria-pressed="${s === cfg.size}" ${p.out.includes(s) ? `disabled aria-label="${esc(s)}, ausverkauft"` : ''}>${esc(s)}</button>`).join('')}</div></div>
-      <button type="button" class="btn dark" id="cfgAdd">In die Bag, ${fmt(p.price)}</button>
-      <p class="cfg-msg" id="cfgMsg" aria-live="polite"></p>`;
-  };
-  $('#cfg').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b || b.disabled) return;
-    const p = byId[cfg.id];
-    if (b.dataset.cid) { cfg.id = b.dataset.cid; const n = byId[cfg.id]; if (!n.colors.includes(cfg.color)) cfg.color = n.colors[0]; if (n.out.includes(cfg.size)) cfg.size = ''; }
-    else if (b.dataset.cc) cfg.color = b.dataset.cc;
-    else if (b.dataset.cs) cfg.size = b.dataset.cs;
-    else if (b.id === 'cfgAdd') { if (!cfg.size) { $('#cfgMsg').textContent = 'Bitte wähle eine Größe.'; return; } addToBag(p.id, cfg.color, cfg.size); return; }
-    const key = Object.entries(b.dataset)[0]; renderCfg();
-    if (key) $(`#cfg [data-${key[0].replace(/[A-Z]/g, c => '-' + c.toLowerCase())}="${CSS.escape(key[1])}"]`)?.focus();
-  });
-  M.scene($('#buildFig'), (r, vh) => { const p = clamp((vh - r.top) / (vh + r.height)); $('#buildFig').style.transform = `translateY(${((.5 - p) * 70).toFixed(1)}px) rotate(${((.5 - p) * 7).toFixed(2)}deg)`; });
-
-  /* ---------- Kollektion ---------- */
-  $('#colorF').innerHTML = Object.keys(G).map(g => `<button type="button" class="sw" data-g="${g}" style="--c:${C[G[g][0]].h}" aria-label="Farbe ${esc(C[G[g][0]].n)}" aria-pressed="false"><i></i></button>`).join('');
+  $('#colorF').innerHTML = Object.keys(G).map(g => `<button type="button" data-g="${g}" style="--c:${C[G[g][0]].h}" aria-label="Farbe ${esc(C[G[g][0]].n)}" aria-pressed="false"></button>`).join('');
   const list = () => {
     let l = P.filter(p => (st.line === 'all' || p.line === st.line) && (!st.color || p.colors.some(c => G[st.color].includes(c))));
     if (st.sort === 'asc') l = [...l].sort((a, b) => a.price - b.price);
@@ -160,59 +154,88 @@
     return l;
   };
   const renderGrid = () => {
-    const l = list();
+    const l = list(), n = (st.line !== 'all') + !!st.color + (st.sort !== 'rec');
     $('#grid').innerHTML = l.length ? l.map(card).join('') : `<div class="empty"><p>Keine Teile in dieser Kombination.</p><button type="button" class="btn" data-reset>Filter zurücksetzen</button></div>`;
     $('#count').textContent = `${l.length} ${l.length === 1 ? 'Teil' : 'Teile'}`;
+    $('#fBtn').textContent = n ? `Filter (${n})` : 'Filter';
     $$('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === st.line));
-    $$('#colorF .sw').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === st.color));
+    $$('#colorF button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === st.color));
+    $('#grid').className = `grid v${st.view}`;
+    $('#v2').setAttribute('aria-pressed', st.view === 2); $('#v4').setAttribute('aria-pressed', st.view === 4);
   };
   const setLine = l => { st.line = LINES[l] ? l : 'all'; renderGrid(); };
+  const setFilter = open => { $('#fPanel').classList.toggle('open', open); $('#fBtn').setAttribute('aria-expanded', open); };
+  $('#fBtn').addEventListener('click', () => setFilter(!$('#fPanel').classList.contains('open')));
   $('.chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) setLine(b.dataset.f); });
-  $('#colorF').addEventListener('click', e => { const b = e.target.closest('.sw'); if (!b) return; st.color = st.color === b.dataset.g ? '' : b.dataset.g; renderGrid(); });
+  $('#colorF').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.color = st.color === b.dataset.g ? '' : b.dataset.g; renderGrid(); });
   $('#sort').addEventListener('change', e => { st.sort = e.target.value; renderGrid(); });
+  $('#v2').addEventListener('click', () => { st.view = 2; renderGrid(); });
+  $('#v4').addEventListener('click', () => { st.view = 4; renderGrid(); });
   document.addEventListener('click', e => {
-    const b = e.target.closest('.card .sw'); if (!b) return;
+    const b = e.target.closest('.card .sqs button'); if (!b) return;
     const cardEl = b.closest('.card'), p = byId[cardEl.dataset.id];
     chosen[p.id] = b.dataset.c;
     cardEl.querySelector('.ph').innerHTML = cardMedia(p, b.dataset.c);
-    $$('.sw', cardEl).forEach(x => x.setAttribute('aria-pressed', x === b));
+    $$('.sqs button', cardEl).forEach(x => x.setAttribute('aria-pressed', x === b));
   });
 
-  /* ---------- Story: Lob-Bahnen zeichnen sich ---------- */
-  court($('#arcs'), { ink: true, noBall: true, arcs: [[[1.2, 1], [8, 13], [17.5, 0]], [[2, 1.1], [10, 16], [18.6, 0]], [[1.5, .9], [9, 11], [16.2, 0]], [[3, 1.2], [11, 14.5], [19, 0]], [[18.5, 1], [11, 14], [2.5, 0]], [[17.8, 1.1], [10, 12], [3.6, 0]], [[19, 1], [9.5, 16], [1.4, 0]], [[2.5, 1], [9.6, 9.5], [15, 0]]] });
-  M.scene($('#arcs'), (r, vh) => $('#arcs').style.setProperty('--draw', (M.reduced ? 1 : clamp((vh * .95 - r.top) / (vh * .8))).toFixed(3)));
+  /* ---------- Parallax-Flächen ---------- */
+  court($('#plxCourt'), { ink: true, noBall: true, dims: false, arcs: [[[1.2, 1], [8, 13], [17.5, 0]], [[2, 1.1], [10, 16], [18.6, 0]], [[18.5, 1], [11, 14], [2.5, 0]], [[17.8, 1.1], [10, 12], [3.6, 0]], [[2.5, 1], [9.6, 9.5], [15, 0]]] });
+  $('#courtNote').innerHTML = ICON.cam + '<span>Platzhalter: Matchfoto an der Glaswand</span>';
+  const ARCH = ['jersey', 'hoodie', 'shorts', 'crew', 'cap', 'jacket', 'tee', 'skirt', 'pant', 'tank', 'bag', 'socks', 'polo', 'hoodie', 'jersey', 'tee', 'crew', 'shorts'];
+  const ARC_C = ['#3a3a3c', '#c9c9c5', '#f6f6f3', '#1b3fa6', '#8e8e8a'];
+  $('#arch').innerHTML = ARCH.map((t, i) => flat(t, ARC_C[i % ARC_C.length], i % 3 ? 'front' : 'back', '')).join('');
+  $$('.plx').forEach(sec => {
+    const l = $('.plx-l', sec), cv = $('#plxCourt', sec);
+    M.scene(sec, (r, vh) => {
+      const p = clamp((vh - r.top) / (vh + r.height));
+      l.style.transform = `translate3d(0,${((-.1 + .3 * p) * r.height).toFixed(1)}px,0)`;
+      if (cv) cv.style.setProperty('--draw', (M.reduced ? 1 : clamp((vh - r.top) / (vh * .9))).toFixed(3));
+    });
+  });
 
-  /* ---------- Was dich erwartet: Liste bleibt, Bilder laufen ---------- */
-  const LM = [
-    { f: [['polo', 'weiss', 8, 10, 54], ['skirt', 'weiss', 46, 40, 48]], n: 'Foto folgt: Court-Linie im Spiel, Seitenwand im Gegenlicht' },
-    { f: [['hoodie', 'black', 6, 8, 56], ['crew', 'gelb', 42, 36, 52]], n: 'Foto folgt: Club-Linie auf der Clubhaus-Terrasse' },
-    { f: [['cap', 'schwarz', 6, 10, 50], ['bag', 'grau', 44, 34, 50]], n: 'Foto folgt: Cap und Racket Tote auf dem Weg zum Court' }
+  /* ---------- Signature-Shirt mit Hotspots ---------- */
+  const PINS = [
+    ['front', 33, 22, 'Raglan ohne Schulternaht', 'Die Naht läuft vom Kragen schräg unter den Arm. Nichts zieht auf der Schulter, wenn du zur Bandeja ausholst.'],
+    ['front', 50, 62, 'Laser-Lochung', 'Lasergeschnittene Löcher auf der Brust lassen Wärme raus, bevor sie sich staut. Ohne Naht, ohne Kante.'],
+    ['front', 70, 82, '98 Gramm', 'Leichter als zwei Padelbälle. Du merkst das Shirt erst, wenn du es ausziehst.'],
+    ['back', 50, 20, 'Wabenmesh im Rücken', 'Offene Mesh-Passe über den Schulterblättern und an beiden Seiten, genau dort, wo beim Padel am meisten Hitze entsteht.'],
+    ['back', 50, 67, 'Reflektierender Lob', 'Bogen und Ball auf dem Rücken sind mit Reflexfarbe gedruckt und blitzen unter Flutlicht auf.'],
+    ['back', 34, 89, 'Längerer Rücken', 'Hinten vier Zentimeter länger. Beim Smash bleibt das Shirt in der Hose.']
   ];
-  $('#lsMedia').innerHTML = LM.map((m, k) => `<div class="lm k${k}" data-k="${k}">${m.f.map(([t, c, x, y, w]) => flat(t, C[c].h, 'front', '').replace('class="flat"', `class="flat" style="left:${x}%;top:${y}%;width:${w}%"`)).join('')}${note(m.n)}</div>`).join('');
-  const lsIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) $$('#lsList li').forEach(li => li.classList.toggle('on', li.dataset.k === en.target.dataset.k)); }), { rootMargin: '-45% 0px -45% 0px' });
-  $$('.lm').forEach(el => lsIO.observe(el));
+  $('#sigArt').innerHTML = ['front', 'back'].map(v => `<figure class="sig-fig">${flat(sig.type, C.weiss.h, v, `Bandeja Shirt, ${v === 'front' ? 'Vorderseite' : 'Rückseite'}`)}<figcaption class="m12">${v === 'front' ? 'Vorne' : 'Hinten'}</figcaption>
+    ${PINS.map((p, i) => p[0] !== v ? '' : `<div class="pin" style="--x:${p[1]}%;--y:${p[2]}%;--i:${i}"><button type="button" aria-expanded="false" aria-controls="pop${i}"><span class="pl">${esc(p[3])}</span><span class="plus">${ICON.plus}</span></button><div class="pop" id="pop${i}" hidden><b class="m12">${esc(p[3])}</b><p>${esc(p[4])}</p></div></div>`).join('')}</figure>`).join('');
+  $('#sigBuy').textContent = `Shirt ansehen, ${fmt(sig.price)}`;
+  const closePins = except => $$('.pin.open').forEach(pn => { if (pn === except) return; pn.classList.remove('open'); $('button', pn).setAttribute('aria-expanded', 'false'); $('.pop', pn).hidden = true; });
+  $('#sigArt').addEventListener('click', e => {
+    const b = e.target.closest('.pin>button'); if (!b) return;
+    const pn = b.parentElement, open = !pn.classList.contains('open');
+    closePins(pn);
+    pn.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+    const pop = $('.pop', pn); pop.hidden = !open;
+    if (open) { pop.style.setProperty('--dx', '0px'); const r = pop.getBoundingClientRect(), m = 12; let dx = 0; if (r.left < m) dx = m - r.left; if (r.right > innerWidth - m) dx = innerWidth - m - r.right; pop.style.setProperty('--dx', dx.toFixed(0) + 'px'); }
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.pin')) closePins(); });
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.disconnect(); } }), { rootMargin: '0px 0px -20% 0px' }).observe($('#sig'));
 
-  /* ---------- Details: seitlicher Lauf ---------- */
-  const HC = [
-    ['ball', 'Balltasche', 'Hinten rechts an der Short, groß genug für den zweiten Ball. Nichts mehr unter dem Bund.'],
-    ['stretch', '4-Way-Stretch', 'Recyceltes Polyamid, das jede Bandeja mitgeht und nach dem Match nicht ausbeult.'],
-    ['sun', 'UPF 50+', 'Alle Court-Teile schützen vor Sonne, auch beim Mittagsmatch im August.'],
-    ['layers', '420 g/m²', 'Schwere Loopback-Baumwolle im Hoodie. Fällt gerade und hält die Form, Wäsche für Wäsche.'],
-    ['pin', 'Genäht in Porto', 'Eine kleine Familienmanufaktur schneidet und näht jedes Teil.'],
-    ['ret', '30 Tage Rückgabe', 'Passt nicht? Das Etikett liegt bei, die Rücksendung in Deutschland ist kostenlos.']
-  ];
-  const hsec = $('#details'), track = $('#htrack');
-  track.innerHTML = HC.map(([i, t, d]) => `<article class="hc"><div class="hic">${ICON[i]}</div><h3 class="lbl">${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
-  let over = 0;
-  const sizeH = () => {
-    hsec.classList.add('on');
-    over = Math.max(0, track.scrollWidth - innerWidth);
-    if (!over) { hsec.classList.remove('on'); hsec.style.height = ''; track.style.transform = ''; return; }
-    hsec.style.height = `${Math.round(innerHeight + over)}px`;
-    M.request();
+  /* ---------- Ziehen mit Cursor-Pille (Lookbook, Galerie, Empfehlungen) ---------- */
+  const dcur = $('#dcur'), fine = matchMedia('(pointer: fine)').matches;
+  let dragEl = null, dsx = 0, dsl = 0;
+  const dragger = el => {
+    if (!el || el.dataset.drag) return; el.dataset.drag = 1;
+    if (fine) el.classList.add('hascur');
+    el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; dragEl = el; dsx = e.clientX; dsl = el.scrollLeft; el.classList.add('down'); });
+    el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; dcur.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`; dcur.classList.add('on'); });
+    el.addEventListener('pointerleave', () => { if (dragEl !== el) dcur.classList.remove('on'); });
+    el.addEventListener('dragstart', e => e.preventDefault());
+    el.addEventListener('keydown', e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return; e.preventDefault(); el.scrollBy({ left: k * el.clientWidth * .6, behavior: M.reduced ? 'auto' : 'smooth' }); });
   };
-  addEventListener('resize', sizeH);
-  M.scene(hsec, r => { if (over) track.style.transform = `translate3d(${(-sticky(r) * over).toFixed(1)}px,0,0)`; });
+  addEventListener('pointermove', e => { if (!dragEl) return; const dx = e.clientX - dsx; if (Math.abs(dx) > 4) dragEl.classList.add('moved'); dragEl.scrollLeft = dsl - dx; dcur.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`; });
+  addEventListener('pointerup', e => {
+    if (!dragEl) return; const el = dragEl; dragEl = null; el.classList.remove('down');
+    setTimeout(() => el.classList.remove('moved'), 0);
+    const r = el.getBoundingClientRect(); if (e.clientY < r.top || e.clientY > r.bottom) dcur.classList.remove('on');
+  });
 
   /* ---------- Lookbook ---------- */
   const LOOKCOL = [['grau', 'blau'], ['weiss', 'schwarz'], ['weiss', 'weiss'], ['gelb', 'weiss'], ['blau', 'grau'], ['weiss', 'weiss']];
@@ -220,69 +243,75 @@
     const [a, b] = l.ids.map(id => byId[id]), cols = LOOKCOL[i] || [a.colors[0], b.colors[0]];
     const inner = l.src ? `<img src="${esc(l.src)}" alt="Look ${i + 1}: ${esc(a.name)} und ${esc(b.name)}" loading="lazy">`
       : flat(a.type, C[cols[0]].h, 'front', a.name) + flat(b.type, C[cols[1]].h, 'front', b.name) + note('Foto folgt: ' + l.shot);
-    return `<figure class="lk"><div class="ph duo">${inner}<span class="tag">Look ${i + 1}</span></div><figcaption><a href="#p-${a.id}">${esc(a.name)}</a>, <a href="#p-${b.id}"><em>${esc(b.name)}</em></a></figcaption></figure>`;
+    return `<figure class="lk"><div class="ph">${inner}<span class="tag">Look ${String(i + 1).padStart(2, '0')}</span></div><figcaption class="m14"><span><a href="#p-${a.id}">${esc(a.name)}</a>, <a href="#p-${b.id}">${esc(b.name)}</a></span><span class="mute">${fmt(a.price + b.price)}</span></figcaption></figure>`;
   }).join('');
-  const lk = $('#looks'), lkStep = d => { const c = lk.querySelector('.lk'); lk.scrollBy({ left: d * (c ? c.offsetWidth + 12 : 300), behavior: M.reduced ? 'auto' : 'smooth' }); };
-  $('#lkPrev').addEventListener('click', () => lkStep(-1));
-  $('#lkNext').addEventListener('click', () => lkStep(1));
-  lk.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); lkStep(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); lkStep(-1); } });
+  dragger($('#looks'));
+
+  /* ---------- Als Nächstes, Fuß ---------- */
+  $('#nxImg0').innerHTML = flat('jersey', C.weiss.h, 'back', '');
+  $('#nxImg1').innerHTML = flat('hoodie', C.gelb.h, 'front', '');
+  const ff = $('#ftFloat'); ff.innerHTML = flat('cap', C.weiss.h, 'front', ''); ff.dataset.fade = '';
+  $('#toTop').addEventListener('click', () => { if (onPDP()) location.hash = 'top'; else M.to(0, { offset: 0 }); });
 
   /* ---------- Produktseite ---------- */
-  const related = p => P.filter(x => x.id !== p.id).sort((a, b) => (b.line === p.line) - (a.line === p.line) || a.price - b.price).slice(0, 4);
+  const SIZE_T = `<p>Körpermaße in Zentimetern. Liegst du zwischen zwei Größen, nimm bei Club-Teilen die kleinere, bei Court-Teilen die größere.</p>
+    <div class="scroll"><table class="tbl"><thead><tr><th>Größe</th><th>Brust</th><th>Taille</th><th>Hüfte</th></tr></thead><tbody>
+    ${[['XS', '82–86', '66–70', '88–92'], ['S', '86–92', '70–76', '92–96'], ['M', '92–98', '76–82', '96–102'], ['L', '98–104', '82–88', '102–108'], ['XL', '104–110', '88–94', '108–114'], ['XXL', '110–116', '94–100', '114–120']].map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <h3 class="m14">Socken</h3><p>35–38, 39–42 und 43–46 entsprechen der EU-Schuhgröße.</p>`;
+  const related = p => P.filter(x => x.id !== p.id).sort((a, b) => (b.line === p.line) - (a.line === p.line) || a.price - b.price).slice(0, 6);
   const renderPDP = p => {
     if (cur.id !== p.id) cur = { id: p.id, color: chosen[p.id] || p.colors[0], size: p.sizes.length === 1 ? p.sizes[0] : '' };
     const c = cur.color, one = p.sizes.length === 1;
     $('#pdp').innerHTML = `
-    <nav class="crumbs lbl" aria-label="Brotkrumen"><a href="#kollektion" data-line="all">Kollektion</a><span aria-hidden="true">/</span><a href="#kollektion" data-line="${p.line}">${LINES[p.line]}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.name)}</span></nav>
-    <div class="pdp-in">
-      <div class="gal" aria-label="Bilder">${VIEWS.map(v => `<div class="ph${v.k === 'body' && !(p.photos && p.photos[3]) ? ' court-ph' : ''}">${media(p, c, v.k, 'Foto folgt: ' + v.note)}</div>`).join('')}</div>
-      <div class="info">
-        <div>${p.badge ? `<span class="tg">${esc(p.badge)}</span>` : ''}${p.line !== 'acc' ? ' <span class="tg">Unisex</span>' : ''}<h1>${esc(p.name)}</h1><p class="price">${fmt(p.price)}</p><p class="lbl mute">inkl. MwSt., zzgl. Versand</p></div>
-        <p>${esc(p.desc)}</p>
-        <div><div class="opt-h"><span class="lbl mute">Farbe: <b>${esc(C[c].n)}</b></span></div><div class="opts" role="group" aria-label="Farbe">${p.colors.map(k => `<button type="button" class="opt swo" data-pc="${k}" style="--c:${C[k].h}" aria-label="${esc(C[k].n)}" aria-pressed="${k === c}"><i></i></button>`).join('')}</div></div>
-        <div><div class="opt-h"><span class="lbl mute">Größe${cur.size ? `: <b>${esc(cur.size)}</b>` : ''}</span>${one ? '' : '<button type="button" class="linkbtn lbl" data-guide>Größentabelle</button>'}</div>
-          <div class="opts sizes" role="group" aria-label="Größe">${p.sizes.map(s => { const out = p.out.includes(s); return `<button type="button" class="opt size" data-s="${esc(s)}" aria-pressed="${s === cur.size}" ${out ? `disabled aria-label="${esc(s)}, ausverkauft"` : ''}>${esc(s)}</button>`; }).join('')}</div>
-          <p class="stock" id="stock" aria-live="polite"></p></div>
-        <button type="button" class="btn dark full" id="add">${cur.size ? `In die Bag, ${fmt(p.price)}` : 'In die Bag'}</button>
-        <ul class="perks"><li>${ICON.truck}Versand in 1–3 Werktagen, ab 120 € kostenlos</li><li>${ICON.ret}30 Tage kostenlose Rückgabe</li><li>${ICON.pin}Genäht in Porto, Portugal</li></ul>
-        <div class="acc">
-          <details open><summary>Passform</summary><p>${esc(p.fit)}</p></details>
-          <details><summary>Material und Pflege</summary><p>${esc(p.mat)} ${esc(p.care)}</p></details>
-          <details><summary>Versand und Rückgabe</summary><p>Deutschland 1–3 Werktage, 4,90 €, ab 120 € kostenlos. Österreich und EU 3–6 Werktage, 9,90 €. Rückgabe innerhalb von 30 Tagen mit beiliegendem Etikett.</p></details>
+    <nav class="crumbs m12" aria-label="Brotkrumen"><a href="#kollektion" data-line="all">Kollektion</a><span aria-hidden="true">/</span><a href="#kollektion" data-line="${p.line}">${LINES[p.line]}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.name)}</span></nav>
+    <div class="drag pg" id="pg" tabindex="0" aria-label="Bilder, ziehen oder mit Pfeiltasten blättern" data-lenis-prevent-horizontal>${VIEWS.map(v => `<div class="ph">${media(p, c, v.k, 'Foto folgt: ' + v.note)}</div>`).join('')}</div>
+    <div class="pi">
+      <div class="pi-h">
+        ${p.badge ? `<span class="m12 sq">${esc(p.badge)}</span>` : ''}
+        <h1 class="t7">${esc(p.name)}</h1>
+        <p class="m14">${fmt(p.price)} <span class="mute">inkl. MwSt., zzgl. Versand</span></p>
+        <p class="d">${esc(p.desc)}</p>
+        <div class="buy" id="buy">
+          <div class="buy-n"><b class="t7">${esc(p.name)}</b><span class="m14">${fmt(p.price)}</span></div>
+          <div class="buy-o"><span class="lab m12 mute">Farbe: ${esc(C[c].n)}</span><div class="csq" role="group" aria-label="Farbe">${p.colors.map(k => `<button type="button" data-pc="${k}" style="--c:${C[k].h}" aria-label="${esc(C[k].n)}" aria-pressed="${k === c}"></button>`).join('')}</div></div>
+          <div class="buy-o"><span class="lab m12 mute">Größe${cur.size ? ': ' + esc(cur.size) : ''}</span><div class="buy-o sizes" role="group" aria-label="Größe">${p.sizes.map(s => { const out = p.out.includes(s); return `<button type="button" class="sz size" data-s="${esc(s)}" aria-pressed="${s === cur.size}" ${out ? `disabled aria-label="${esc(s)}, ausverkauft"` : ''}>${esc(s)}</button>`; }).join('')}</div>${one ? '' : '<button type="button" class="linkbtn m12" data-guide>Größentabelle</button>'}</div>
+          <button type="button" class="btn solid" id="add">${cur.size ? `In die Bag, ${fmt(p.price)}` : 'In die Bag'}</button>
+          <p class="stock m12" id="stock" aria-live="polite"></p>
         </div>
       </div>
+      <div class="acc m14">
+        <details open><summary>Beschreibung und Details</summary><div class="a-in"><p>${esc(p.fit)}</p><p>Genäht in Porto, Portugal. ${p.line !== 'acc' ? 'Unisex geschnitten.' : ''}</p></div></details>
+        <details><summary>Material und Pflege</summary><div class="a-in"><p>${esc(p.mat)}</p><p>${esc(p.care)}</p></div></details>
+        <details><summary>Versand und Rückgabe</summary><div class="a-in"><p>Deutschland 1–3 Werktage, 4,90 €, ab 120 € kostenlos. Österreich und EU 3–6 Werktage, 9,90 €.</p><p>Rückgabe innerhalb von 30 Tagen mit beiliegendem Etikett.</p></div></details>
+        ${one ? '' : `<details><summary>Größentabelle</summary><div class="a-in">${SIZE_T}</div></details>`}
+      </div>
     </div>
-    <section class="rel" aria-labelledby="relT"><h2 class="h-l" id="relT">Dazu <em>passt</em></h2><div class="grid">${related(p).map(card).join('')}</div></section>
-    <div class="buybar" id="buybar"><div><b>${esc(p.name)}</b><span class="lbl">${esc(C[c].n)}${cur.size ? ', ' + esc(cur.size) : ''}, ${fmt(p.price)}</span></div><button type="button" class="btn dark" data-buy>${cur.size ? 'In die Bag' : 'Größe wählen'}</button></div>`;
+    <section class="rel" aria-labelledby="relT"><h2 class="t3" id="relT" data-lines>Dazu passt</h2><div class="drag" id="relS" tabindex="0" aria-label="Weitere Teile, ziehen oder mit Pfeiltasten blättern" data-lenis-prevent-horizontal>${related(p).map(card).join('')}</div></section>`;
     stock(p);
-    watchBuy();
+    dragger($('#pg')); dragger($('#relS'));
+    M.reveal($('#pdp'));
   };
   const stock = p => {
     const el = $('#stock'); if (!el) return;
     const n = p.low[cur.size];
-    el.className = 'stock' + (n ? ' low' : '');
+    el.className = 'stock m12' + (n ? ' low' : '');
     el.textContent = !cur.size ? '' : n ? `Nur noch ${n} in ${cur.size}.` : 'Auf Lager, Versand in 1–3 Werktagen.';
   };
-  /* Kaufleiste am Handy: erscheint, sobald der Bag-Button nach oben aus dem Bild gescrollt ist */
-  const watchBuy = () => {
-    const add = $('#add'), bar = $('#buybar'); if (!add || !bar || $('#pdp').hidden) return;
-    bar.classList.toggle('show', add.getBoundingClientRect().bottom < 0);
-  };
-  addEventListener('scroll', watchBuy, { passive: true });
   const tryAdd = () => {
     const p = byId[cur.id]; if (!p) return;
     if (!cur.size) {
-      const s = $('.sizes'); s.classList.add('warn'); $('#stock').className = 'stock low'; $('#stock').textContent = 'Bitte wähle zuerst eine Größe.';
-      M.to(s, { offset: -200 }); setTimeout(() => s.classList.remove('warn'), 1600); return;
+      const s = $('.sizes'); s.classList.add('warn'); $('#stock').className = 'stock m12 low'; $('#stock').textContent = 'Bitte wähle zuerst eine Größe.';
+      if (innerWidth < 1024) M.to(s, { offset: -200 });
+      setTimeout(() => s.classList.remove('warn'), 1600); return;
     }
     addToBag(p.id, cur.color, cur.size);
   };
   $('#pdp').addEventListener('click', e => {
     const p = byId[cur.id]; if (!p) return;
     const sw = e.target.closest('[data-pc]'), sz = e.target.closest('.size');
-    if (sw) { cur.color = chosen[p.id] = sw.dataset.pc; renderPDP(p); $(`[data-pc="${sw.dataset.pc}"]`)?.focus(); }
-    else if (sz && !sz.disabled) { cur.size = sz.dataset.s; renderPDP(p); $(`.size[data-s="${CSS.escape(cur.size)}"]`)?.focus(); }
-    else if (e.target.closest('#add,[data-buy]')) tryAdd();
+    if (sw) { cur.color = chosen[p.id] = sw.dataset.pc; const y = scrollY; renderPDP(p); M.to(y, { immediate: true }); $(`[data-pc="${sw.dataset.pc}"]`)?.focus({ preventScroll: true }); }
+    else if (sz && !sz.disabled) { cur.size = sz.dataset.s; const y = scrollY; renderPDP(p); M.to(y, { immediate: true }); $(`.size[data-s="${CSS.escape(cur.size)}"]`)?.focus({ preventScroll: true }); }
+    else if (e.target.closest('#add')) tryAdd();
   });
 
   /* ---------- Bag ---------- */
@@ -291,17 +320,17 @@
     const n = bag.reduce((s, i) => s + i.qty, 0), { sub, ship, tot } = totals();
     $('#bagCount').textContent = n;
     $('#bagBtn').setAttribute('aria-label', `Bag öffnen, ${n} Artikel`);
-    $('#bagT').textContent = n ? `Bag (${n})` : 'Bag';
+    $('#bagT').textContent = `Bag [${n}]`;
     $('#ship').innerHTML = `<span>${sub >= FREE ? 'Dein Versand ist kostenlos.' : `Noch <span class="nw">${fmt(FREE - sub)}</span> bis zum kostenlosen Versand.`}</span><div class="meter" aria-hidden="true"><i style="width:${Math.min(100, sub / FREE * 100).toFixed(1)}%"></i></div>`;
     $('#items').innerHTML = bag.length ? bag.map((i, k) => {
       const p = byId[i.id];
       return `<div class="it"><a class="ph" href="#p-${p.id}" aria-hidden="true" tabindex="-1">${flat(p.type, C[i.color].h, 'front', '')}</a>
-        <div><h3><a href="#p-${p.id}">${esc(p.name)}</a></h3><p class="lbl mute">${esc(C[i.color].n)}, ${esc(i.size)}</p>
+        <div><h3 class="t7"><a href="#p-${p.id}">${esc(p.name)}</a></h3><p class="m12 mute">${esc(C[i.color].n)}, ${esc(i.size)}</p>
         <div class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="Eins weniger">−</button><span aria-label="Menge">${i.qty}</span><button type="button" data-q="${k}" data-d="1" aria-label="Eins mehr">+</button></div>
-        <button type="button" class="linkbtn rm" data-rm="${k}">Entfernen</button></div>
-        <span class="p">${fmt(p.price * i.qty)}</span></div>`;
-    }).join('') : `<div class="dempty"><p>Deine Bag ist <em>leer.</em></p><a class="btn dark" href="#kollektion" data-line="all">Zur Kollektion</a></div>`;
-    $('#df').innerHTML = bag.length ? `<div class="sum"><span>Zwischensumme</span><span>${fmt(sub)}</span></div><div class="sum"><span>Versand</span><span>${ship ? fmt(ship) : 'kostenlos'}</span></div><div class="sum tot"><span>Gesamt</span><span>${fmt(tot)}</span></div><button type="button" class="btn dark full" id="checkout">Zur Kasse</button><div class="pay" aria-label="Zahlarten"><span>PayPal</span><span>Klarna</span><span>Apple Pay</span><span>Karte</span></div><p class="proto" id="proto" hidden>Prototyp: Hier startet später der Checkout, zum Beispiel über Shopify. Deine Bag bleibt in diesem Browser gespeichert.</p>` : '';
+        <button type="button" class="linkbtn rm m12" data-rm="${k}">Entfernen</button></div>
+        <span class="m14">${fmt(p.price * i.qty)}</span></div>`;
+    }).join('') : `<div class="dempty"><p class="t4">Deine Bag ist leer.</p><a class="btn solid" href="#kollektion" data-line="all">Zur Kollektion</a></div>`;
+    $('#df').innerHTML = bag.length ? `<div class="sum m14"><span>Zwischensumme</span><span>${fmt(sub)}</span></div><div class="sum m14"><span>Versand</span><span>${ship ? fmt(ship) : 'kostenlos'}</span></div><div class="sum tot m14"><span>Gesamt</span><span>${fmt(tot)}</span></div><button type="button" class="btn solid full" id="checkout">Zur Kasse</button><div class="pay" aria-label="Zahlarten"><span>PayPal</span><span>Klarna</span><span>Apple Pay</span><span>Karte</span></div><p class="proto" id="proto" hidden>Prototyp: Hier startet später der Checkout, zum Beispiel über Shopify. Deine Bag bleibt in diesem Browser gespeichert.</p>` : '';
   };
   const addToBag = (id, color, size) => {
     const f = bag.find(i => i.id === id && i.color === color && i.size === size);
@@ -309,8 +338,8 @@
     save(); renderBag(); openBag();
   };
   let lastFocus = null, bagOpen = false;
-  const openBag = () => { if (bagOpen) return; bagOpen = true; closeHeader(); lastFocus = document.activeElement; $('#bag').classList.add('open'); $('#bag').inert = false; $('#scrim').hidden = false; M.lock(true); $('#bagClose').focus(); };
-  const closeBag = () => { if (!bagOpen) return; bagOpen = false; $('#bag').classList.remove('open'); $('#bag').inert = true; $('#scrim').hidden = true; M.lock(false); lastFocus?.focus?.(); };
+  const openBag = () => { if (bagOpen) return; bagOpen = true; closeHeader(); lastFocus = document.activeElement; $('#bag').classList.add('open'); $('#bag').inert = false; $('#scrim').classList.add('on'); M.lock(true); $('#bagClose').focus(); };
+  const closeBag = () => { if (!bagOpen) return; bagOpen = false; $('#bag').classList.remove('open'); $('#bag').inert = true; $('#scrim').classList.remove('on'); M.lock(false); lastFocus?.focus?.({ preventScroll: true }); };
   $('#bagBtn').addEventListener('click', openBag);
   $('#bagClose').addEventListener('click', closeBag);
   $('#scrim').addEventListener('click', closeBag);
@@ -323,12 +352,12 @@
   });
 
   /* ---------- Menü und Suche ---------- */
-  const popular = ['court-hoodie', 'glass-short', 'club-crew', 'smash-windbreaker'];
+  const popular = ['bandeja-shirt', 'court-hoodie', 'glass-short', 'club-crew'];
   const renderSearch = () => {
     const raw = $('#q').value.trim(), q = raw.toLowerCase();
     const hits = q ? P.filter(p => [p.name, TYPES[p.type], LINES[p.line], ...p.colors.map(c => C[c].n)].join(' ').toLowerCase().includes(q)) : popular.map(id => byId[id]);
-    $('#shint').textContent = q ? (hits.length ? `${hits.length} Treffer` : `Nichts gefunden für „${raw}“. Versuch es mit Hoodie, Short oder Court-Blau.`) : 'Beliebt in Drop 01';
-    $('#sres').innerHTML = hits.slice(0, 8).map(p => `<a href="#p-${p.id}"><span class="ph">${media(p, pick(p), 'front', '')}</span><span>${esc(p.name)}</span><span class="lbl mute">${fmt(p.price)}</span></a>`).join('');
+    $('#shint').textContent = q ? (hits.length ? `${hits.length} Treffer` : `Nichts gefunden für „${raw}“. Versuch es mit Hoodie, Shirt oder Court-Blau.`) : 'Beliebt in Drop 01';
+    $('#sres').innerHTML = hits.slice(0, 8).map(p => `<a href="#p-${p.id}"><span class="ph">${media(p, pick(p), 'front', '')}</span><span class="t7">${esc(p.name)}</span><span class="m14 mute">${fmt(p.price)}</span></a>`).join('');
   };
   $$('#menu li').forEach((li, i) => li.style.setProperty('--i', i));
   const panels = { menu: false, search: false };
@@ -337,28 +366,25 @@
     panels[name] = open;
     const el = $('#' + name), btn = $(name === 'menu' ? '#menuBtn' : '#searchBtn');
     btn.setAttribute('aria-expanded', open);
-    if (name === 'menu') $('#menuL').textContent = open ? 'Schließen' : 'Menü';
-    if (open) { el.hidden = false; requestAnimationFrame(() => el.classList.add('open')); M.lock(true); }
-    else { el.classList.remove('open'); el.hidden = true; M.lock(false); }
+    if (open) { el.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('open'))); M.lock(true); $(name === 'menu' ? '#menuClose' : '#q').focus(); }
+    else { el.classList.remove('open'); el.hidden = true; M.lock(false); if (el.contains(document.activeElement) || document.activeElement === document.body) btn.focus({ preventScroll: true }); }
   };
   const closeHeader = () => { setPanel('menu', false); setPanel('search', false); };
   $('#menuBtn').addEventListener('click', () => { setPanel('search', false); setPanel('menu', !panels.menu); });
-  $('#searchBtn').addEventListener('click', () => { setPanel('menu', false); setPanel('search', !panels.search); if (panels.search) { renderSearch(); $('#q').focus(); } });
+  $('#menuClose').addEventListener('click', () => setPanel('menu', false));
+  $('#searchBtn').addEventListener('click', () => { setPanel('menu', false); renderSearch(); setPanel('search', !panels.search); });
+  $('#searchClose').addEventListener('click', () => setPanel('search', false));
   $('#q').addEventListener('input', renderSearch);
 
   /* ---------- Dialoge ---------- */
-  const SIZE_T = `<p>Körpermaße in Zentimetern. Liegst du zwischen zwei Größen, nimm bei Club-Teilen die kleinere, bei Court-Teilen die größere.</p>
-    <div class="scroll"><table class="tbl"><thead><tr><th>Größe</th><th>Brust</th><th>Taille</th><th>Hüfte</th></tr></thead><tbody>
-    ${[['XS', '82–86', '66–70', '88–92'], ['S', '86–92', '70–76', '92–96'], ['M', '92–98', '76–82', '96–102'], ['L', '98–104', '82–88', '102–108'], ['XL', '104–110', '88–94', '108–114'], ['XXL', '110–116', '94–100', '114–120']].map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <h3>Socken</h3><p>35–38, 39–42 und 43–46 entsprechen der EU-Schuhgröße.</p>`;
   const INFO = {
-    versand: ['Versand und Rückgabe', `<h3>Versand</h3><ul><li>Deutschland: 1–3 Werktage, 4,90 €, ab 120 € kostenlos</li><li>Österreich und EU: 3–6 Werktage, 9,90 €</li><li>Schweiz: 4–7 Werktage, 14,90 €, zzgl. Zoll</li></ul><h3>Rückgabe</h3><p>30 Tage ab Lieferung. Ein Rücksendeetikett liegt jedem Paket in Deutschland bei. Getragene Socken sind aus hygienischen Gründen ausgenommen.</p>`],
-    kontakt: ['Kontakt', `<p>Schreib uns an <b>hallo@lob.example</b>. Wir antworten an Werktagen innerhalb von 24 Stunden.</p><p class="lbl mute" style="margin-top:12px">Beispieladresse für den Prototyp</p>`],
+    versand: ['Versand und Rückgabe', `<h3 class="m14">Versand</h3><ul><li>Deutschland: 1–3 Werktage, 4,90 €, ab 120 € kostenlos</li><li>Österreich und EU: 3–6 Werktage, 9,90 €</li><li>Schweiz: 4–7 Werktage, 14,90 €, zzgl. Zoll</li></ul><h3 class="m14">Rückgabe</h3><p>30 Tage ab Lieferung. Ein Rücksendeetikett liegt jedem Paket in Deutschland bei. Getragene Socken sind aus hygienischen Gründen ausgenommen.</p>`],
+    kontakt: ['Kontakt', `<p>Schreib uns an <b>hallo@lob.example</b>. Wir antworten an Werktagen innerhalb von 24 Stunden.</p><p class="m12 mute" style="margin-top:12px">Beispieladresse für den Prototyp</p>`],
     recht: ['Rechtliches', `<p>Diese Seiten müssen vor dem Launch mit euren echten Angaben gefüllt werden, am besten mit anwaltlicher Prüfung oder einem Rechtstexte-Dienst:</p><ul><li>Impressum nach § 5 DDG: Name, Anschrift, E-Mail, Telefon, Handelsregister, USt-IdNr.</li><li>Datenschutzerklärung nach DSGVO, inklusive Newsletter-Tool und Zahlungsanbietern</li><li>AGB und Widerrufsbelehrung mit Muster-Widerrufsformular (gesetzlich 14 Tage, freiwillig 30 Tage Rückgabe)</li><li>Angaben zu Versandkosten und Lieferzeiten</li><li>Cookie-Einwilligung, sobald Tracking oder Marketing-Pixel genutzt werden</li></ul>`]
   };
   let mFocus = null, mOpen = false;
   const openModal = (title, html) => { closeHeader(); mFocus = document.activeElement; $('#mT').textContent = title; $('#mBody').innerHTML = html; $('#modal').hidden = false; if (!mOpen) M.lock(true); mOpen = true; $('#mClose').focus(); };
-  const closeModal = () => { if (!mOpen) return; mOpen = false; $('#modal').hidden = true; M.lock(false); mFocus?.focus?.(); };
+  const closeModal = () => { if (!mOpen) return; mOpen = false; $('#modal').hidden = true; M.lock(false); mFocus?.focus?.({ preventScroll: true }); };
   $('#mClose').addEventListener('click', closeModal);
   $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
 
@@ -368,7 +394,7 @@
     const mail = $('#nlMail').value.trim(), m = $('#nlMsg');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { m.textContent = 'Bitte gib eine gültige E-Mail-Adresse ein.'; $('#nlMail').focus(); return; }
     if (!$('#nlOk').checked) { m.textContent = 'Bitte bestätige die Einwilligung.'; return; }
-    m.textContent = 'Danke. Im Live-Shop kommt jetzt eine Bestätigungsmail (Double-Opt-in). Prototyp: Die Adresse wird noch nicht gespeichert.';
+    m.textContent = 'Danke. Im Live-Shop kommt jetzt eine Bestätigungsmail. Prototyp: Die Adresse wird noch nicht gespeichert.';
     e.target.reset();
   });
 
@@ -380,29 +406,33 @@
     if (a.matches('[data-info]')) { e.preventDefault(); const [t, h] = INFO[a.dataset.info]; openModal(t, h); return; }
     if (a.dataset.line) setLine(a.dataset.line);
     const href = a.getAttribute('href');
-    if (!href || !href.startsWith('#')) return;
+    if (!href) return;
+    if (/\.html$/.test(href) && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); closeHeader(); closeBag(); M.cover(href); return; }
+    if (!href.startsWith('#')) return;
     closeHeader(); closeBag();
     const id = href.slice(1), t = document.getElementById(id);
-    if (!$('#home').hidden && t && !id.startsWith('p-')) { e.preventDefault(); M.to(id === 'top' ? 0 : t, { offset: id === 'top' ? 0 : -72 }); return; }
+    if (!onPDP() && t && !id.startsWith('p-')) { e.preventDefault(); M.to(id === 'top' ? 0 : t, { offset: 0 }); return; }
     if (href === location.hash) { e.preventDefault(); show(id); }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeBag(); closeHeader(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePins(); closeModal(); closeBag(); closeHeader(); } });
 
   const show = h => {
     const p = h.startsWith('p-') && byId[h.slice(2)];
     $('#home').hidden = !!p; $('#pdp').hidden = !p;
-    hd.classList.toggle('logo-on', !!p);
     M.lenis?.resize?.();
-    if (p) { renderPDP(p); document.title = `${p.name} | LOB`; M.to(0, { immediate: true, offset: 0 }); return; }
-    document.title = 'LOB Padel Shop';
-    sizeH();
-    const t = h && h !== 'top' && document.getElementById(h);
-    requestAnimationFrame(() => { if (t) M.to(t, { immediate: true }); else if (h === 'top') M.to(0, { immediate: true, offset: 0 }); M.request(); });
+    if (p) { renderPDP(p); document.title = `${p.name} | LOB`; M.to(0, { immediate: true, offset: 0 }); }
+    else {
+      document.title = 'LOB Padel Shop';
+      const t = h && h !== 'top' && document.getElementById(h);
+      requestAnimationFrame(() => { if (t) M.to(t, { immediate: true, offset: 0 }); else if (h === 'top') M.to(0, { immediate: true, offset: 0 }); M.request(); });
+    }
+    requestAnimationFrame(() => { onHead(); M.tone(); });
   };
   addEventListener('hashchange', () => { closeBag(); closeModal(); closeHeader(); show(location.hash.slice(1)); });
 
-  renderCfg();
   renderGrid();
   renderBag();
   show(location.hash.slice(1));
+  onHead();
+  M.reveal();
 }
