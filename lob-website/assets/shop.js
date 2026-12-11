@@ -304,8 +304,8 @@
         <div class="buy" id="buy">
           <div class="buy-n"><b class="t7">${esc(p.name)}</b><span class="m14">${fmt(p.price)}</span></div>
           <div class="buy-o"><span class="lab m12 mute">Farbe: ${esc(C[c].n)}</span><div class="csq" role="group" aria-label="Farbe">${p.colors.map(k => `<button type="button" data-pc="${k}" style="--c:${C[k].h}" aria-label="${esc(C[k].n)}" aria-pressed="${k === c}"></button>`).join('')}</div></div>
-          <div class="buy-o"><span class="lab m12 mute">Größe${cur.size ? ': ' + esc(cur.size) : ''}</span><div class="buy-o sizes" role="group" aria-label="Größe">${p.sizes.map(s => { const out = p.out.includes(s); return `<button type="button" class="sz size" data-s="${esc(s)}" aria-pressed="${s === cur.size}" ${out ? `disabled aria-label="${esc(s)}, ausverkauft"` : ''}>${esc(s)}</button>`; }).join('')}</div>${one ? '' : '<button type="button" class="linkbtn m12" data-guide>Größentabelle</button>'}</div>
-          <button type="button" class="btn solid" id="add">${cur.size ? `In die Bag, ${fmt(p.price)}` : 'In die Bag'}</button>
+          <div class="buy-o"><span class="lab m12 mute" aria-live="polite">Größe${cur.size ? ': ' + esc(cur.size) : ''}</span><div class="buy-o sizes" role="group" aria-label="Größe">${p.sizes.map(s => { const out = p.out.includes(s); return `<button type="button" class="sz size" data-s="${esc(s)}" aria-pressed="${s === cur.size}" ${out ? `disabled aria-label="${esc(s)}, ausverkauft"` : ''}>${esc(s)}</button>`; }).join('')}</div>${one ? '' : '<button type="button" class="linkbtn m12" data-guide>Größentabelle</button>'}</div>
+          <button type="button" class="btn solid" id="add"><span>${addLabel(p)}</span></button>
           <p class="stock m12" id="stock" aria-live="polite"></p>
         </div>
       </div>
@@ -316,32 +316,53 @@
         ${one ? '' : `<details><summary>Größentabelle</summary><div class="a-in">${SIZE_T}</div></details>`}
       </div>
     </div>
+    <div class="mbar" id="mbar" inert><span class="mb-n"><b class="t7">${esc(p.name)}</b><span class="m14">${fmt(p.price)}</span></span><button type="button" class="btn solid" id="mbarAdd"><span>In die Bag</span></button></div>
     <section class="rel" aria-labelledby="relT"><h2 class="t3" id="relT" data-lines>Dazu passt</h2><div class="drag" id="relS" tabindex="0" aria-label="Weitere Teile, ziehen oder mit Pfeiltasten blättern" data-lenis-prevent-horizontal>${related(p).map(card).join('')}</div></section>`;
     stock(p);
     dragger($('#pg')); dragger($('#relS'));
     M.reveal($('#pdp'));
+    mbarWatch();
   };
+  /* Handy und Tablet: liegt der Kaufen-Knopf außer Sicht, läuft eine schmale Kaufleiste unten mit.
+     Vor Newsletter und Footer tritt sie zurück, damit sie kein Feld verdeckt. */
+  const mbarSeen = new Map();
+  const mbarIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+    es.forEach(e => mbarSeen.set(e.target, e.isIntersecting));
+    const bar = $('#mbar'); if (!bar) return;
+    const on = ![...mbarSeen.values()].some(Boolean);
+    bar.classList.toggle('on', on); bar.inert = !on;
+  }) : null;
+  const mbarWatch = () => {
+    if (!mbarIO) return;
+    mbarIO.disconnect(); mbarSeen.clear();
+    [$('#add'), $('.nl form'), $('.ft')].forEach(el => { if (el) { mbarSeen.set(el, true); mbarIO.observe(el); } });
+  };
+  const addLabel = p => cur.size ? `In die Bag, ${fmt(p.price)}` : 'In die Bag';
   const stock = p => {
     const el = $('#stock'); if (!el) return;
     const n = p.low[cur.size];
     el.className = 'stock m12' + (n ? ' low' : '');
     el.textContent = !cur.size ? '' : n ? `Nur noch ${n} in ${cur.size}.` : 'Auf Lager, Versand in 1–3 Werktagen.';
   };
-  const tryAdd = () => {
+  const tryAdd = fromBar => {
     const p = byId[cur.id]; if (!p) return;
     if (!cur.size) {
-      const s = $('.sizes'); s.classList.add('warn'); $('#stock').className = 'stock m12 low'; $('#stock').textContent = 'Bitte wähle zuerst eine Größe.';
+      if (fromBar) $('#add').focus({ preventScroll: true });
+      /* Der Hinweis steht dort, wo die Antwort liegt: im Label direkt vor den Größen */
+      const s = $('.sizes'), lab = s.previousElementSibling;
+      lab.textContent = 'Bitte wähle eine Größe'; lab.classList.add('warn'); s.classList.add('warn');
       if (innerWidth < 1024) M.to(s, { offset: -200 });
       setTimeout(() => s.classList.remove('warn'), 1600); return;
     }
-    addToBag(p.id, cur.color, cur.size, $('#pg .ph'));
+    if ($((fromBar ? '#mbarAdd' : '#add')).dataset.added) { openBag(); return; }
+    addToBag(p.id, cur.color, cur.size, $('#pg .ph'), fromBar ? $('#mbarAdd') : $('#add'));
   };
   $('#pdp').addEventListener('click', e => {
     const p = byId[cur.id]; if (!p) return;
     const sw = e.target.closest('[data-pc]'), sz = e.target.closest('.size');
     if (sw) { cur.color = chosen[p.id] = sw.dataset.pc; const y = scrollY; renderPDP(p); M.to(y, { immediate: true }); $(`[data-pc="${sw.dataset.pc}"]`)?.focus({ preventScroll: true }); }
     else if (sz && !sz.disabled) { cur.size = sz.dataset.s; const y = scrollY; renderPDP(p); M.to(y, { immediate: true }); $(`.size[data-s="${CSS.escape(cur.size)}"]`)?.focus({ preventScroll: true }); }
-    else if (e.target.closest('#add')) tryAdd();
+    else if (e.target.closest('#add, #mbarAdd')) tryAdd(!!e.target.closest('#mbarAdd'));
   });
 
   /* ---------- Bag ---------- */
@@ -364,13 +385,13 @@
   };
   /* Signature-Moment: Das Teil fliegt als Lob zum Bag-Knopf. Quadratische Kurve mit gleichmäßigem t = echte Wurfparabel
      (Disney: Arcs, Timing), unterwegs wird es kleiner, dann zählt die Bag hoch und der Knopf federt nach (Follow-through). */
-  const flyToBag = (from, p, color, done) => {
+  const flyToBag = (from, p, color, done, via = $('#add')) => {
     const btn = $('#bagBtn'), tgt = $('#bagCount');
     if (M.reduced || !from || !tgt.getClientRects().length) { done(); return; }
     /* Start am Foto, wenn es im Bild ist; sonst (auf dem Handy oft weggescrollt) am Knopf, auf den getippt wurde */
     let a = from.getBoundingClientRect(); const b = tgt.getBoundingClientRect();
     const vt = Math.max(a.top, 0), vb = Math.min(a.bottom, innerHeight);
-    if (vb - vt < 120) { const r = $('#add').getBoundingClientRect(), s = Math.min(160, innerWidth * .36); a = { left: r.left + r.width / 2 - s / 2, width: s, vy: r.top + r.height / 2 }; }
+    if (vb - vt < 120) { const r = via.getBoundingClientRect(), s = Math.min(160, innerWidth * .36); a = { left: r.left + r.width / 2 - s / 2, width: s, vy: r.top + r.height / 2 }; }
     const c = p.cut && p.cut[0] && (!p.photoColor || p.photoColor === color) ? p.cut[0] : '';
     const w = Math.min(a.width * .8, 220), h = w * 4 / 3;
     const g = document.createElement('div');
@@ -401,11 +422,29 @@
     el.firstChild.animate([{ transform: 'none', filter: 'blur(0)', opacity: 1 }, { transform: `translateY(${-.6 * dir}em)`, filter: 'blur(3px)', opacity: 0 }], o);
     el.lastChild.animate([{ transform: `translateY(${.6 * dir}em)`, filter: 'blur(3px)', opacity: 0 }, { transform: 'none', filter: 'blur(0)', opacity: 1 }], o).onfinish = () => { if (+el.dataset.n === n) el.textContent = n; };
   };
-  const addToBag = (id, color, size, from) => {
+  const addToBag = (id, color, size, from, via) => {
     const f = bag.find(i => i.id === id && i.color === color && i.size === size);
     if (f) f.qty = Math.min(9, f.qty + 1); else bag.push({ id, color, size, qty: 1 });
     save();
-    flyToBag(from, byId[id], color, () => { renderBag(); setTimeout(openBag, M.reduced ? 0 : 260); });
+    flyToBag(from, byId[id], color, () => { renderBag(); added(); }, via);
+  };
+  /* Bestätigung im Knopf statt einer Bag, die von selbst aufgeht: der Ball ist gelandet, die Zahl rollt,
+     der Knopf sagt es und führt hin. Nach ein paar Sekunden kann er wieder hinzufügen. */
+  let addT = 0;
+  const swapText = (b, t) => {
+    const sp = b.firstElementChild; if (!sp) return;
+    if (M.reduced) { sp.textContent = t; return; }
+    sp.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-.5em)', opacity: 0 }], { duration: 140, easing: 'cubic-bezier(.4,0,1,1)' }).onfinish = () => {
+      sp.textContent = t; sp.animate([{ transform: 'translateY(.5em)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.22,1,.36,1)' });
+    };
+  };
+  const added = () => {
+    const bs = $$('#add, #mbarAdd'), p = byId[cur.id]; if (!bs.length || !p) return;
+    /* Die Leiste zeigt den Preis schon: ihr Knopf bleibt kurz, damit der Name stehen bleibt */
+    const bar = b => b.id === 'mbarAdd';
+    bs.forEach(b => { b.dataset.added = '1'; b.setAttribute('aria-label', 'In der Bag. Bag ansehen'); swapText(b, bar(b) ? 'Bag ansehen' : 'In der Bag · Ansehen'); });
+    clearTimeout(addT);
+    addT = setTimeout(() => bs.forEach(b => { if (!b.isConnected || !b.dataset.added) return; delete b.dataset.added; b.removeAttribute('aria-label'); swapText(b, bar(b) ? 'In die Bag' : addLabel(p)); }), 4500);
   };
   let lastFocus = null, bagOpen = false;
   const openBag = () => { if (bagOpen) return; bagOpen = true; closeHeader(); lastFocus = document.activeElement; $('#bag').classList.add('open'); $('#bag').inert = false; $('#scrim').classList.add('on'); M.lock(true); $('#bagClose').focus(); };
