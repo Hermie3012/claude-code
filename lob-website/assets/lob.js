@@ -167,5 +167,23 @@ window.LOB = (() => {
   };
   const fmt = n => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n);
 
-  return { esc, wordmark, letter, flat, defs, court, fmt, types: Object.keys(F) };
+  /* Lob-Bahn für Hero und Drop: Start (oder null), Scheitel im O, Landung. Jede Hälfte ist eine quadratische Kurve mit
+     dem Kontrollpunkt auf halber Breite in Scheitelhöhe: x läuft gleichmäßig, y quadratisch, also ein echter Wurf.
+     frames: Keyframes für stroke-dashoffset (pathLength 1). Die Zeit läuft mit x, der Weg mit der Bogenlänge,
+     darum wird die Linie zum Scheitel langsamer und im Fall schneller. */
+  const lobArc = (a, b, c) => {
+    const P = v => `${v[0].toFixed(1)} ${v[1].toFixed(1)}`;
+    const segs = (a ? [[a, [(a[0] + b[0]) / 2, b[1]], b]] : []).concat([[b, [(b[0] + c[0]) / 2, b[1]], c]]);
+    const d = 'M' + P(segs[0][0]) + segs.map(([, q, e]) => 'Q' + P(q) + ' ' + P(e)).join('');
+    const pts = [];
+    segs.forEach(([p0, q, e], k) => { for (let i = k ? 1 : 0; i <= 40; i++) { const u = i / 40, w = 1 - u; pts.push([w * w * p0[0] + 2 * w * u * q[0] + u * u * e[0], w * w * p0[1] + 2 * w * u * q[1] + u * u * e[1]]); } });
+    let L = 0, X = 0; const acc = [[0, 0]];
+    for (let i = 1; i < pts.length; i++) { L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); X += Math.abs(pts[i][0] - pts[i - 1][0]); acc.push([L, X]); }
+    const frames = []; let last = -1;
+    acc.forEach(([l, x]) => { const o = X ? x / X : 1; if (o > last + 1e-4) { frames.push({ strokeDashoffset: 1 - l / L, offset: Math.min(1, o) }); last = o; } });
+    frames[0] = { strokeDashoffset: 1, offset: 0 };
+    if (frames[frames.length - 1].offset < 1) frames.push({ strokeDashoffset: 0, offset: 1 }); else frames[frames.length - 1].strokeDashoffset = 0;
+    return { d, frames };
+  };
+  return { esc, wordmark, letter, flat, defs, court, fmt, lobArc, types: Object.keys(F) };
 })();

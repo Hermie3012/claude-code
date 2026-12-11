@@ -8,8 +8,10 @@
 /* Licht von oben wie unter Flutlicht, darunter das Court-Blau; das Shirt schwebt, sein Schatten liegt auf dem Boden */
 .hero-media{position:absolute;inset:0;overflow:hidden;background:radial-gradient(90% 70% at 62% 8%,#3157c4 0,var(--accent) 42%,#0f2566 100%)}
 .hero-art{position:absolute;inset:0}
-.hero-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
-.hero-arc path{fill:none;stroke:var(--cream);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:7 21;opacity:.7}
+.hero-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero-arc .dot{fill:none;stroke:var(--cream);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:7 21;opacity:.7}
+.hero-arc .rv{fill:none;stroke:#fff;stroke-width:14;stroke-dasharray:1 1}
+@media(max-width:767px){.hero-arc .dot{stroke-width:2.2;stroke-dasharray:6 16;opacity:.85}}
 /* Das Freisteller-PNG hat oben und unten je 17 % Luft: der Saum sitzt so auf --hem über dem unteren Rand */
 .hero-shirt{--sw:min(80vw,52svh);--hem:17svh;position:absolute;left:50%;bottom:calc(var(--hem) - var(--sw) * .22);width:var(--sw);aspect-ratio:3/4;object-fit:contain;translate:-50% 0;filter:drop-shadow(0 30px 40px rgba(6,14,40,.45));will-change:transform}
 .hero-floor{position:absolute;left:50%;bottom:calc(17svh - 4svh);width:calc(min(80vw,52svh) * .62);height:4svh;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(6,14,40,.5),rgba(6,14,40,0));filter:blur(6px)}

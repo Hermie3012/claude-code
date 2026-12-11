@@ -110,7 +110,7 @@ window.LOBM = (() => {
 
   /* Kopfzeile: Logo über die volle Breite, schrumpft bis 70 % des Heros in die Leiste, die Navigation wandert mit.
      small() = true hält sie klein (z. B. auf der Produktseite). Gibt eine Funktion zum Neuberechnen zurück. */
-  const header = (hero, small = () => false) => {
+  const header = (hero, small = () => false, guard = null, share = .7) => {
     const hd = document.getElementById('hd'), nav = hd && hd.querySelector('.hd-nav');
     if (!hd) return () => {};
     const set = p => {
@@ -125,7 +125,15 @@ window.LOBM = (() => {
     const upd = () => {
       if (small() || !hero || !hero.getClientRects().length) { set(1); return; }
       const r = hero.getBoundingClientRect();
-      set(clamp(-r.top / (r.height * .7)));
+      /* Strecke fürs Schrumpfen: höchstens share der Hero-Höhe, und so kurz, dass Logo und Navigation den ersten
+         Text darunter (guard) nie berühren. Beide Kanten laufen linear, also reicht die Prüfung am Ende der Strecke. */
+      let D = r.height * share;
+      if (guard && guard.getClientRects().length) {
+        const sm = innerWidth < 768, bar = sm ? 60 : 74, lhC = sm ? 20 : 24, nh = nav ? nav.offsetHeight || 34 : 34;
+        const end = Math.max((bar - lhC * 1.46) / 2 + lhC * 1.46, (bar - nh) / 2 + nh);
+        D = Math.min(D, Math.max(60, guard.getBoundingClientRect().top - r.top - end - 16));
+      }
+      set(clamp(-r.top / D));
     };
     let q = 0;
     const qu = () => { q ||= requestAnimationFrame(() => { q = 0; upd(); }); };

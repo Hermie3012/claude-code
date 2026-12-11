@@ -63,6 +63,12 @@ p,dd,figcaption{text-wrap:pretty}
 .btn svg{width:1.1em;height:1.1em}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 [data-bg=black],[data-bg=accent],.on-dark{color:var(--cream);--hb:var(--cream);--hc:var(--black)}
+/* Abschnitte ohne eigene Fläche zeigen die Fläche hinter der Seite (.bgl). Ihre Schrift folgt deshalb deren Ton,
+   nicht dem eigenen data-bg: sonst steht beim Übergang schwarze Schrift auf Blau oder helle auf Pfirsich.
+   Der Wechsel fällt in die Mitte der Überblendung (.7s), damit die Schrift nie auf der fremden Farbe steht.
+   Hero, .plx und .nl haben eine eigene Fläche und behalten ihre Farbe. */
+html[data-tone] main [data-bg]:not(.hero):not(.plx):not(.nl){color:var(--black);--hb:var(--black);--hc:var(--cream);transition:color 0s .35s}
+html[data-tone=black] main [data-bg]:not(.hero):not(.plx):not(.nl),html[data-tone=accent] main [data-bg]:not(.hero):not(.plx):not(.nl){color:var(--cream);--hb:var(--cream);--hc:var(--black)}
 .linkbtn{padding:0;border:0;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
 
 /* Felder */
@@ -95,7 +101,7 @@ p,dd,figcaption{text-wrap:pretty}
 
 /* Hintergrund: eine Fläche pro Farbe, überblendet je nach Abschnitt */
 .bgl{position:fixed;inset:0;z-index:-10;background:var(--cream)}
-.bgl i{position:absolute;inset:0;opacity:0;transition:opacity 1s var(--io)}
+.bgl i{position:absolute;inset:0;opacity:0;transition:opacity .7s var(--io)}
 .bgl i.on{opacity:1}
 .bgl [data-c=cream]{background:var(--cream)}
 .bgl [data-c=black]{background:var(--black)}
@@ -104,7 +110,13 @@ p,dd,figcaption{text-wrap:pretty}
 
 /* Kopfzeile: Logo über die volle Breite, schrumpft beim Scrollen; Navigation wandert in die Leiste */
 .hd{position:fixed;top:0;left:0;right:0;z-index:50;height:0;--lh:28px;--lw:85px;--ly:16px;--ny:28px;--bar:74px}
-.hd-bar{position:absolute;left:0;right:0;top:0;height:var(--bar);background:var(--cream);opacity:0;transition:opacity .4s}
+.hd-bar{position:absolute;left:0;right:0;top:0;height:var(--bar);background:var(--cream);opacity:0;transition:opacity .4s,background-color .7s var(--io)}
+/* Die Leiste nimmt den Ton der Fläche an: kein cremefarbener Balken über Blau und Schwarz */
+html[data-tone=black] .hd-bar{background:var(--black)}
+html[data-tone=accent] .hd-bar{background:var(--accent)}
+html[data-tone=peach] .hd-bar{background:var(--peach)}
+html[data-tone=black] .hd.compact .hd-logo,html[data-tone=accent] .hd.compact .hd-logo,html[data-tone=black] .hd.compact .hd-nav,html[data-tone=accent] .hd.compact .hd-nav{color:var(--cream)}
+html[data-tone=black] .hd.compact .hd-logo .lt-O,html[data-tone=accent] .hd.compact .hd-logo .lt-O{color:var(--yellow)}
 .hd.compact .hd-bar{opacity:1}
 .hd-logo{position:absolute;left:var(--g);top:0;display:flex;justify-content:space-between;width:var(--lw);height:calc(var(--lh) * 1.46);transform:translateY(var(--ly));color:var(--cream);text-decoration:none;transition:color .4s}
 .hd.compact .hd-logo,.hd.ink .hd-logo{color:var(--accent)}

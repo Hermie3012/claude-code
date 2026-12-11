@@ -42,34 +42,48 @@
   let bag = load();
 
   /* ---------- Kopfzeile: großes Logo schrumpft in die Leiste, auf der Produktseite immer klein ---------- */
-  const onHead = M.header(hero, onPDP);
+  const onHead = M.header(hero, onPDP, null, .5);
 
   /* ---------- Hero: das Signature-Shirt über dem Court, eine Lob-Bahn hat ihren Scheitel genau im O des großen Logos ---------- */
   const sig = byId['bandeja-shirt'];
   const heroArt = $('#heroArt'), heroCut = (sig.cut || [])[0];
-  heroArt.innerHTML = `<svg class="hero-arc" aria-hidden="true"><mask id="heroArcM" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="#fff"/><ellipse id="heroArcO" fill="#000"/></mask><path id="heroArc" mask="url(#heroArcM)"/></svg>` +
+  heroArt.innerHTML = `<svg class="hero-arc" aria-hidden="true"><mask id="heroArcM" maskUnits="userSpaceOnUse"><path class="rv" id="heroArcR" pathLength="1"/><ellipse id="heroArcO" fill="#000"/></mask><path class="dot" id="heroArc" mask="url(#heroArcM)"/></svg>` +
     (heroCut ? `<img class="hero-shirt" src="${esc(heroCut)}" alt="" decoding="async" fetchpriority="high">` : `<div class="hero-shirt">${flat(sig.type, C.weiss.h, 'front', '')}</div>`) + '<i class="hero-floor"></i>';
-  /* Lage des O, wenn das Logo groß ist (wie in LOBM.header): daraus die Bahn, symmetrisch um das O */
+  /* Die Lob-Bahn startet am Label „Drop 01“, hat ihren Scheitel im O des großen Logos (Lage wie in LOBM.header)
+     und landet auf der Kaufen-Karte. Sie zeichnet sich nach dem Intro einmal, die Karte federt bei der Landung. */
+  const hcard = $('.hcard', hero), hLabel = $('.hero-foot .sq', hero);
+  let arcFrames = null;
   const heroArc = () => {
     const W = innerWidth, H = hero.offsetHeight, g = clamp(W * .0156, 16, 40), sm = W < 768;
     const lh = Math.max(sm ? 20 : 24, Math.min(W * (sm ? .2 : .13), 230, innerHeight * .26));
     const gap = (W - 2 * g - 2.82 * lh) / 2, ox = g + .86 * lh + gap + .6 * lh, oy = g + lh / 2;
-    const y0 = H * (sm ? .74 : .8), d = Math.max(ox, W - ox) * (sm ? 1.05 : .92);
-    const svg = $('.hero-arc', heroArt); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    /* Quadratische Kurve: Scheitel bei t = .5 liegt im O, wenn der Kontrollpunkt doppelt so hoch über der Grundlinie steht */
-    $('#heroArc').setAttribute('d', `M${(ox - d).toFixed(1)} ${y0.toFixed(1)}Q${ox.toFixed(1)} ${(2 * oy - y0).toFixed(1)} ${(ox + d).toFixed(1)} ${y0.toFixed(1)}`);
-    /* Die Bahn endet am Ball: rund um das O bleibt sie ausgespart */
+    const h = hero.getBoundingClientRect(), l = hLabel.getBoundingClientRect(), c = hcard.getBoundingClientRect();
+    const a = [l.left + 5, l.top - h.top - 12], land = [c.left + c.width * (sm ? .82 : .5), c.top - h.top - 10];
+    const { d, frames } = LOB.lobArc(a, [ox, oy], land); arcFrames = frames;
+    $('.hero-arc', heroArt).setAttribute('viewBox', `0 0 ${W} ${H}`);
+    $('#heroArc').setAttribute('d', d); $('#heroArcR').setAttribute('d', d);
+    /* Rund um das O bleibt die Bahn ausgespart: der Ball ist das O */
     const e = $('#heroArcO'); e.setAttribute('cx', ox.toFixed(1)); e.setAttribute('cy', oy.toFixed(1)); e.setAttribute('rx', (.6 * lh + 14).toFixed(1)); e.setAttribute('ry', (.5 * lh + 14).toFixed(1));
   };
+  $('#heroArcR').style.strokeDashoffset = 1;
   heroArc();
   addEventListener('resize', () => requestAnimationFrame(heroArc));
+  document.fonts?.ready?.then(heroArc);
+  const heroDraw = () => {
+    const rv = $('#heroArcR');
+    if (M.reduced) { rv.style.strokeDashoffset = 0; return; }
+    rv.animate(arcFrames, { duration: 1700, easing: 'linear', fill: 'forwards' }).finished.then(() => {
+      rv.style.strokeDashoffset = 0;
+      hcard.animate([{ transform: 'none' }, { transform: 'scale(1.03,.93)', offset: .28 }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+    });
+  };
   /* Der Fuß des Heros steht schon im Bild: nicht auf das Scrollen warten */
-  M.ready(() => $$('[data-fade]', hero).forEach(el => el.classList.add('in')));
+  M.ready(() => { $$('[data-fade]', hero).forEach(el => el.classList.add('in')); setTimeout(heroDraw, 450); });
   $('#hcardTh').innerHTML = shot(sig, 'weiss', 0) ? img(shot(sig, 'weiss', 0)) : flat(sig.type, C.weiss.h, 'front', '');
   $('#hcardPr').textContent = fmt(sig.price);
-  /* Tiefe: das Shirt bleibt beim Scrollen etwas zurück, die Bahn noch mehr */
-  const hShirt = $('.hero-shirt', heroArt), hArc = $('.hero-arc', heroArt);
-  M.scene(hero, r => { const y = Math.max(0, -r.top); hShirt.style.transform = `translate3d(0,${(y * .18).toFixed(1)}px,0)`; hArc.style.transform = `translate3d(0,${(y * .32).toFixed(1)}px,0)`; });
+  /* Tiefe: das Shirt bleibt beim Scrollen etwas zurück. Die Bahn scrollt mit der Karte, auf der sie landet */
+  const hShirt = $('.hero-shirt', heroArt);
+  M.scene(hero, r => { const y = Math.max(0, -r.top); hShirt.style.transform = `translate3d(0,${(y * .18).toFixed(1)}px,0)`; });
 
   /* ---------- Kapitel-Slider ---------- */
   const CH = [
