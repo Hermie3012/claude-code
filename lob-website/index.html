@@ -6,10 +6,20 @@
 <title>LOB Padel Shop</title>
 <meta name="claude:search" content="Shop-Prototyp einer Padel-Modemarke namens LOB im Stil einer großen Athleten- und Merch-Website: Creme, Schwarz und kräftiges Court-Blau, fette Versalien, Serifen-Akzente und Mono-Labels. Intro aus schrägen blauen Lamellen, ein riesiges Logo schrumpft beim Scrollen in die Kopfzeile, Zeilen steigen aus einer Maske, die Hintergrundfarbe wechselt pro Abschnitt. Kapitel-Slider, Produktauswahl mit Bildwechsel, Kollektion mit Filtern, Signature-Shirt mit Hotspots, Lookbook zum Ziehen, Produktseiten und Bag.">
 <meta name="description" content="LOB: Kleidung für Padel und alles danach. Drop 01 Court Club, zwölf Teile, genäht in Portugal.">
-<script>document.documentElement.classList.add('js','pre');setTimeout(function(){document.documentElement.classList.remove('pre')},4000)</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=DM+Mono:wght@500&family=Instrument+Serif&display=swap">
+<script>(function(h){h.classList.add('js');var on=1;try{var s=sessionStorage;on=!s.getItem('lob-intro')||s.getItem('lob-cover');s.setItem('lob-intro','1');s.removeItem('lob-cover')}catch(e){}if(on){h.classList.add('pre');setTimeout(function(){h.classList.remove('pre')},4000)}})(document.documentElement)</script>
+<meta name="theme-color" content="#1b3fa6">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="LOB Padel Shop">
+<meta property="og:description" content="LOB: Kleidung für Padel und alles danach. Drop 01 Court Club, zwölf Teile, genäht in Portugal.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/shop.css">
 </head>
@@ -70,7 +80,6 @@
       <div class="hero-l">
         <h1 class="sr">LOB, Kleidung für Padel. Drop 01 Court Club</h1>
         <p class="m14 sq" data-fade>Drop 01 · Court Club</p>
-        <span class="note" data-fade id="heroNote"></span>
       </div>
       <a class="hcard m14" href="#p-bandeja-shirt" data-fade style="--d:.35s"><span class="th" id="hcardTh"></span><span class="tx"><span>Das Bandeja Shirt kaufen</span><span class="pr" id="hcardPr"></span></span></a>
     </div>
@@ -124,14 +133,13 @@
       <div class="fg"><label class="mute" for="sort">Sortieren</label><span class="sort"><select id="sort"><option value="rec">Empfohlen</option><option value="asc">Preis: niedrig</option><option value="desc">Preis: hoch</option></select></span></div>
     </div></div></div>
     <div class="grid v4" id="grid"></div>
-    <p class="m12 mute proto-line">Bildflächen sind Platzhalter für eure Fotos. Die Zeichnungen zeigen Schnitt und Farbe, beim Darüberfahren die Rückseite.</p>
+    <p class="m12 mute proto-line" id="protoLine" hidden>Teile ohne Foto zeigen vorerst die Zeichnung.</p>
   </section>
 
   <section class="plx accent" id="court" data-bg="accent" aria-labelledby="courtT">
     <div class="plx-l" aria-hidden="true"><svg class="plx-court" id="plxCourt"></svg></div>
-    <h2 class="t3" id="courtT" data-lines>Gebaut für das Match, nicht für den Katalog</h2>
+    <h2 class="t3" id="courtT" data-lines>Jedes Teil hat ein Match hinter sich</h2>
     <div data-fade><a class="btn" href="#kollektion" data-line="court">Court-Linie ansehen</a></div>
-    <span class="note" id="courtNote"></span>
   </section>
 
   <section class="stmt" data-bg="cream" aria-labelledby="stT">

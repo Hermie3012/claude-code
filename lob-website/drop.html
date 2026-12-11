@@ -6,10 +6,20 @@
 <title>LOB Drop 01</title>
 <meta name="claude:search" content="Pre-Launch-Seite der Padel-Modemarke LOB für Drop 01 Court Club im Stil einer großen Athleten-Website: Creme, Schwarz und Court-Blau, fette Versalien, Serifen-Akzente, Mono-Labels. Intro aus schrägen blauen Lamellen, ein riesiges Logo schrumpft beim Scrollen in die Kopfzeile, großer Countdown bis zum 15. Januar 2027, Court-Grafik mit dem Ball auf der Lob-Bahn als Fortschritt, Warteliste mit Größenwahl, drei vorab gezeigte Teile, Vorteile und Fragen.">
 <meta name="description" content="LOB Drop 01: Court Club erscheint am 15. Januar 2027. Jetzt auf die Warteliste und 24 Stunden früher kaufen.">
-<script>document.documentElement.classList.add('js','pre');setTimeout(function(){document.documentElement.classList.remove('pre')},4000)</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=DM+Mono:wght@500&family=Instrument+Serif&display=swap">
+<script>(function(h){h.classList.add('js');var on=1;try{var s=sessionStorage;on=!s.getItem('lob-intro')||s.getItem('lob-cover');s.setItem('lob-intro','1');s.removeItem('lob-cover')}catch(e){}if(on){h.classList.add('pre');setTimeout(function(){h.classList.remove('pre')},4000)}})(document.documentElement)</script>
+<meta name="theme-color" content="#1b3fa6">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="LOB Drop 01">
+<meta property="og:description" content="LOB Drop 01: Court Club erscheint am 15. Januar 2027. Jetzt auf die Warteliste und 24 Stunden früher kaufen.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/shop.css">
 <style>
@@ -34,8 +44,10 @@
 .wls>p{position:relative;z-index:1;max-width:33em}
 .wl{position:relative;z-index:1;display:grid;gap:var(--g23);width:min(34em,100%);text-align:left}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{min-width:3em;height:2.6em;padding:0 .9em;border:1px solid currentColor;border-radius:100px;background:none;cursor:pointer;font:500 clamp(13px,.85vw,16px)/1 var(--mono);transition:background .3s,color .3s}
-.opt:hover,.opt[aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:var(--black)}
+.opt{min-width:3em;height:2.6em;padding:0 .9em;border:1px solid currentColor;border-radius:100px;background:none;cursor:pointer;font:500 clamp(13px,.85vw,16px)/1 var(--mono);transition:background-color var(--hover) ease,color var(--hover) ease,transform var(--press) var(--out)}
+.opt[aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:var(--black)}
+@media(hover:hover) and (pointer:fine){.opt:hover{background:var(--cream);border-color:var(--cream);color:var(--black)}}
+.opt:active{transform:scale(.97)}
 .wl .ok{display:grid;gap:var(--g12);text-align:center;justify-items:center}
 .tease{padding:var(--sec) var(--g)}
 .tease .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -196,7 +208,7 @@
 
   /* Teaser: drei Teile als Zeichnung, der Rest verschlossen */
   const byId = Object.fromEntries(LOB_PRODUCTS.map(p => [p.id, p]));
-  const T = [['bandeja-shirt', 'weiss', 'Signature, 98 Gramm'], ['court-hoodie', 'grau', 'Schwere Baumwolle, Rückendruck'], ['club-crew', 'gelb', 'In der Farbe des Balls']];
+  const T = [['bandeja-shirt', 'weiss', 'Signature, 98 Gramm'], ['court-hoodie', 'blau', 'Schwere Baumwolle, Rückendruck'], ['club-crew', 'gelb', 'In der Farbe des Balls']];
   $('#tg').innerHTML = T.map(([id, c, t], i) => { const p = byId[id]; return `<figure class="card" data-fade style="--d:${(i * .1).toFixed(1)}s;margin:0"><div class="ph">${p.photos && p.photos[0] && (!p.photoColor || p.photoColor === c) ? `<img src="${esc(p.photos[0])}" alt="${esc(`${p.name} in ${LOB_COLORS[c].n}`)}" loading="lazy" decoding="async">` : flat(p.type, LOB_COLORS[c].h, 'front', `${p.name} in ${LOB_COLORS[c].n}`)}<span class="tag">Drop 01</span></div><figcaption class="card-t"><span class="t7">${esc(p.name)}</span><span class="m14">${esc(t)}</span></figcaption></figure>`; }).join('') +
     `<div class="lock" data-fade style="--d:.3s"><div><b class="t1">+9</b><span class="m14">weitere Teile am 15. Januar</span></div></div>`;
   const cut = (byId['bandeja-shirt'].cut || [])[1], ff = $('#ftFloat');

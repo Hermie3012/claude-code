@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOB: vier Richtungen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=DM+Mono:wght@500&family=Instrument+Serif&display=swap">
+<style>
+:root{--cream:#fdf8f2;--black:#111;--peach:#e3d6c9;--blue:#1b3fa6;--yellow:#d9f43c;--sans:"Archivo",sans-serif;--serif:"Instrument Serif",serif;--mono:"DM Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:#d8d4ce;font:400 16px/1.4 var(--sans);color:var(--black)}
+.page{display:grid;gap:56px;padding:48px}
+.dir>header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;font:500 14px var(--mono);text-transform:uppercase}
+.dir>header b{font:900 22px var(--sans);font-stretch:112%}
+.frame{position:relative;width:1440px;height:860px;overflow:hidden}
+.m{font:500 14px/1.2 var(--mono);text-transform:uppercase}
+.wm{display:block}
+.pill{display:inline-flex;align-items:center;height:48px;padding:0 28px;border:1px solid currentColor;border-radius:99px;font:500 14px var(--mono);text-transform:uppercase}
+.t{font:900 110px/.88 var(--sans);font-stretch:112%;text-transform:uppercase;letter-spacing:-.01em}
+
+/* A: Court Club */
+.A{background:var(--black);color:var(--cream)}
+.A .wm{position:absolute;left:24px;top:24px;width:1392px;color:var(--cream)}
+.A .nav{position:absolute;left:24px;right:24px;top:272px;display:flex;justify-content:space-between}
+.A .bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 70% 100%,#24479f 0,#1b3fa6 35%,#0d1d52 80%)}
+.A .shirt{position:absolute;right:120px;bottom:-140px;width:760px;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
+.A .foot{position:absolute;left:24px;right:24px;bottom:24px;display:flex;justify-content:space-between;align-items:flex-end}
+.A .card{display:flex;gap:14px;align-items:center;width:330px;padding:12px;background:rgba(17,17,17,.25);backdrop-filter:blur(20px)}
+.A .card i{width:72px;height:72px;background:var(--peach) url(../../../assets/img/bandeja-shirt-front.jpg) center/cover}
+
+/* B: Flutlicht */
+.B{background:#05070d;color:var(--cream)}
+.B .ray{position:absolute;top:-120px;width:620px;height:1200px;background:linear-gradient(180deg,rgba(255,250,225,.42),rgba(255,250,225,0) 75%);filter:blur(18px);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);transform-origin:50% 0}
+.B .r1{left:40px;transform:rotate(-18deg)}.B .r2{right:40px;transform:rotate(18deg)}
+.B .lamp{position:absolute;top:28px;width:64px;height:18px;border-radius:4px;background:#fffbe9;box-shadow:0 0 60px 20px rgba(255,250,220,.65)}
+.B .l1{left:300px}.B .l2{right:300px}
+.B .floor{position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(180deg,#0b1a4a,#122a6e);transform-origin:50% 100%}
+.B .floor::before{content:"";position:absolute;left:10%;right:10%;top:40%;height:3px;background:rgba(253,248,242,.6)}
+.B .shirt{position:absolute;left:50%;top:120px;width:560px;transform:translateX(-50%);filter:drop-shadow(0 30px 50px rgba(0,0,0,.7)) brightness(1.05)}
+.B .glint{position:absolute;left:50%;top:420px;width:300px;height:60px;transform:translateX(-50%) rotate(-8deg);background:radial-gradient(closest-side,rgba(255,255,255,.9),transparent);mix-blend-mode:screen;filter:blur(6px)}
+.B .t{position:absolute;left:40px;bottom:300px;color:var(--yellow);font-size:150px}
+.B .sub{position:absolute;left:44px;bottom:250px}
+.B .wm{position:absolute;right:40px;bottom:40px;width:200px;color:var(--cream)}
+
+/* C: Matchprotokoll */
+.C{background:var(--cream)}
+.C .grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr);border-left:1px solid rgba(17,17,17,.12)}
+.C .grid i{border-right:1px solid rgba(17,17,17,.12)}
+.C .board{position:absolute;left:40px;top:40px;right:40px;display:grid;grid-template-columns:260px repeat(3,170px) 1fr;border-top:2px solid var(--black)}
+.C .board>div{padding:18px 0;border-bottom:1px solid var(--black);font:900 120px/.85 var(--sans);font-stretch:100%;font-variant-numeric:tabular-nums}
+.C .board .n{font:500 16px var(--mono);text-transform:uppercase;align-self:end}
+.C .board .live{color:var(--blue)}
+.C .rep{position:absolute;left:40px;bottom:40px;width:640px;font:400 34px/1.2 var(--serif)}
+.C .rep b{font:500 14px var(--mono);display:block;margin-bottom:10px;text-transform:uppercase}
+.C .shirt{position:absolute;right:60px;bottom:30px;width:470px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.18))}
+.C .stamp{position:absolute;right:420px;bottom:120px;padding:10px 14px;border:2px solid var(--blue);color:var(--blue);transform:rotate(-6deg)}
+
+/* D: Die Flugbahn */
+.D{background:var(--blue);color:var(--cream)}
+.D svg.arc{position:absolute;inset:0;width:100%;height:100%}
+.D .wm{position:absolute;left:24px;top:24px;width:300px;color:var(--cream)}
+.D .ball{position:absolute;left:668px;top:118px;width:104px;height:104px;border-radius:50%;background:var(--yellow);box-shadow:0 40px 60px rgba(0,0,0,.25)}
+.D .ball::before,.D .ball::after{content:"";position:absolute;top:10%;width:60%;height:80%;border:3px solid rgba(255,255,255,.85);border-radius:50%}
+.D .ball::before{left:-30%}.D .ball::after{right:-30%}
+.D .p{position:absolute;width:250px;text-align:left}
+.D .p img{width:100%;filter:drop-shadow(0 20px 26px rgba(0,0,0,.3))}
+.D .p1{left:120px;top:380px}.D .p2{right:120px;top:380px}
+.D .t{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:96px}
+.D .lab{position:absolute;font:500 13px var(--mono);text-transform:uppercase;opacity:.8}
+.D .net{position:absolute;left:719px;bottom:250px;width:2px;height:120px;background:var(--cream)}
+.D .ground{position:absolute;left:0;right:0;bottom:250px;height:2px;background:rgba(253,248,242,.7)}
+
+.why{max-width:1440px;margin-top:12px;font:400 15px/1.45 var(--sans)}
+</style>
+</head>
+<body>
+<div class="page">
+
+<section class="dir"><header><b>A · Court Club</b><span>Sainz-System, geschärft: Riesenlogo, Kampagnenfläche, Glas-Karte</span></header>
+<div class="frame A">
+  <div class="bg"></div>
+  <img class="shirt" src="../../../assets/img/bandeja-shirt-front-cut.png" alt="">
+  <svg class="wm" viewBox="0 0 304 146"><g fill="currentColor" fill-rule="evenodd"><g transform="translate(0 46)"><path d="M0 0H26V76H86V100H0Z"/><path d="M228 0H274C292 0 302 11 302 25C302 36 296 44 287 48C298 52 304 61 304 74C304 90 292 100 274 100H228Z M254 22H270C276 22 279 25 279 30C279 35 276 38 270 38H254Z M254 59H272C279 59 282 63 282 68C282 74 279 78 272 78H254Z"/></g><path d="M146 0H166A50 50 0 0 1 166 100H146A50 50 0 0 1 146 0Z M146 26H166A24 24 0 0 1 166 74H146A24 24 0 0 1 146 26Z"/></g></svg>
+  <div class="nav m"><span>Suche</span><span>Bag [0] &nbsp; Menü</span></div>
+  <div class="foot"><span class="m">■ Drop 01 · Court Club</span><span class="card m"><i></i><span>Das Bandeja Shirt kaufen<br><br>95 €</span></span></div>
+</div>
+<p class="why">Was die Vorgabe verlangt (carlossainz.es), mit echtem Produkt statt Platzhalter. Stark: Wiedererkennung, das Logo trägt die erste Sekunde. Schwach: ohne eigene Idee bleibt es eine gute Kopie.</p></section>
+
+<section class="dir"><header><b>B · Flutlicht</b><span>Nachtmatch: Scheinwerfer, reflektierender Druck blitzt auf</span></header>
+<div class="frame B">
+  <div class="floor"></div><div class="ray r1"></div><div class="ray r2"></div><i class="lamp l1"></i><i class="lamp l2"></i>
+  <img class="shirt" src="../../../assets/img/bandeja-shirt-back-cut.png" alt=""><div class="glint"></div>
+  <div class="t">Ab 18 Uhr</div><div class="sub m">Drop 01 · Court Club · Reflexdruck auf dem Rücken</div>
+  <svg class="wm" viewBox="0 0 304 146"><g fill="currentColor" fill-rule="evenodd"><g transform="translate(0 46)"><path d="M0 0H26V76H86V100H0Z"/><path d="M228 0H274C292 0 302 11 302 25C302 36 296 44 287 48C298 52 304 61 304 74C304 90 292 100 274 100H228Z M254 22H270C276 22 279 25 279 30C279 35 276 38 270 38H254Z M254 59H272C279 59 282 63 282 68C282 74 279 78 272 78H254Z"/></g><path d="M146 0H166A50 50 0 0 1 166 100H146A50 50 0 0 1 146 0Z M146 26H166A24 24 0 0 1 166 74H146A24 24 0 0 1 146 26Z"/></g></svg>
+</div>
+<p class="why">Stärkste Stimmung, erzählt den Reflexdruck. Schwach: dunkel zuerst widerspricht der cremefarbenen Vorgabe, Gelb auf Schwarz ist eine KI-Standardpalette, und Strahlen brauchen echtes Licht, das wir noch nicht fotografiert haben.</p></section>
+
+<section class="dir"><header><b>C · Matchprotokoll</b><span>Anzeigetafel und Spielbericht: Zahlen, Raster, Serif</span></header>
+<div class="frame C">
+  <div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="board"><div class="n">LOB</div><div>6</div><div>6</div><div class="live">40</div><div></div><div class="n">Katalog</div><div>4</div><div>3</div><div>15</div><div></div></div>
+  <div class="rep"><b>Spielbericht · Drop 01</b>Zwölf Teile, in echten Matches getestet. Was bei der Bandeja hochrutscht, ist rausgeflogen.</div>
+  <span class="stamp m">Satzball</span>
+  <img class="shirt" src="../../../assets/img/bandeja-shirt-front-cut.png" alt="">
+</div>
+<p class="why">Eigenständig und sehr padel. Schwach: verlässt das Sainz-System, das der Nutzer ausdrücklich will, und die Zahlenwand wirkt schnell wie ein Dashboard statt wie Mode.</p></section>
+
+<section class="dir"><header><b>D · Die Flugbahn (Risiko)</b><span>Das O ist der Ball. Es fliegt die Lob-Bahn durch die Seite</span></header>
+<div class="frame D">
+  <svg class="arc" viewBox="0 0 1440 860"><path d="M150 600 Q720 -260 1290 600" fill="none" stroke="#fdf8f2" stroke-width="2" stroke-dasharray="3 10" stroke-linecap="round"/></svg>
+  <div class="ground"></div><div class="net"></div>
+  <div class="ball"></div>
+  <span class="lab" style="left:120px;top:620px">Grundlinie · Abschlag</span><span class="lab" style="left:640px;top:84px">Höchster Punkt · 15 m</span><span class="lab" style="right:120px;top:620px;text-align:right">Landung · 15. Januar</span>
+  <div class="p p1"><img src="../../../assets/img/bandeja-shirt-front-cut.png" alt=""></div>
+  <div class="p p2"><img src="../../../assets/img/bandeja-shirt-back-cut.png" alt=""></div>
+  <div class="t">L &nbsp; &nbsp; &nbsp; B</div>
+  <svg class="wm" viewBox="0 0 304 146" style="opacity:0"></svg>
+</div>
+<p class="why">Die einzige Idee, die nur LOB haben kann: Das erhöhte O der Wortmarke ist der Ball am Scheitel des Lobs. Beim Scrollen fliegt es weiter, beim Kauf fliegt das Teil auf derselben Bahn in die Bag. Risiko: zu viel Bewegung, wenn es überall passiert. Es braucht genau drei Auftritte.</p></section>
+
+</div>
+</body>
+</html>

@@ -24,6 +24,8 @@
   /* Foto i (0 vorn, 1 hinten, 2 Detail, 3 am Körper) eines Produkts, nur wenn es zur Farbe passt (photoColor) */
   const shot = (p, color, i) => { const s = p.photos && p.photos[i]; return s && (!p.photoColor || !color || p.photoColor === color) ? s : ''; };
   const img = (src, alt = '', cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+  /* Freigestelltes Foto (cut) in dieser Farbe, sonst die Zeichnung: für Kapitel, Lookbook und Deko */
+  const art = (p, color, alt = '', view = 'front') => { const c = p.cut && p.cut[view === 'back' ? 1 : 0]; return c && (!p.photoColor || p.photoColor === color) ? img(c, alt, 'cut') : flat(p.type, C[color].h, view, alt); };
 
   defs();
   $$('[data-wm]').forEach(el => { el.innerHTML = wordmark('LOB'); });
@@ -42,48 +44,46 @@
   /* ---------- Kopfzeile: großes Logo schrumpft in die Leiste, auf der Produktseite immer klein ---------- */
   const onHead = M.header(hero, onPDP);
 
-  /* ---------- Hero: Court von oben als Platzhalter fürs Kampagnenfoto, leichte Parallaxe ---------- */
-  const courtTop = cx => {
-    let g = `<g transform="translate(${cx} 0)">`;
-    g += `<rect x="-330" y="-660" width="660" height="1320" fill="url(#hTurf)"/>`;
-    g += `<path d="M-330 -660H330V-575H-330Z M-330 -660H-262V-380H-330Z M-330 380H-262V660H-330Z" fill="#000" opacity=".26"/>`;
-    g += `<path d="M-330 660H330L372 742H-288Z M330 -660L372 -578V742L330 660Z" fill="#000" opacity=".3"/>`;
-    g += `<g stroke="#fdf8f2" stroke-width="4" fill="none" opacity=".92"><path d="M-330 -459H330M-330 459H330M0 -459V459"/></g>`;
-    g += `<path d="M-322 22L338 22L338 34L-322 34Z" fill="#000" opacity=".22"/><path d="M-336 0H336" stroke="#111" stroke-width="5"/><path d="M-336 0H336" stroke="#fdf8f2" stroke-width="1.5" opacity=".8"/>`;
-    g += `<g stroke="#dfeaff" stroke-width="6" opacity=".75"><path d="M-330 -660H330M-330 660H330M-330 -660V-396M330 -660V-396M-330 660V396M330 660V396"/></g>`;
-    g += `<g stroke="url(#hFence)" stroke-width="8"><path d="M-330 -396V396M330 -396V396"/></g>`;
-    for (const [x, y] of [[-338, -668], [338, -668], [-338, 668], [338, 668]]) g += `<circle cx="${x}" cy="${y}" r="7" fill="#2b2c30"/><path d="M${x} ${y}l70 150" stroke="#000" stroke-width="6" opacity=".25"/>`;
-    return g + '</g>';
-  };
-  $('#heroArt').innerHTML = `<svg viewBox="0 0 1500 1210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
-    <pattern id="hTurf" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(68)"><rect width="9" height="9" fill="#1b3fa6"/><path d="M0 4.5H9" stroke="#3358c8" stroke-opacity=".55"/></pattern>
-    <pattern id="hFence" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#26272b"/><path d="M0 0L8 8M8 0L0 8" stroke="#8b8c90" stroke-width=".8"/></pattern>
-    <radialGradient id="hSun" cx=".28" cy=".18" r=".9"><stop offset="0" stop-color="#fff3df" stop-opacity=".22"/><stop offset=".6" stop-color="#fff3df" stop-opacity="0"/></radialGradient>
-    <pattern id="hGround" width="140" height="140" patternUnits="userSpaceOnUse"><rect width="140" height="140" fill="#1a1b1e"/><path d="M0 0H140V140" fill="none" stroke="#24262a" stroke-width="2"/></pattern></defs>
-    <rect width="1500" height="1210" fill="url(#hGround)"/>
-    <g transform="translate(760 610) rotate(-22)">${courtTop(-790)}${courtTop(0)}${courtTop(790)}
-      <ellipse cx="146" cy="-150" rx="13" ry="6" fill="#000" opacity=".3"/><circle cx="128" cy="-176" r="9" fill="#d9f43c"/><path d="M122 -182Q128 -176 122 -170M134 -182Q128 -176 134 -170" stroke="#fff" stroke-width="1.2" fill="none"/></g>
-    <rect width="1500" height="1210" fill="url(#hSun)"/></svg>`;
-  $('#heroNote').innerHTML = ICON.cam + '<span>Platzhalter: Kampagnenfoto von oben, Court im Morgenlicht</span>';
+  /* ---------- Hero: das Signature-Shirt über dem Court, eine Lob-Bahn hat ihren Scheitel genau im O des großen Logos ---------- */
   const sig = byId['bandeja-shirt'];
+  const heroArt = $('#heroArt'), heroCut = (sig.cut || [])[0];
+  heroArt.innerHTML = `<svg class="hero-arc" aria-hidden="true"><mask id="heroArcM" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="#fff"/><ellipse id="heroArcO" fill="#000"/></mask><path id="heroArc" pathLength="1" mask="url(#heroArcM)"/></svg>` +
+    (heroCut ? `<img class="hero-shirt" src="${esc(heroCut)}" alt="" decoding="async" fetchpriority="high">` : `<div class="hero-shirt">${flat(sig.type, C.weiss.h, 'front', '')}</div>`) + '<i class="hero-floor"></i>';
+  /* Lage des O, wenn das Logo groß ist (wie in LOBM.header): daraus die Bahn, symmetrisch um das O */
+  const heroArc = () => {
+    const W = innerWidth, H = hero.offsetHeight, g = clamp(W * .0156, 16, 40), sm = W < 768;
+    const lh = Math.max(sm ? 20 : 24, Math.min(W * (sm ? .2 : .13), 230, innerHeight * .26));
+    const gap = (W - 2 * g - 2.82 * lh) / 2, ox = g + .86 * lh + gap + .6 * lh, oy = g + lh / 2;
+    const y0 = H * (sm ? .74 : .8), d = Math.max(ox, W - ox) * (sm ? 1.05 : .92);
+    const svg = $('.hero-arc', heroArt); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    /* Quadratische Kurve: Scheitel bei t = .5 liegt im O, wenn der Kontrollpunkt doppelt so hoch über der Grundlinie steht */
+    $('#heroArc').setAttribute('d', `M${(ox - d).toFixed(1)} ${y0.toFixed(1)}Q${ox.toFixed(1)} ${(2 * oy - y0).toFixed(1)} ${(ox + d).toFixed(1)} ${y0.toFixed(1)}`);
+    /* Die Bahn endet am Ball: rund um das O bleibt sie ausgespart */
+    const e = $('#heroArcO'); e.setAttribute('cx', ox.toFixed(1)); e.setAttribute('cy', oy.toFixed(1)); e.setAttribute('rx', (.6 * lh + 14).toFixed(1)); e.setAttribute('ry', (.5 * lh + 14).toFixed(1));
+  };
+  heroArc();
+  addEventListener('resize', () => requestAnimationFrame(heroArc));
+  /* Der Fuß des Heros steht schon im Bild: nicht auf das Scrollen warten */
+  M.ready(() => $$('[data-fade]', hero).forEach(el => el.classList.add('in')));
   $('#hcardTh').innerHTML = shot(sig, 'weiss', 0) ? img(shot(sig, 'weiss', 0)) : flat(sig.type, C.weiss.h, 'front', '');
   $('#hcardPr').textContent = fmt(sig.price);
-  const heroArt = $('#heroArt');
-  M.scene(hero, r => { heroArt.style.transform = `translate3d(0,${Math.max(0, -r.top * .25).toFixed(1)}px,0)`; });
+  /* Tiefe: das Shirt bleibt beim Scrollen etwas zurück, die Bahn noch mehr */
+  const hShirt = $('.hero-shirt', heroArt), hArc = $('.hero-arc', heroArt);
+  M.scene(hero, r => { const y = Math.max(0, -r.top); hShirt.style.transform = `translate3d(0,${(y * .18).toFixed(1)}px,0)`; hArc.style.transform = `translate3d(0,${(y * .32).toFixed(1)}px,0)`; });
 
   /* ---------- Kapitel-Slider ---------- */
   const CH = [
-    ['Kapitel Eins', 'Der Anfang', 'Padel-Kleidung sah nach Tennisclub oder Fitnessstudio aus. LOB sollte nach keinem von beiden aussehen.', [['tee', 'weiss'], ['jersey', 'blau']]],
-    ['Kapitel Zwei', 'Der Stoff', 'Recyceltes Polyamid für das Match, 420 Gramm Bio-Baumwolle für danach. Jeder Stoff muss beides können.', [['shorts', 'schwarz'], ['hoodie', 'grau']]],
-    ['Kapitel Drei', 'Die Naht', 'Zugeschnitten und genäht in einer Familienmanufaktur in Porto. 300 Stück pro Farbe, dann ist Schluss.', [['crew', 'gelb'], ['jacket', 'schwarz']]],
-    ['Kapitel Vier', 'Der Test', 'Jeder Schnitt geht durch echte Matches. Was bei der Bandeja hochrutscht, kommt nicht in den Drop.', [['skirt', 'weiss'], ['tank', 'blau']]],
-    ['Kapitel Fünf', 'Der Drop', 'Drop 01 heißt Court Club: zwölf Teile, sechs Farben und ein Logo, das steigt wie ein Lob.', [['cap', 'schwarz'], ['bag', 'grau']]]
+    ['Kapitel Eins', 'Der Anfang', 'Padel-Kleidung sah nach Tennisclub oder Fitnessstudio aus. LOB sollte nach keinem von beiden aussehen.', [['lob-tee', 'weiss'], ['court-hoodie', 'blau']]],
+    ['Kapitel Zwei', 'Der Stoff', 'Recyceltes Polyamid für das Match, 420 Gramm Bio-Baumwolle für danach. Jeder Stoff muss beides können.', [['glass-short', 'schwarz'], ['club-crew', 'gelb']]],
+    ['Kapitel Drei', 'Die Naht', 'Zugeschnitten und genäht in einer Familienmanufaktur in Porto. 300 Stück pro Farbe, dann ist Schluss.', [['bandeja-shirt', 'weiss'], ['smash-windbreaker', 'schwarz']]],
+    ['Kapitel Vier', 'Der Test', 'Jeder Schnitt geht durch echte Matches. Was bei der Bandeja hochrutscht, kommt nicht in den Drop.', [['vibora-skort', 'weiss'], ['chiquita-tank', 'schwarz']]],
+    ['Kapitel Fünf', 'Der Drop', 'Drop 01 heißt Court Club: zwölf Teile, sechs Farben und ein Logo, das steigt wie ein Lob.', [['netz-cap', 'blau'], ['racket-tote', 'grau']]]
   ];
   const track = $('#chTrack');
   track.innerHTML = CH.map(([k, n, t, imgs], i) => {
     const pos = i % 2 ? ['tl', 'br'] : ['bl', 'tr'];
     return `<div class="ch-slide" role="group" aria-roledescription="Folie" aria-label="${i + 1} von ${CH.length}">
-      ${imgs.map(([ty, c], j) => `<div class="ch-img ${pos[j]}">${flat(ty, C[c].h, 'front', '')}</div>`).join('')}
+      ${imgs.map(([id, c], j) => `<div class="ch-img ${pos[j]}">${art(byId[id], c)}</div>`).join('')}
       <div class="ch-txt"><p class="t3" data-lines="manual">${esc(t)}</p></div>
       <div class="ch-meta"><span class="m14" data-lines="manual">${esc(k)}</span><h3 class="m14 mute" data-lines="manual">${esc(n)}</h3></div></div>`;
   }).join('');
@@ -128,7 +128,8 @@
   const cardMedia = (p, col) => {
     const f = shot(p, col, 0), b = shot(p, col, 1);
     const front = f ? img(f, `${p.name} in ${C[col].n}`, 'front') : flat(p.type, C[col].h, 'front', `${p.name} in ${C[col].n}`).replace('class="flat"', 'class="flat front"');
-    const back = b ? img(b, '', 'back') : flat(p.type, C[col].h, 'back', '').replace('class="flat"', 'class="flat back"');
+    /* Ohne Rückenfoto bleibt das Foto stehen und zoomt beim Hover leicht, statt auf eine Zeichnung zu springen */
+    const back = b ? img(b, '', 'back') : f ? '' : flat(p.type, C[col].h, 'back', '').replace('class="flat"', 'class="flat back"');
     return front + back + (p.badge ? `<span class="tag">${esc(p.badge)}</span>` : '');
   };
   const media = (p, color, view, txt) => {
@@ -136,6 +137,12 @@
     const label = `${p.name} in ${C[color].n}, ${VIEWS[i].n}`;
     if (src) return img(src, label);
     return (view === 'body' ? flat(p.type, C[color].h, 'front', label).replace('class="flat"', 'class="flat body"') : flat(p.type, C[color].h, view, label)) + (txt ? note(txt) : '');
+  };
+  /* Galerie: erst alle Fotos in dieser Farbe, dann die Zeichnungen für Ansichten ohne Foto. "Am Körper" gibt es nur als Foto */
+  const gallery = (p, c) => {
+    const ph = [], dr = [];
+    VIEWS.forEach((v, i) => { const src = shot(p, c, i), label = `${p.name} in ${C[c].n}, ${v.n}`; if (src) ph.push(img(src, label)); else if (v.k !== 'body') dr.push(flat(p.type, C[c].h, v.k, label)); });
+    return [...ph, ...dr].map(x => `<div class="ph">${x}</div>`).join('');
   };
   const pick = p => {
     if (st.color) { const c = p.colors.find(k => G[st.color].includes(k)); if (c) return c; }
@@ -160,6 +167,7 @@
     const l = list(), n = (st.line !== 'all') + !!st.color + (st.sort !== 'rec');
     $('#grid').innerHTML = l.length ? l.map(card).join('') : `<div class="empty"><p>Keine Teile in dieser Kombination.</p><button type="button" class="btn" data-reset>Filter zurücksetzen</button></div>`;
     $('#count').textContent = `${l.length} ${l.length === 1 ? 'Teil' : 'Teile'}`;
+    $('#protoLine').hidden = l.every(p => shot(p, pick(p), 0));
     $('#fBtn').textContent = n ? `Filter (${n})` : 'Filter';
     $$('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === st.line));
     $$('#colorF button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === st.color));
@@ -184,7 +192,6 @@
 
   /* ---------- Parallax-Flächen ---------- */
   court($('#plxCourt'), { ink: true, noBall: true, dims: false, arcs: [[[1.2, 1], [8, 13], [17.5, 0]], [[2, 1.1], [10, 16], [18.6, 0]], [[18.5, 1], [11, 14], [2.5, 0]], [[17.8, 1.1], [10, 12], [3.6, 0]], [[2.5, 1], [9.6, 9.5], [15, 0]]] });
-  $('#courtNote').innerHTML = ICON.cam + '<span>Platzhalter: Matchfoto an der Glaswand</span>';
   const ARCH = ['jersey', 'hoodie', 'shorts', 'crew', 'cap', 'jacket', 'tee', 'skirt', 'pant', 'tank', 'bag', 'socks', 'polo', 'hoodie', 'jersey', 'tee', 'crew', 'shorts'];
   const ARC_C = ['#3a3a3c', '#c9c9c5', '#f6f6f3', '#1b3fa6', '#8e8e8a'];
   $('#arch').innerHTML = ARCH.map((t, i) => flat(t, ARC_C[i % ARC_C.length], i % 3 ? 'front' : 'back', '')).join('');
@@ -244,19 +251,19 @@
   });
 
   /* ---------- Lookbook ---------- */
-  const LOOKCOL = [['grau', 'blau'], ['weiss', 'schwarz'], ['weiss', 'weiss'], ['gelb', 'weiss'], ['blau', 'grau'], ['weiss', 'weiss']];
+  const LOOKCOL = [['blau', 'schwarz'], ['weiss', 'schwarz'], ['weiss', 'schwarz'], ['gelb', 'blau'], ['schwarz', 'grau'], ['weiss', 'weiss']];
   $('#looks').innerHTML = LOOKS.map((l, i) => {
     const [a, b] = l.ids.map(id => byId[id]), cols = LOOKCOL[i] || [a.colors[0], b.colors[0]];
     const inner = l.src ? `<img src="${esc(l.src)}" alt="Look ${i + 1}: ${esc(a.name)} und ${esc(b.name)}" loading="lazy">`
-      : flat(a.type, C[cols[0]].h, 'front', a.name) + flat(b.type, C[cols[1]].h, 'front', b.name) + note('Foto folgt: ' + l.shot);
+      : art(a, cols[0], a.name) + art(b, cols[1], b.name);
     return `<figure class="lk"><div class="ph">${inner}<span class="tag">Look ${String(i + 1).padStart(2, '0')}</span></div><figcaption class="m14"><span><a href="#p-${a.id}">${esc(a.name)}</a>, <a href="#p-${b.id}">${esc(b.name)}</a></span><span class="mute">${fmt(a.price + b.price)}</span></figcaption></figure>`;
   }).join('');
   dragger($('#looks'));
 
   /* ---------- Als Nächstes, Fuß ---------- */
-  $('#nxImg0').innerHTML = cut[1] ? img(cut[1], '', 'cut') : flat('jersey', C.weiss.h, 'back', '');
-  $('#nxImg1').innerHTML = flat('hoodie', C.gelb.h, 'front', '');
-  const ff = $('#ftFloat'); ff.innerHTML = flat('cap', C.weiss.h, 'front', ''); ff.dataset.fade = '';
+  $('#nxImg0').innerHTML = art(sig, 'weiss', '', 'back');
+  $('#nxImg1').innerHTML = art(byId['club-crew'], 'gelb');
+  const ff = $('#ftFloat'); ff.innerHTML = art(byId['netz-cap'], 'blau'); ff.dataset.fade = '';
   $('#toTop').addEventListener('click', () => { if (onPDP()) location.hash = 'top'; else M.to(0, { offset: 0 }); });
 
   /* ---------- Produktseite ---------- */
@@ -270,7 +277,7 @@
     const c = cur.color, one = p.sizes.length === 1;
     $('#pdp').innerHTML = `
     <nav class="crumbs m12" aria-label="Brotkrumen"><a href="#kollektion" data-line="all">Kollektion</a><span aria-hidden="true">/</span><a href="#kollektion" data-line="${p.line}">${LINES[p.line]}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.name)}</span></nav>
-    <div class="drag pg" id="pg" tabindex="0" aria-label="Bilder, ziehen oder mit Pfeiltasten blättern" data-lenis-prevent-horizontal>${VIEWS.map(v => `<div class="ph">${media(p, c, v.k, 'Foto folgt: ' + v.note)}</div>`).join('')}</div>
+    <div class="drag pg" id="pg" tabindex="0" aria-label="Bilder, ziehen oder mit Pfeiltasten blättern" data-lenis-prevent-horizontal>${gallery(p, c)}</div>
     <div class="pi">
       <div class="pi-h">
         ${p.badge ? `<span class="m12 sq">${esc(p.badge)}</span>` : ''}
@@ -310,7 +317,7 @@
       if (innerWidth < 1024) M.to(s, { offset: -200 });
       setTimeout(() => s.classList.remove('warn'), 1600); return;
     }
-    addToBag(p.id, cur.color, cur.size);
+    addToBag(p.id, cur.color, cur.size, $('#pg .ph'));
   };
   $('#pdp').addEventListener('click', e => {
     const p = byId[cur.id]; if (!p) return;
@@ -324,7 +331,7 @@
   const totals = () => { const sub = bag.reduce((s, i) => s + byId[i.id].price * i.qty, 0); const ship = !sub || sub >= FREE ? 0 : SHIP; return { sub, ship, tot: sub + ship }; };
   const renderBag = () => {
     const n = bag.reduce((s, i) => s + i.qty, 0), { sub, ship, tot } = totals();
-    $('#bagCount').textContent = n;
+    roll($('#bagCount'), n);
     $('#bagBtn').setAttribute('aria-label', `Bag öffnen, ${n} Artikel`);
     $('#bagT').textContent = `Bag [${n}]`;
     $('#ship').innerHTML = `<span>${sub >= FREE ? 'Dein Versand ist kostenlos.' : `Noch <span class="nw">${fmt(FREE - sub)}</span> bis zum kostenlosen Versand.`}</span><div class="meter" aria-hidden="true"><i style="width:${Math.min(100, sub / FREE * 100).toFixed(1)}%"></i></div>`;
@@ -338,10 +345,45 @@
     }).join('') : `<div class="dempty"><p class="t4">Deine Bag ist leer.</p><a class="btn solid" href="#kollektion" data-line="all">Zur Kollektion</a></div>`;
     $('#df').innerHTML = bag.length ? `<div class="sum m14"><span>Zwischensumme</span><span>${fmt(sub)}</span></div><div class="sum m14"><span>Versand</span><span>${ship ? fmt(ship) : 'kostenlos'}</span></div><div class="sum tot m14"><span>Gesamt</span><span>${fmt(tot)}</span></div><button type="button" class="btn solid full" id="checkout">Zur Kasse</button><div class="pay" aria-label="Zahlarten"><span>PayPal</span><span>Klarna</span><span>Apple Pay</span><span>Karte</span></div><p class="proto" id="proto" hidden>Prototyp: Hier startet später der Checkout, zum Beispiel über Shopify. Deine Bag bleibt in diesem Browser gespeichert.</p>` : '';
   };
-  const addToBag = (id, color, size) => {
+  /* Signature-Moment: Das Teil fliegt als Lob zum Bag-Knopf. Quadratische Kurve mit gleichmäßigem t = echte Wurfparabel
+     (Disney: Arcs, Timing), unterwegs wird es kleiner, dann zählt die Bag hoch und der Knopf federt nach (Follow-through). */
+  const flyToBag = (from, p, color, done) => {
+    const btn = $('#bagBtn'), tgt = $('#bagCount');
+    if (M.reduced || !from || !tgt.getClientRects().length) { done(); return; }
+    const a = from.getBoundingClientRect(), b = tgt.getBoundingClientRect();
+    const c = p.cut && p.cut[0] && (!p.photoColor || p.photoColor === color) ? p.cut[0] : '';
+    const w = Math.min(a.width * .8, 220), h = w * 4 / 3;
+    const g = document.createElement('div');
+    g.className = 'fly'; g.setAttribute('aria-hidden', 'true'); g.style.width = w + 'px'; g.style.height = h + 'px';
+    g.innerHTML = c ? `<img src="${esc(c)}" alt="">` : flat(p.type, C[color].h, 'front', '');
+    document.body.append(g);
+    const x0 = a.left + a.width / 2, y0 = a.top + Math.min(a.height, innerHeight) / 2, x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
+    const top = Math.max(24, Math.min(y0, y1) - Math.max(90, Math.abs(x1 - x0) * .3)), cx = (x0 + x1) / 2, cy = 2 * top - (y0 + y1) / 2;
+    const end = 30 / w, N = 30, k = [];
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * x1, y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * y1;
+      const sc = 1 + (end - 1) * t ** 1.4;
+      k.push({ transform: `translate(${(x - w / 2).toFixed(1)}px,${(y - h / 2).toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${(-10 * t).toFixed(1)}deg)`, opacity: t > .92 ? (1 - t) / .08 : 1 });
+    }
+    g.animate(k, { duration: 640, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' }).onfinish = () => {
+      g.remove(); done();
+      btn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.14)' }, { transform: 'scale(1)' }], { duration: 360, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+    };
+  };
+  /* Zahl in der Bag rollt: alte Ziffer steigt weg, neue kommt von unten, beide kurz unscharf */
+  const roll = (el, n) => {
+    const old = el.dataset.n; el.dataset.n = n;
+    if (old === undefined || +old === n || M.reduced) { el.textContent = n; return; }
+    const dir = n > +old ? 1 : -1, o = { duration: 340, easing: 'cubic-bezier(.33,1,.68,1)', fill: 'both' };
+    el.innerHTML = `<span>${old}</span><span>${n}</span>`;
+    el.firstChild.animate([{ transform: 'none', filter: 'blur(0)', opacity: 1 }, { transform: `translateY(${-.6 * dir}em)`, filter: 'blur(3px)', opacity: 0 }], o);
+    el.lastChild.animate([{ transform: `translateY(${.6 * dir}em)`, filter: 'blur(3px)', opacity: 0 }, { transform: 'none', filter: 'blur(0)', opacity: 1 }], o).onfinish = () => { if (+el.dataset.n === n) el.textContent = n; };
+  };
+  const addToBag = (id, color, size, from) => {
     const f = bag.find(i => i.id === id && i.color === color && i.size === size);
     if (f) f.qty = Math.min(9, f.qty + 1); else bag.push({ id, color, size, qty: 1 });
-    save(); renderBag(); openBag();
+    save();
+    flyToBag(from, byId[id], color, () => { renderBag(); setTimeout(openBag, M.reduced ? 0 : 260); });
   };
   let lastFocus = null, bagOpen = false;
   const openBag = () => { if (bagOpen) return; bagOpen = true; closeHeader(); lastFocus = document.activeElement; $('#bag').classList.add('open'); $('#bag').inert = false; $('#scrim').classList.add('on'); M.lock(true); $('#bagClose').focus(); };

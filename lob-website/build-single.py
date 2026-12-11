@@ -9,10 +9,16 @@ PAGES = {'index.html': 'lob-shop.html', 'drop.html': 'lob-drop.html'}
 
 
 def inline(html: str) -> str:
-    css = lambda m: '<style>\n' + (ROOT / m[1]).read_text(encoding='utf-8') + '\n</style>'
+    b64 = lambda f: base64.b64encode(f.read_bytes()).decode()
+    # Schriften aus assets/fonts/ direkt in die Styles, damit auch offline und ohne Ordner alles gleich aussieht
+    fonts = lambda t: re.sub(r'url\((fonts/[\w.-]+\.woff2)\)', lambda m: 'url(data:font/woff2;base64,' + b64(ROOT / 'assets' / m[1]) + ')', t)
+    css = lambda m: '<style>\n' + fonts((ROOT / m[1]).read_text(encoding='utf-8')) + '\n</style>'
     js = lambda m: '<script>\n' + (ROOT / m[1]).read_text(encoding='utf-8').replace('</script', '<\\/script') + '\n</script>'
     html = re.sub(r'<link rel="stylesheet" href="(assets/[^"]+\.css)">', css, html)
     html = re.sub(r'<script src="(assets/[^"]+\.js)"></script>', js, html)
+    html = re.sub(r'<link rel="preload" href="assets/fonts/[^"]+"[^>]*>\n?', '', html)
+    icon = {'.svg': 'image/svg+xml', '.png': 'image/png'}
+    html = re.sub(r'href="(assets/(?:favicon\.svg|apple-touch-icon\.png))"', lambda m: 'href="data:' + icon[pathlib.Path(m[1]).suffix] + ';base64,' + b64(ROOT / m[1]) + '"', html)
     for src, dst in PAGES.items():
         html = html.replace(f'href="{src}"', f'href="{dst}"')
     # Fotos aus assets/img/ direkt einbetten, damit die Datei auch allein (per Doppelklick) alles zeigt

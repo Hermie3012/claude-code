@@ -102,6 +102,7 @@ window.LOBM = (() => {
   const cover = url => {
     if (!splash || reduced) { location.href = url; return; }
     lenis?.stop();
+    try { sessionStorage.setItem('lob-cover', '1'); } catch { /* ohne Speicher */ }
     splash.classList.add('go', 'run');
     requestAnimationFrame(() => requestAnimationFrame(() => { splash.classList.remove('go'); setTimeout(() => { location.href = url; }, 1000); }));
   };
