@@ -1,0 +1,175 @@
+<main class="board">
+  <section class="stage" id="player" aria-label="The reel">
+    <div class="phone" id="phone">
+      <div class="reel" id="reel">
+        <div class="footage" id="footage" aria-hidden="true">
+          <div class="room">
+            <div class="wall"></div>
+            <div class="door"></div>
+            <div class="door-panel"></div>
+            <div class="lamp"></div>
+            <div class="shade"></div>
+          </div>
+          <div class="person" id="person">
+            <div class="shoulders"></div>
+            <div class="tank"></div>
+            <div class="neck"></div>
+            <div class="hair hair-back"></div>
+            <div class="face"></div>
+            <div class="hair hair-front"></div>
+            <div class="hand"></div>
+            <div class="mic"></div>
+          </div>
+          <div class="vignette"></div>
+        </div>
+        <div class="visual" id="visual" hidden></div>
+        <div class="title ov" id="title" hidden></div>
+        <div class="sub ov" id="sub" hidden></div>
+        <div class="hook" id="hook" hidden></div>
+        <div class="list" id="list"></div>
+        <div class="sw-label ov" id="sw-label" hidden aria-hidden="true"></div>
+        <div class="sw" id="sw" hidden aria-hidden="true"><span class="sw-off">88.88</span><span class="sw-on" id="sw-on">00.00</span></div>
+        <div class="backdrop" id="backdrop" hidden aria-hidden="true"></div>
+        <div class="cap" id="cap" hidden></div>
+        <!-- The review guides: Instagram's chrome where his iPhone draws it, and the safe area. Both are drawn on the
+             reel's 1080x1920 grid, inside it, so they scale, resize and go full screen with it. page.js shows both when
+             the page opens (?solo frames start clean) and moves the parts reel-spec.json sets. -->
+        <div class="ig" id="ig" hidden aria-hidden="true">
+          <svg viewBox="0 0 1080 1920" width="1080" height="1920">
+            <defs>
+              <linearGradient id="ig-fade-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+              <linearGradient id="ig-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.45"/></linearGradient>
+              <linearGradient id="ig-avatar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d6fb6"/><stop offset="1" stop-color="#9fc4ee"/></linearGradient>
+              <filter id="ig-shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#000" flood-opacity="0.4"/></filter>
+              <clipPath id="ig-caption-room"><rect id="ig-caption-clip" x="0" y="1780" width="886" height="140"/></clipPath>
+            </defs>
+            <rect x="0" y="0" width="1080" height="330" fill="url(#ig-fade-top)"/>
+            <rect x="0" y="1400" width="1080" height="520" fill="url(#ig-fade)"/>
+            <!-- the header's glyphs, y 189-244: back, the title, the camera -->
+            <g id="ig-top" filter="url(#ig-shadow)">
+              <path class="ig-line" d="M153 192 120 216.5 153 241"/>
+              <text class="ig-title" x="539" y="209.5" textLength="188" lengthAdjust="spacing">Reels</text>
+              <svg x="925" y="189" width="71" height="55" viewBox="3.15 3.35 17.7 16.5" preserveAspectRatio="none"><g class="ig-line"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-1.8h5.4L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.4" r="3.4"/></g></svg>
+            </g>
+            <!-- the rail, x 922-983: heart, comment, repost, send, save and more, each icon's top where his phone has it,
+                 with the counts under the first two -->
+            <g id="ig-rail" filter="url(#ig-shadow)">
+              <svg class="ig-icon" x="922" y="1118" width="61" height="61" viewBox="2 2 20 20"><path d="M12 20.6C12 20.6 3 15.2 3 8.9 3 5.9 5.3 3.5 8.2 3.5c1.6 0 3 .8 3.8 2.1.8-1.3 2.2-2.1 3.8-2.1 2.9 0 5.2 2.4 5.2 5.4 0 6.3-9 11.7-9 11.7z"/></svg>
+              <text class="ig-count" x="952.5" y="1229">24.6K</text>
+              <svg class="ig-icon" x="922" y="1292" width="61" height="61" viewBox="2 2 20 20"><path d="M20.9 11.6a8.9 8.9 0 0 1-13.4 7.7L3 20.6l1.4-4.6A8.9 8.9 0 1 1 20.9 11.6z"/></svg>
+              <text class="ig-count" x="952.5" y="1399">318</text>
+              <svg class="ig-icon" x="922" y="1460" width="61" height="61" viewBox="2 2 20 20"><path d="M17 3l3.5 3.5L17 10M20.5 6.5H8a4.5 4.5 0 0 0-4.5 4.5v.5M7 21l-3.5-3.5L7 14M3.5 17.5H16a4.5 4.5 0 0 0 4.5-4.5v-.5"/></svg>
+              <svg class="ig-icon" x="922" y="1587" width="61" height="61" viewBox="2 2 20 20"><path d="M21 3 10.5 13.5M21 3l-6.7 18-3.8-7.5L3 9.7z"/></svg>
+              <svg class="ig-icon" x="922" y="1701" width="61" height="61" viewBox="2 2 20 20"><path d="M18 21l-6-4.3L6 21V4.2c0-.7.5-1.2 1.2-1.2h9.6c.7 0 1.2.5 1.2 1.2z"/></svg>
+              <svg class="ig-icon" x="922" y="1822" width="61" height="61" viewBox="2 2 20 20"><g class="ig-dots"><circle cx="5" cy="4" r="1.9"/><circle cx="12" cy="4" r="1.9"/><circle cx="19" cy="4" r="1.9"/></g></svg>
+            </g>
+            <!-- the account and the caption's first line: avatar x 92-179, y 1711-1797; handle y 1741-1771; caption
+                 y 1832-1863 -->
+            <g id="ig-meta" filter="url(#ig-shadow)">
+              <circle cx="135.5" cy="1754" r="42" fill="url(#ig-avatar)" stroke="#fff" stroke-width="3"/>
+              <text class="ig-handle" id="ig-handle" x="205" y="1766"></text>
+              <g id="ig-follow"><rect x="205" y="1734" width="120" height="42" rx="12"/><text x="265" y="1755">Follow</text></g>
+              <text class="ig-caption" id="ig-caption" x="92" y="1857" clip-path="url(#ig-caption-room)"></text>
+            </g>
+            <!-- the sides his phone crops off -->
+            <rect class="ig-crop" id="ig-crop-l" x="0" y="0" width="57" height="1920"/>
+            <rect class="ig-crop" id="ig-crop-r" x="1023" y="0" width="57" height="1920"/>
+          </svg>
+        </div>
+        <div class="safe" id="safe" hidden aria-hidden="true">
+          <svg viewBox="0 0 1080 1920" width="1080" height="1920">
+            <defs>
+              <pattern id="safe-hatch" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="14" height="28" fill="rgba(255, 60, 60, 0.3)"/><rect x="14" width="14" height="28" fill="rgba(255, 60, 60, 0.12)"/>
+              </pattern>
+            </defs>
+            <!-- what Instagram covers (the header, the username and caption, the buttons), the sides the phone crops, and
+                 the edge of the usable area: text stays inside it, the graphic the moment is about sits whole inside it
+                 where it fits (a little past it at most), and a complementary one may run past it -->
+            <rect class="safe-zone" id="safe-top" x="0" y="0" width="1080" height="250" fill="url(#safe-hatch)"/>
+            <rect class="safe-zone" id="safe-bottom" x="0" y="1640" width="1080" height="280" fill="url(#safe-hatch)"/>
+            <rect class="safe-zone" id="safe-right" x="910" y="840" width="170" height="800" fill="url(#safe-hatch)"/>
+            <rect class="safe-crop" id="safe-crop-l" x="0" y="0" width="57" height="1920"/>
+            <rect class="safe-crop" id="safe-crop-r" x="1023" y="0" width="57" height="1920"/>
+            <polygon class="safe-edge" id="safe-edge" points="40,250 1040,250 1040,840 910,840 910,1640 40,1640"/>
+            <text class="safe-label" id="safe-top-label" x="64" y="154">Instagram header</text>
+            <text class="safe-label" id="safe-bottom-label" x="64" y="1692">Username and caption</text>
+            <text class="safe-label safe-label-small" id="safe-right-label" x="922" y="880">Buttons</text>
+          </svg>
+        </div>
+      </div>
+      <button class="big-play" id="big-play" type="button" aria-label="Play with sound">
+        <span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+        <span class="big-play-label">Play with sound</span>
+      </button>
+      <div class="loading" aria-hidden="true"><span class="spin"></span><span id="loading-text">Loading</span></div>
+    </div>
+    <div class="bar">
+      <button class="play" id="play" type="button" aria-label="Play">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      </button>
+      <div class="scrub">
+        <div class="track" id="track" aria-hidden="true"></div>
+        <input type="range" id="scrub" min="0" step="0.01" value="0" aria-label="Position in the reel">
+      </div>
+      <div class="clock"><span id="t-now">0.0</span><span class="clock-total" id="t-total"></span></div>
+      <button class="speed-btn" id="speed" type="button" aria-label="Play at 2× speed" aria-pressed="false">1×</button>
+      <button class="full-btn" id="full" type="button" aria-label="Full screen" aria-pressed="false">
+        <svg class="i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <svg class="i-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+      </button>
+    </div>
+    <div class="cuts" role="radiogroup" aria-label="The cut that plays" hidden>
+      <label class="cut"><input type="radio" name="cut" value="ig" checked><span>Instagram</span></label>
+      <label class="cut"><input type="radio" name="cut" value="no-cta"><span>TikTok, YouTube, Facebook</span></label>
+    </div>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" id="opt-safe" checked> Safe area</label>
+      <label class="opt"><input type="checkbox" id="opt-ig" checked> Instagram UI</label>
+    </div>
+    <p class="music-line" id="music-line" hidden></p>
+  </section>
+
+  <div class="sheets">
+    <header class="top">
+      <h1 id="page-title"></h1>
+      <nav class="jump" aria-label="Sections">
+        <a href="#script">Script</a>
+        <a href="#caption">Caption</a>
+        <a href="#assets">Assets</a>
+        <a href="#refs">References</a>
+      </nav>
+    </header>
+
+    <section class="sheet" id="script" aria-labelledby="script-h">
+      <div class="sheet-head"><h2 id="script-h">Script</h2><button class="copy" id="copy-script" type="button">Copy</button></div>
+      <div class="script" id="script-lines"></div>
+    </section>
+
+    <section class="sheet" id="caption" aria-labelledby="caption-h">
+      <div class="sheet-head"><h2 id="caption-h">Caption</h2>
+        <div class="cuts" role="radiogroup" aria-label="The captions for" hidden>
+          <label class="cut"><input type="radio" name="cut-caption" value="ig" checked><span>Instagram</span></label>
+          <label class="cut"><input type="radio" name="cut-caption" value="no-cta"><span>TikTok, YouTube, Facebook</span></label>
+        </div>
+      </div>
+      <div class="captions" id="captions"></div>
+    </section>
+
+    <section class="sheet" id="assets" aria-labelledby="assets-h">
+      <div class="sheet-head"><h2 id="assets-h">Assets</h2></div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="sheet" id="refs" aria-labelledby="refs-h">
+      <div class="sheet-head"><h2 id="refs-h">References</h2></div>
+      <ul class="refs" id="ref-list"></ul>
+    </section>
+  </div>
+</main>
+
+<dialog class="viewer" id="viewer" aria-label="Asset">
+  <div class="v-media"></div>
+  <div class="v-text"><p class="v-what"></p><p class="v-meta"></p></div>
+</dialog>
