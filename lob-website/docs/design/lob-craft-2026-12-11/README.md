@@ -17,7 +17,7 @@ Vier Richtungen nebeneinander gerendert: `directions.html` / `directions.png`.
 
 1. **Hero**: Eine gestrichelte Lob-Bahn steigt hinter dem Shirt auf und hat ihren Scheitel genau im O des großen Logos.
 2. **In die Bag**: Das Teil fliegt auf einer Lob-Bahn (Bogen nach oben, Disney: Arcs, Slow in/Slow out) zum Bag-Knopf, die Zahl rollt weiter, der Knopf federt kurz (Follow-through).
-3. **Drop-Seite**: Der Ball auf der Court-Seitenansicht zeigt, wie weit der Weg bis zum Drop ist (gab es schon, bleibt).
+3. **Drop-Seite**: Im Hero fällt die Bahn vom O auf den Wartelisten-Knopf. Sie zeichnet sich mit Fallbeschleunigung (Keyframes nach Bogenlänge), und der Knopf staucht sich bei der Landung (Squash and Stretch). Darunter zeigt der Ball auf der Court-Seitenansicht, wie weit der Weg bis zum Drop ist.
 
 Überall sonst bleibt die Bewegung die der Vorgabe: Lamellen-Intro, Logo schrumpft in die Leiste, Zeilen steigen aus der Maske, Hintergrund wechselt pro Abschnitt.
 
@@ -33,7 +33,7 @@ Vier Richtungen nebeneinander gerendert: `directions.html` / `directions.png`.
 | `--accent` | `#1b3fa6` | Court-Blau, die eine laute Farbe |
 | `--yellow` | `#d9f43c` | Ball-Gelb, nur für den Ball und ein Wort pro Abschnitt |
 | `--grey` | `#e6e6e6` | Trennlinien auf Creme |
-| `.mute` | `currentColor` zu 62 % | Zweitrangiger Text, auf Creme und Schwarz über 4,5 : 1 |
+| `.mute` | `currentColor` zu 64 % | Zweitrangiger Text, auf Creme und Schwarz über 4,5 : 1 |
 
 ### Schrift
 

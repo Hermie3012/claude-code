@@ -166,7 +166,7 @@
 <footer class="ft" data-bg="accent">
   <div class="ft-cols m12">
     <nav aria-label="Drop 01"><a href="#warteliste">Warteliste</a><a href="#top">Countdown</a><a href="index.html">Shop-Vorschau</a></nav>
-    <nav aria-label="Kontakt und Rechtliches"><span>hallo@lob.example</span><a href="index.html">Impressum</a><a href="index.html">Datenschutz</a></nav>
+    <nav aria-label="Kontakt und Rechtliches"><span>hallo@lob.example</span><a href="index.html#info-recht">Impressum</a><a href="index.html#info-recht">Datenschutz</a></nav>
   </div>
   <small class="m12">© 2026 LOB. Prototyp: Termine, Preise und Texte sind Beispielinhalte.</small>
   <button class="ft-up" id="toTop" aria-label="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
@@ -262,7 +262,7 @@
     size = '';
     form.innerHTML = `<div class="field"><label class="sr" for="wlMail">E-Mail-Adresse</label><input id="wlMail" type="email" placeholder="Deine E-Mail-Adresse" autocomplete="email" required><button class="go" type="submit" aria-label="Auf die Liste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
       <div class="fg m14"><span id="wlSizeL" style="opacity:.7">Deine Größe, optional</span><div class="opts" role="group" aria-labelledby="wlSizeL" id="wlSize">${SIZES.map(s => `<button type="button" class="opt" data-s="${s}" aria-pressed="false">${s}</button>`).join('')}</div></div>
-      <label class="check m14" for="wlOk"><input id="wlOk" type="checkbox"><i></i><span>Ich möchte per E-Mail über den Drop informiert werden und kann mich jederzeit abmelden.</span></label>
+      <label class="check m14" for="wlOk"><input id="wlOk" type="checkbox"><i></i><span>Ich möchte per E-Mail über den Drop informiert werden und kann mich jederzeit abmelden. <a href="index.html#info-recht">Datenschutz</a></span></label>
       <p class="msg m14" id="wlMsg" aria-live="polite"></p>`;
   };
   const done = (mail, sz) => {
@@ -298,7 +298,7 @@
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]'); if (!a) return;
     const href = a.getAttribute('href');
-    if (/\.html$/.test(href) && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); M.cover(href); return; }
+    if (/\.html(#|$)/.test(href) && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); M.cover(href); return; }
     if (!href.startsWith('#')) return;
     const id = href.slice(1), t = document.getElementById(id); if (!t) return;
     e.preventDefault();

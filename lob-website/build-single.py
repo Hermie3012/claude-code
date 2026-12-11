@@ -20,7 +20,7 @@ def inline(html: str) -> str:
     icon = {'.svg': 'image/svg+xml', '.png': 'image/png'}
     html = re.sub(r'href="(assets/(?:favicon\.svg|apple-touch-icon\.png))"', lambda m: 'href="data:' + icon[pathlib.Path(m[1]).suffix] + ';base64,' + b64(ROOT / m[1]) + '"', html)
     for src, dst in PAGES.items():
-        html = html.replace(f'href="{src}"', f'href="{dst}"')
+        html = re.sub(r'href="' + re.escape(src) + r'(#[^"]*)?"', lambda m, d=dst: f'href="{d}{m[1] or ""}"', html)
     # Fotos aus assets/img/ direkt einbetten, damit die Datei auch allein (per Doppelklick) alles zeigt
     def data_uri(m):
         f = ROOT / m[1]

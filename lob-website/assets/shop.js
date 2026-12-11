@@ -491,6 +491,9 @@
   renderGrid();
   renderBag();
   show(location.hash.slice(1));
+  /* Von der Drop-Seite: index.html#info-recht öffnet direkt Impressum und Datenschutz */
+  const ih = location.hash.match(/^#info-(\w+)$/);
+  if (ih && INFO[ih[1]]) { history.replaceState(null, '', location.pathname + location.search); openModal(...INFO[ih[1]]); }
   onHead();
   M.reveal();
 }
