@@ -198,18 +198,19 @@
   });
 
   /* ---------- Signature-Shirt mit Hotspots ---------- */
+  /* Ansicht, x/y auf der Zeichnung, Titel, Text, x/y auf dem Foto, Seite der Beschriftung am Foto (l/r) */
   const PINS = [
-    ['front', 33, 22, 'Raglan ohne Schulternaht', 'Die Naht läuft vom Kragen schräg unter den Arm. Nichts zieht auf der Schulter, wenn du zur Bandeja ausholst.'],
-    ['front', 50, 62, 'Laser-Lochung', 'Lasergeschnittene Löcher auf der Brust lassen Wärme raus, bevor sie sich staut. Ohne Naht, ohne Kante.'],
-    ['front', 70, 82, '98 Gramm', 'Leichter als zwei Padelbälle. Du merkst das Shirt erst, wenn du es ausziehst.'],
-    ['back', 50, 20, 'Wabenmesh im Rücken', 'Offene Mesh-Passe über den Schulterblättern und an beiden Seiten, genau dort, wo beim Padel am meisten Hitze entsteht.'],
-    ['back', 50, 67, 'Reflektierender Lob', 'Bogen und Ball auf dem Rücken sind mit Reflexfarbe gedruckt und blitzen unter Flutlicht auf.'],
-    ['back', 34, 89, 'Längerer Rücken', 'Hinten vier Zentimeter länger. Beim Smash bleibt das Shirt in der Hose.']
+    ['front', 33, 22, 'Raglan ohne Schulternaht', 'Die Naht läuft vom Kragen schräg unter den Arm. Nichts zieht auf der Schulter, wenn du zur Bandeja ausholst.', 63, 36, 'l'],
+    ['front', 50, 62, 'Laser-Lochung', 'Lasergeschnittene Löcher auf der Brust lassen Wärme raus, bevor sie sich staut. Ohne Naht, ohne Kante.', 57, 51, 'r'],
+    ['front', 70, 82, '98 Gramm', 'Leichter als zwei Padelbälle. Du merkst das Shirt erst, wenn du es ausziehst.', 44, 63, 'l'],
+    ['back', 50, 20, 'Wabenmesh im Rücken', 'Offene Mesh-Passe über den Schulterblättern und an beiden Seiten, genau dort, wo beim Padel am meisten Hitze entsteht.', 31, 26, 'l'],
+    ['back', 50, 67, 'Reflektierender Lob', 'Bogen und Ball auf dem Rücken sind mit Reflexfarbe gedruckt und blitzen unter Flutlicht auf.', 33, 62, 'l'],
+    ['back', 34, 89, 'Längerer Rücken', 'Hinten vier Zentimeter länger. Beim Smash bleibt das Shirt in der Hose.', 48, 80, 'r']
   ];
   const cut = sig.cut || [], cutOn = cut.length === 2;
   $('#sigArt').classList.toggle('photo', cutOn);
   $('#sigArt').innerHTML = ['front', 'back'].map((v, j) => { const alt = `Bandeja Shirt, ${v === 'front' ? 'Vorderseite' : 'Rückseite'}`; return `<figure class="sig-fig">${cutOn ? img(cut[j], alt, 'cut') : flat(sig.type, C.weiss.h, v, alt)}<figcaption class="m12">${v === 'front' ? 'Vorne' : 'Hinten'}</figcaption>
-    ${PINS.map((p, i) => p[0] !== v ? '' : `<div class="pin" style="--x:${cutOn && p[5] != null ? p[5] : p[1]}%;--y:${cutOn && p[6] != null ? p[6] : p[2]}%;--i:${i}"><button type="button" aria-expanded="false" aria-controls="pop${i}"><span class="pl">${esc(p[3])}</span><span class="plus">${ICON.plus}</span></button><div class="pop" id="pop${i}" hidden><b class="m12">${esc(p[3])}</b><p>${esc(p[4])}</p></div></div>`).join('')}</figure>`; }).join('');
+    ${PINS.map((p, i) => p[0] !== v ? '' : `<div class="pin${cutOn && p[7] ? ' ' + p[7] : ''}" style="--x:${cutOn && p[5] != null ? p[5] : p[1]}%;--y:${cutOn && p[6] != null ? p[6] : p[2]}%;--i:${i}"><button type="button" aria-expanded="false" aria-controls="pop${i}"><span class="pl">${esc(p[3])}</span><span class="plus">${ICON.plus}</span></button><div class="pop" id="pop${i}" hidden><b class="m12">${esc(p[3])}</b><p>${esc(p[4])}</p></div></div>`).join('')}</figure>`; }).join('');
   $('#sigBuy').textContent = `Shirt ansehen, ${fmt(sig.price)}`;
   const closePins = except => $$('.pin.open').forEach(pn => { if (pn === except) return; pn.classList.remove('open'); $('button', pn).setAttribute('aria-expanded', 'false'); $('.pop', pn).hidden = true; });
   $('#sigArt').addEventListener('click', e => {

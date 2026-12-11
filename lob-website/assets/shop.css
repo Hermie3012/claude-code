@@ -250,3 +250,10 @@
 .sig-fig .cut{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.28))}
 .nx-img .cut{position:absolute;right:7%;top:50%;width:30%;height:auto;transform:translateY(-50%) rotate(-4deg);filter:drop-shadow(0 24px 30px rgba(0,0,0,.3))}
 .it .ph>img{object-fit:cover}
+/* Hotspots auf dem Foto: das Plus sitzt auf der Stelle, die Beschriftung läuft zur Seite weg */
+@media(min-width:768px){
+  .pin.l,.pin.r{--pc:calc(var(--g12) + clamp(12px,.79vw,16px) * .45)}
+  .pin.l{transform:translate(calc(-100% + var(--pc)),-50%)}
+  .pin.r{transform:translate(calc(-1 * var(--pc)),-50%)}
+  .pin.r>button{flex-direction:row-reverse}
+}

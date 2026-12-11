@@ -37,7 +37,10 @@ window.LOB_PRODUCTS = [
     desc: 'Das Signature-Teil von Drop 01: ein Court-Shirt, das beim Smash dort bleibt, wo es hingehört. 98 Gramm, Raglan ohne Schulternaht, Mesh dort, wo du schwitzt, und ein reflektierender Lob-Bogen auf dem Rücken.',
     fit: 'Athletisch mit 4 cm längerem Rücken, bleibt beim Überkopfschlag in der Hose. Zwischen zwei Größen die größere.',
     mat: 'Hauptteil 88 % recyceltes Polyamid, 12 % Elastan, 4-Way-Stretch. Seiten und Rücken aus offenem Wabenmesh, lasergelochte Brust. UPF 50+. Gesamtgewicht in M: 98 g.',
-    care: 'Bei 30 °C auf links waschen, nicht in den Trockner, Reflexdruck nicht bügeln.', photos: [] },
+    care: 'Bei 30 °C auf links waschen, nicht in den Trockner, Reflexdruck nicht bügeln.',
+    /* 3D-Renderings des weißen Shirts; bei Blau und Schwarz bleibt die Zeichnung */
+    photos: ['assets/img/bandeja-shirt-front.jpg', 'assets/img/bandeja-shirt-back.jpg', 'assets/img/bandeja-shirt-detail.jpg'], photoColor: 'weiss',
+    cut: ['assets/img/bandeja-shirt-front-cut.png', 'assets/img/bandeja-shirt-back-cut.png'] },
   { id: 'vibora-skort', name: 'Víbora Skort', line: 'court', type: 'skirt', price: 85, badge: '',
     colors: ['weiss', 'schwarz'], sizes: ['XS', 'S', 'M', 'L', 'XL'], out: [], low: { XS: 2 },
     desc: 'Plissierter Skort mit integrierter Shorts und Balltasche am Bein.',
