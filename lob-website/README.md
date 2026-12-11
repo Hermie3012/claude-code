@@ -52,7 +52,7 @@ Dann <http://localhost:8000> öffnen (Pre-Launch: <http://localhost:8000/drop.ht
 
 Jede Bildfläche zeigt eine technische Zeichnung und darunter, welches Foto dort hingehört – das ist gleichzeitig eure Shot-Liste fürs Shooting.
 
-1. Foto als JPG oder WebP nach `assets/img/` legen, Format **4:5** (z. B. 1600 × 2000 px).
+1. Foto als JPG oder WebP nach `assets/img/` legen, Format **3:4** (z. B. 1500 × 2000 px).
 2. In `assets/products.js` beim Produkt den Pfad eintragen, Reihenfolge Vorderseite, Rückseite, Detail, am Körper:
 
 ```js
@@ -60,6 +60,10 @@ photos: ['assets/img/court-hoodie-front.jpg', 'assets/img/court-hoodie-back.jpg'
 ```
 
 Leere Einträge zeigen weiter den Platzhalter. Lookbook-Fotos kommen in `LOB_LOOKS` unter `src`.
+
+- **Nur eine Farbe fotografiert?** Mit `photoColor: 'weiss'` erscheinen die Fotos nur bei dieser Farbe, bei den anderen bleibt die Zeichnung.
+- **Freigestellte Bilder für die Signature-Karte:** `cut: ['assets/img/…-front-cut.png', 'assets/img/…-back-cut.png']` (PNG mit transparentem Hintergrund, 3:4). Die Hotspot-Positionen für die Fotos stehen in `assets/shop.js` bei `PINS` in Spalte 6 und 7 (x und y in Prozent).
+- `python3 build-single.py` bettet die Fotos aus `assets/img/` in die Einzeldateien ein.
 
 ## Wichtige Stellen zum Anpassen
 

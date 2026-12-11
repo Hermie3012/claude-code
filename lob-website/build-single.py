@@ -1,7 +1,7 @@
 """Baut aus index.html und drop.html je eine einzelne HTML-Datei mit allen Styles und Skripten darin.
 Die Dateien in dist/ lassen sich per Doppelklick im Browser öffnen oder einfach weitergeben.
 Nach Änderungen neu erzeugen:  python3 build-single.py"""
-import pathlib, re
+import base64, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent
 OUT = ROOT / 'dist'
@@ -15,6 +15,14 @@ def inline(html: str) -> str:
     html = re.sub(r'<script src="(assets/[^"]+\.js)"></script>', js, html)
     for src, dst in PAGES.items():
         html = html.replace(f'href="{src}"', f'href="{dst}"')
+    # Fotos aus assets/img/ direkt einbetten, damit die Datei auch allein (per Doppelklick) alles zeigt
+    def data_uri(m):
+        f = ROOT / m[1]
+        if not f.is_file():
+            return m[0]
+        mime = {'.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp'}[f.suffix.lower()]
+        return 'data:' + mime + ';base64,' + base64.b64encode(f.read_bytes()).decode()
+    html = re.sub(r'(assets/img/[\w.-]+\.(?:jpe?g|png|webp))', data_uri, html)
     return html
 
 

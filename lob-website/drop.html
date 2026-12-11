@@ -197,9 +197,10 @@
   /* Teaser: drei Teile als Zeichnung, der Rest verschlossen */
   const byId = Object.fromEntries(LOB_PRODUCTS.map(p => [p.id, p]));
   const T = [['bandeja-shirt', 'weiss', 'Signature, 98 Gramm'], ['court-hoodie', 'grau', 'Schwere Baumwolle, Rückendruck'], ['club-crew', 'gelb', 'In der Farbe des Balls']];
-  $('#tg').innerHTML = T.map(([id, c, t], i) => { const p = byId[id]; return `<figure class="card" data-fade style="--d:${(i * .1).toFixed(1)}s;margin:0"><div class="ph">${flat(p.type, LOB_COLORS[c].h, 'front', `${p.name} in ${LOB_COLORS[c].n}`)}<span class="tag">Drop 01</span></div><figcaption class="card-t"><span class="t7">${esc(p.name)}</span><span class="m14">${esc(t)}</span></figcaption></figure>`; }).join('') +
+  $('#tg').innerHTML = T.map(([id, c, t], i) => { const p = byId[id]; return `<figure class="card" data-fade style="--d:${(i * .1).toFixed(1)}s;margin:0"><div class="ph">${p.photos && p.photos[0] && (!p.photoColor || p.photoColor === c) ? `<img src="${esc(p.photos[0])}" alt="${esc(`${p.name} in ${LOB_COLORS[c].n}`)}" loading="lazy" decoding="async">` : flat(p.type, LOB_COLORS[c].h, 'front', `${p.name} in ${LOB_COLORS[c].n}`)}<span class="tag">Drop 01</span></div><figcaption class="card-t"><span class="t7">${esc(p.name)}</span><span class="m14">${esc(t)}</span></figcaption></figure>`; }).join('') +
     `<div class="lock" data-fade style="--d:.3s"><div><b class="t1">+9</b><span class="m14">weitere Teile am 15. Januar</span></div></div>`;
-  const ff = $('#ftFloat'); ff.innerHTML = flat('jersey', LOB_COLORS.weiss.h, 'back', '');
+  const cut = (byId['bandeja-shirt'].cut || [])[1], ff = $('#ftFloat');
+  ff.innerHTML = cut ? `<img class="cut" src="${esc(cut)}" alt="" decoding="async">` : flat('jersey', LOB_COLORS.weiss.h, 'back', '');
   M.reveal();
 
   /* Warteliste: Prototyp, nur lokal gemerkt */

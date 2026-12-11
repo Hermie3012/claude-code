@@ -21,6 +21,9 @@
     plus: sv('<path d="M12 4v16M4 12h16"/>')
   };
   const note = t => `<span class="note">${ICON.cam}<span>${esc(t)}</span></span>`;
+  /* Foto i (0 vorn, 1 hinten, 2 Detail, 3 am Körper) eines Produkts, nur wenn es zur Farbe passt (photoColor) */
+  const shot = (p, color, i) => { const s = p.photos && p.photos[i]; return s && (!p.photoColor || !color || p.photoColor === color) ? s : ''; };
+  const img = (src, alt = '', cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 
   defs();
   $$('[data-wm]').forEach(el => { el.innerHTML = wordmark('LOB'); });
@@ -63,7 +66,7 @@
     <rect width="1500" height="1210" fill="url(#hSun)"/></svg>`;
   $('#heroNote').innerHTML = ICON.cam + '<span>Platzhalter: Kampagnenfoto von oben, Court im Morgenlicht</span>';
   const sig = byId['bandeja-shirt'];
-  $('#hcardTh').innerHTML = flat(sig.type, C.weiss.h, 'front', '');
+  $('#hcardTh').innerHTML = shot(sig, 'weiss', 0) ? img(shot(sig, 'weiss', 0)) : flat(sig.type, C.weiss.h, 'front', '');
   $('#hcardPr').textContent = fmt(sig.price);
   const heroArt = $('#heroArt');
   M.scene(hero, r => { heroArt.style.transform = `translate3d(0,${Math.max(0, -r.top * .25).toFixed(1)}px,0)`; });
@@ -117,21 +120,21 @@
 
   /* ---------- Auswahl: Hover tauscht das Bild ---------- */
   const SEL = [['court-hoodie', 'blau'], ['bandeja-shirt', 'weiss'], ['glass-short', 'schwarz'], ['club-crew', 'gelb'], ['smash-windbreaker', 'schwarz']];
-  $('#selMedia').innerHTML = SEL.map(([id, c], k) => `<div class="ph${k ? '' : ' on'}" data-k="${k}">${flat(byId[id].type, C[c].h, 'front', '')}${note('Foto folgt: ' + byId[id].name)}</div>`).join('');
+  $('#selMedia').innerHTML = SEL.map(([id, c], k) => { const p = byId[id], f = shot(p, c, 0); return `<div class="ph${k ? '' : ' on'}" data-k="${k}">${f ? img(f) : flat(p.type, C[c].h, 'front', '') + note('Foto folgt: ' + p.name)}</div>`; }).join('');
   const setSel = k => $$('#selMedia .ph').forEach(el => el.classList.toggle('on', el.dataset.k === k));
   for (const ev of ['pointerover', 'focusin']) $('#selList').addEventListener(ev, e => { const a = e.target.closest('a[data-k]'); if (a) setSel(a.dataset.k); });
 
   /* ---------- Kollektion ---------- */
   const cardMedia = (p, col) => {
-    const [f, b] = p.photos || [];
-    const front = f ? `<img class="front" src="${esc(f)}" alt="${esc(p.name)}" loading="lazy">` : flat(p.type, C[col].h, 'front', `${p.name} in ${C[col].n}`).replace('class="flat"', 'class="flat front"');
-    const back = b ? `<img class="back" src="${esc(b)}" alt="" loading="lazy">` : flat(p.type, C[col].h, 'back', '').replace('class="flat"', 'class="flat back"');
+    const f = shot(p, col, 0), b = shot(p, col, 1);
+    const front = f ? img(f, `${p.name} in ${C[col].n}`, 'front') : flat(p.type, C[col].h, 'front', `${p.name} in ${C[col].n}`).replace('class="flat"', 'class="flat front"');
+    const back = b ? img(b, '', 'back') : flat(p.type, C[col].h, 'back', '').replace('class="flat"', 'class="flat back"');
     return front + back + (p.badge ? `<span class="tag">${esc(p.badge)}</span>` : '');
   };
   const media = (p, color, view, txt) => {
-    const i = VIEWS.findIndex(v => v.k === view), src = p.photos && p.photos[i];
+    const i = VIEWS.findIndex(v => v.k === view), src = shot(p, color, i);
     const label = `${p.name} in ${C[color].n}, ${VIEWS[i].n}`;
-    if (src) return `<img src="${esc(src)}" alt="${esc(label)}" loading="lazy">`;
+    if (src) return img(src, label);
     return (view === 'body' ? flat(p.type, C[color].h, 'front', label).replace('class="flat"', 'class="flat body"') : flat(p.type, C[color].h, view, label)) + (txt ? note(txt) : '');
   };
   const pick = p => {
@@ -203,8 +206,10 @@
     ['back', 50, 67, 'Reflektierender Lob', 'Bogen und Ball auf dem Rücken sind mit Reflexfarbe gedruckt und blitzen unter Flutlicht auf.'],
     ['back', 34, 89, 'Längerer Rücken', 'Hinten vier Zentimeter länger. Beim Smash bleibt das Shirt in der Hose.']
   ];
-  $('#sigArt').innerHTML = ['front', 'back'].map(v => `<figure class="sig-fig">${flat(sig.type, C.weiss.h, v, `Bandeja Shirt, ${v === 'front' ? 'Vorderseite' : 'Rückseite'}`)}<figcaption class="m12">${v === 'front' ? 'Vorne' : 'Hinten'}</figcaption>
-    ${PINS.map((p, i) => p[0] !== v ? '' : `<div class="pin" style="--x:${p[1]}%;--y:${p[2]}%;--i:${i}"><button type="button" aria-expanded="false" aria-controls="pop${i}"><span class="pl">${esc(p[3])}</span><span class="plus">${ICON.plus}</span></button><div class="pop" id="pop${i}" hidden><b class="m12">${esc(p[3])}</b><p>${esc(p[4])}</p></div></div>`).join('')}</figure>`).join('');
+  const cut = sig.cut || [], cutOn = cut.length === 2;
+  $('#sigArt').classList.toggle('photo', cutOn);
+  $('#sigArt').innerHTML = ['front', 'back'].map((v, j) => { const alt = `Bandeja Shirt, ${v === 'front' ? 'Vorderseite' : 'Rückseite'}`; return `<figure class="sig-fig">${cutOn ? img(cut[j], alt, 'cut') : flat(sig.type, C.weiss.h, v, alt)}<figcaption class="m12">${v === 'front' ? 'Vorne' : 'Hinten'}</figcaption>
+    ${PINS.map((p, i) => p[0] !== v ? '' : `<div class="pin" style="--x:${cutOn && p[5] != null ? p[5] : p[1]}%;--y:${cutOn && p[6] != null ? p[6] : p[2]}%;--i:${i}"><button type="button" aria-expanded="false" aria-controls="pop${i}"><span class="pl">${esc(p[3])}</span><span class="plus">${ICON.plus}</span></button><div class="pop" id="pop${i}" hidden><b class="m12">${esc(p[3])}</b><p>${esc(p[4])}</p></div></div>`).join('')}</figure>`; }).join('');
   $('#sigBuy').textContent = `Shirt ansehen, ${fmt(sig.price)}`;
   const closePins = except => $$('.pin.open').forEach(pn => { if (pn === except) return; pn.classList.remove('open'); $('button', pn).setAttribute('aria-expanded', 'false'); $('.pop', pn).hidden = true; });
   $('#sigArt').addEventListener('click', e => {
@@ -248,7 +253,7 @@
   dragger($('#looks'));
 
   /* ---------- Als Nächstes, Fuß ---------- */
-  $('#nxImg0').innerHTML = flat('jersey', C.weiss.h, 'back', '');
+  $('#nxImg0').innerHTML = cut[1] ? img(cut[1], '', 'cut') : flat('jersey', C.weiss.h, 'back', '');
   $('#nxImg1').innerHTML = flat('hoodie', C.gelb.h, 'front', '');
   const ff = $('#ftFloat'); ff.innerHTML = flat('cap', C.weiss.h, 'front', ''); ff.dataset.fade = '';
   $('#toTop').addEventListener('click', () => { if (onPDP()) location.hash = 'top'; else M.to(0, { offset: 0 }); });
@@ -324,7 +329,7 @@
     $('#ship').innerHTML = `<span>${sub >= FREE ? 'Dein Versand ist kostenlos.' : `Noch <span class="nw">${fmt(FREE - sub)}</span> bis zum kostenlosen Versand.`}</span><div class="meter" aria-hidden="true"><i style="width:${Math.min(100, sub / FREE * 100).toFixed(1)}%"></i></div>`;
     $('#items').innerHTML = bag.length ? bag.map((i, k) => {
       const p = byId[i.id];
-      return `<div class="it"><a class="ph" href="#p-${p.id}" aria-hidden="true" tabindex="-1">${flat(p.type, C[i.color].h, 'front', '')}</a>
+      return `<div class="it"><a class="ph" href="#p-${p.id}" aria-hidden="true" tabindex="-1">${shot(p, i.color, 0) ? img(shot(p, i.color, 0)) : flat(p.type, C[i.color].h, 'front', '')}</a>
         <div><h3 class="t7"><a href="#p-${p.id}">${esc(p.name)}</a></h3><p class="m12 mute">${esc(C[i.color].n)}, ${esc(i.size)}</p>
         <div class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="Eins weniger">−</button><span aria-label="Menge">${i.qty}</span><button type="button" data-q="${k}" data-d="1" aria-label="Eins mehr">+</button></div>
         <button type="button" class="linkbtn rm m12" data-rm="${k}">Entfernen</button></div>
