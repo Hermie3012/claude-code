@@ -1,0 +1,63 @@
+{
+  "version": "2026-12-10b",
+  "about": "The frame every editing skill lays a reel out on. Positions are on the 1080x1920 grid: double them for a 2160x3840 export. charles-claude-editing owns these numbers. Every other editing skill ships an identical copy of this file, and the repository's scripts/check.mjs fails when a copy differs.",
+  "frame": { "width": 1080, "height": 1920 },
+  "platform": {
+    "top": 250,
+    "bottom": 1640,
+    "side": 40,
+    "buttons": { "left": 910, "top": 840 },
+    "crop_x": 57,
+    "why": "Measured on Charles' iPhone playing a posted reel in Instagram (10 Dec 2026): the phone fills its screen's height with the 9:16 frame, so it crops about 53 px off each side (57 on a Pro Max); the header (title, back and plus) reaches down to y 244; the like, comment, share and save icons start at x 922 (920-928 on every iPhone size) from y 1120 down; the username row starts near y 1710 and the caption line ends near y 1865. The usable area is x 40-1040 (side), y 250-1640, and left of x 910 wherever something reaches below y 840. Its sides and bottom are Instagram's own edges with little margin, because Instagram is the app he lays reels out for: a graphic touching a side loses 13-17 px to his phone's crop, and y 1640 is 70 px above the username. TikTok's button column starts higher, at about y 840, which the column's top keeps, but its caption stack runs higher than y 1640, so a reel made for TikTok first keeps what the viewer must read above about y 1500. Why: the first lines of 10 Dec (60 px sides, the bottom at y 1500) were \"a bit too aggressive on the sides and at the bottom\" (Charles, 10 Dec). Footage, a full-bleed background or texture, a split screen's panels and complementary graphics (graphics, below) may run under all of these and off the cropped sides. Captions and text never do."
+  },
+  "graphics": {
+    "focal_slack_px": 40,
+    "why": "Captions and any text the viewer must read sit whole inside the usable area (platform), never under the header, the buttons, the username or the caption. The focal graphic, the one the moment is about (a poster built step by step, a card he reads from), sits whole inside it where it fits, for its reveal and its whole hold. It may go up to focal_slack_px past the lines, at the bottom especially, and when a tall photo needs that to sit centred and balanced. A complementary graphic, one that supports what he says rather than being its point (a split screen's panel showing a site or app, B-roll, extra examples around the main graphic, the bottom images in a list reel, a burst of posters), may go well into the unsafe area: off the sides, under the button column and into the bottom zone. So may a graphic still moving in or out, a new screen that fills the frame, full-bleed footage and a decorative background or texture. Never fix the safe area by shrinking an asset into a thin strip or a small box, or by taking it out: that looks worse than a slight overlap. Moving or resizing it is fine while it still reads at phone size and looks balanced. Why (Charles, 10 Dec): \"If the photo is tall, then it's okay to go slightly more into the unsafe areas to look more visually balanced on the screen\"; of a site's panel shrunk from edge to edge to 720x405, \"it's okay to go more into the unsafe area since the assets are more complimentary. Having it be so thin looks off\"; and of list reels whose bottom images were taken out, \"kind of ruined it\". This refines his rule from earlier that day that a graphic shows whole, not half (a poster under the username and caption, posters cut off at the phone's edges): it holds for the focal graphic, within the slack."
+  },
+  "text_inset": {
+    "px": 60,
+    "why": "Text stays 60 px inside each side of the frame, and 60 px inside every edge of a slot (a card, a split panel), so a phone's rounded corners and the platform's chrome never touch it. The phone's own crop (platform.crop_x) is inside this inset, so text that keeps it is never cut off."
+  },
+  "bands": {
+    "headline": [250, 660],
+    "subject": [650, 1270],
+    "captions": [1320, 1500],
+    "why": "A hook title, a hero number or a section word sits in the headline band, and the one focal object in the subject band. The caption band belongs to the captions: while one is up, nothing the viewer must read, and nothing bright, crosses it."
+  },
+  "captions": {
+    "talking_head_centre_y": 1380,
+    "size_px": 66,
+    "words_per_line": [2, 3],
+    "why": "Talking-head reels centre their captions at y 1380, inside the caption band. On a split screen they sit on the seam instead. A full 3D reel draws its own captions lower in the same band (charles-3d-explainers). Below y 840 a centred caption is at most 740 px wide, so it ends left of the button column."
+  },
+  "slots": {
+    "screen": [1080, 1920],
+    "split_half": [1080, 960],
+    "split_top_40": [1080, 768],
+    "card_above_face": [1280, 630],
+    "tall_card": [1280, 1550],
+    "why": "The five sizes charles-claude-editing asks the visual skills for. A card is rendered larger than it shows (a 1280x630 card shows about 900x442) so its small text stays sharp."
+  },
+  "pacing": {
+    "new_thing_every_s": [2, 3],
+    "max_without_new_s": 4,
+    "min_between_changes_s": 0.5,
+    "quick_cut_s": [0.3, 0.5],
+    "max_still_s": 3,
+    "face_covered_max_s": 2,
+    "why": "While he talks, something on screen changes every 2-3 s and never more than 4 s apart, one change at a time and at least 0.5 s apart, except a run of quick cuts where how many is the point. A still stays up 3 s at most unless he is reading it out or it is the payoff. A layout that covers his face comes off within about 2 s for the same reasons."
+  },
+  "audio": {
+    "voice_lufs_while_speaking": -16,
+    "music_under_voice_db": [8, 9],
+    "master_lufs": -14,
+    "sfx_per_minute_max": 6,
+    "meme_sfx_per_reel_max": 1,
+    "why": "His voice is levelled with gain only to -16 LUFS over the samples where he speaks. The music sits 8-9 dB under it with no sidechain ducking, because his pauses are too short to duck in and out of and harder ducking makes the voice sound isolated. The finished mix is brought to -14 LUFS with a look-ahead peak limiter."
+  },
+  "export": {
+    "small_text": { "size": [2160, 3840], "codec": "h264", "crf": 16, "audio": "aac 256k" },
+    "captions_only": { "size": [1080, 1920] },
+    "why": "Small text anywhere on screen (a UI, code, a tweet, a screenshot) means a 2160x3840 export: at 1080 wide, 10 px UI text goes soft once the phone scales it up. A talking head with only captions and a hook can stay 1080x1920."
+  }
+}
