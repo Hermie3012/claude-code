@@ -53,8 +53,38 @@ Hover nur in `@media (hover:hover) and (pointer:fine)`. Kein `transition: all`. 
 
 ## Kritik
 
-(folgt)
+Eine Runde, frischer Kritiker ohne Anteil an der Arbeit, gewertet nach Awwwards (Design 40 %, Usability 30 %, Kreativität 20 %, Inhalt 10 %).
+
+| | Design | Usability | Kreativität | Inhalt | gewichtet |
+|---|---|---|---|---|---|
+| Runde 1 | 6 | 6 | 6,5 | 6 | 6,1 |
+
+Was danach behoben und nachgemessen wurde:
+
+- Hintergrund und Text an Abschnittsgrenzen: Die Textfarbe folgt jetzt dem Ton des Hintergrunds (`html[data-tone]`), die Leiste nimmt ihn mit. Kein heller Text mehr auf Creme.
+- Logo über „15. Januar“ auf der Drop-Seite: Das Logo schrumpft, bevor es den Text erreicht (`LOBM.header`, Schutzabstand zur Zeile darunter).
+- Jede Bahn landet: Im Shop startet sie am Label „Drop 01“, hat den Scheitel im O und landet auf der Kaufen-Karte, die beim Aufprall federt. Auf der Drop-Seite fällt der Ball auf den Wartelisten-Knopf, wo der rechts steht, sonst auf das Quadrat vor „Drop 01“, das gelb wird. Beide Bahnen kommen aus `LOB.lobArc`: x gleichmäßig, y quadratisch, die Linie wird zum Scheitel langsamer und im Fall schneller.
+- Kaufen: Die Bag geht nicht mehr von selbst auf. Der Knopf sagt „In der Bag · Ansehen“ und führt hin. Der Größenhinweis steht im Label direkt vor den Größen. Handy und Tablet haben eine mitlaufende Kaufleiste, die vor Newsletter und Footer zurücktritt.
+- Suche nach Farben: „blau“ zeigt die blauen Varianten, „hoodie blau“ findet den Hoodie, der Treffer öffnet die Produktseite in dieser Farbe.
+- Formulare prüfen beide Felder auf einmal und markieren sie. Wer auf der Warteliste steht, sieht es schon am Hero-Knopf.
+- Hotspots massiv Schwarz statt 25 % Schwarz auf Blau, Tooltip mit dem Radius der Kaufleiste.
+- Slider-Cursor zieht sich über dem Text auf den Pfeil zusammen.
+- Keine Browser-Fettung 700 mehr (zwei Überschriften fielen darauf zurück), Gewichte nur 400, 500 Mono, 900.
+- Logo in Menü und Suche so groß und so hoch wie das kleine Logo in der Leiste.
+- Platzhalter „Foto folgt“ und die Prototyp-Zeile über dem Raster entfernt. Zeichnungen ohne Schatten, Render und Zeichnung nie im selben Bild.
+- Ball-Karte auf dem Handy: Das Ziel-Label steht unter der Grundlinie, die Bahn kreuzt es nicht mehr.
+- Newsletter-Block kürzer (40 vw statt 52 vw).
+
+Nicht geändert, mit Grund:
+
+- Großbuchstaben für längere Aussagen: gehören zur Vorlage carlossainz.es, die der Nutzer genau so wollte.
+- Prototyp-Hinweis im Erfolgszustand der Warteliste: bleibt, weil die Adresse wirklich nicht gespeichert wird.
 
 ## Offen
 
-(folgt)
+- Fotos und Renders: Nur das Bandeja Shirt ist gerendert. Die anderen elf Teile zeigt der Shop als Zeichnungen, bis der Render-Chat sie liefert. Keine Menschen, kein Lookbook mit Personen.
+- Der Hero-Render zeigt leichtes Banding im Verlauf. Braucht einen neuen Render mit mehr Samples oder Rauschen, nicht CSS.
+- Shop gegen Drop: Der Shop tut so, als wäre er offen, die Drop-Seite sagt Januar. Entscheidung des Nutzers: Vorschau-Modus im Shop oder beide Seiten getrennt lassen.
+- Drei Anmeldungen (Newsletter im Shop, Warteliste, Footer-Link): zusammenlegen, sobald es ein echtes Backend gibt.
+- Testquirk: Der Check „m bg tone accent“ in t4 schlägt auf dem Handy fehl, obwohl der Ton nachgemessen stimmt (eigener Test `tone.js`).
+- Wow-Momente: die Ball-Karte der Drop-Seite (Countdown als Flugbahn) und jetzt die landenden Bahnen. Für Site of the Day fehlt noch echtes Bildmaterial mit Menschen.

@@ -47,6 +47,8 @@ a{color:inherit}
 button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
 button{text-transform:inherit}
 h1,h2,h3,h4,p,figure,ul,ol,dl,dd{margin:0}
+/* Gewichte kommen nur aus den Typo-Klassen (400, 500 Mono, 900): keine Browser-Fettung 700 */
+h1,h2,h3,h4,b,strong{font-weight:inherit}
 ul,ol{padding:0;list-style:none}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -84,11 +86,21 @@ p,dd,figcaption{text-wrap:pretty}
 .btn svg{width:1.1em;height:1.1em}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 [data-bg=black],[data-bg=accent],.on-dark{color:var(--cream);--hb:var(--cream);--hc:var(--black)}
+/* Abschnitte ohne eigene Fläche zeigen die Fläche hinter der Seite (.bgl). Ihre Schrift folgt deshalb deren Ton,
+   nicht dem eigenen data-bg: sonst steht beim Übergang schwarze Schrift auf Blau oder helle auf Pfirsich.
+   Der Wechsel fällt in die Mitte der Überblendung (.7s), damit die Schrift nie auf der fremden Farbe steht.
+   Hero, .plx und .nl haben eine eigene Fläche und behalten ihre Farbe. */
+html[data-tone] main [data-bg]:not(.hero):not(.plx):not(.nl){color:var(--black);--hb:var(--black);--hc:var(--cream);transition:color 0s .35s}
+html[data-tone=black] main [data-bg]:not(.hero):not(.plx):not(.nl),html[data-tone=accent] main [data-bg]:not(.hero):not(.plx):not(.nl){color:var(--cream);--hb:var(--cream);--hc:var(--black)}
 .linkbtn{padding:0;border:0;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
 
 /* Felder */
 .field{display:flex;align-items:center;gap:var(--g13);padding:var(--g13);border-radius:var(--g13);background:rgba(17,17,17,.06)}
 .on-dark .field,[data-bg=black] .field{background:rgba(255,255,255,.08)}
+.field{transition:box-shadow var(--hover) ease}
+.field.bad{box-shadow:inset 0 0 0 1px currentColor}
+[data-bg=black] .field.bad,.on-dark .field.bad{box-shadow:inset 0 0 0 1px var(--yellow)}
+.check.bad i{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow)}
 .field input{flex:1;height:3.4285em;padding:0 var(--g13);border:0;background:transparent;font:500 clamp(14px,.92vw,18px) var(--mono);text-transform:uppercase;outline:none}
 .field input::placeholder{color:inherit;opacity:.7}
 .field:focus-within{box-shadow:inset 0 0 0 1px currentColor}
@@ -116,7 +128,7 @@ p,dd,figcaption{text-wrap:pretty}
 
 /* Hintergrund: eine Fläche pro Farbe, überblendet je nach Abschnitt */
 .bgl{position:fixed;inset:0;z-index:-10;background:var(--cream)}
-.bgl i{position:absolute;inset:0;opacity:0;transition:opacity 1s var(--io)}
+.bgl i{position:absolute;inset:0;opacity:0;transition:opacity .7s var(--io)}
 .bgl i.on{opacity:1}
 .bgl [data-c=cream]{background:var(--cream)}
 .bgl [data-c=black]{background:var(--black)}
@@ -125,7 +137,13 @@ p,dd,figcaption{text-wrap:pretty}
 
 /* Kopfzeile: Logo über die volle Breite, schrumpft beim Scrollen; Navigation wandert in die Leiste */
 .hd{position:fixed;top:0;left:0;right:0;z-index:50;height:0;--lh:28px;--lw:85px;--ly:16px;--ny:28px;--bar:74px}
-.hd-bar{position:absolute;left:0;right:0;top:0;height:var(--bar);background:var(--cream);opacity:0;transition:opacity .4s}
+.hd-bar{position:absolute;left:0;right:0;top:0;height:var(--bar);background:var(--cream);opacity:0;transition:opacity .4s,background-color .7s var(--io)}
+/* Die Leiste nimmt den Ton der Fläche an: kein cremefarbener Balken über Blau und Schwarz */
+html[data-tone=black] .hd-bar{background:var(--black)}
+html[data-tone=accent] .hd-bar{background:var(--accent)}
+html[data-tone=peach] .hd-bar{background:var(--peach)}
+html[data-tone=black] .hd.compact .hd-logo,html[data-tone=accent] .hd.compact .hd-logo,html[data-tone=black] .hd.compact .hd-nav,html[data-tone=accent] .hd.compact .hd-nav{color:var(--cream)}
+html[data-tone=black] .hd.compact .hd-logo .lt-O,html[data-tone=accent] .hd.compact .hd-logo .lt-O{color:var(--yellow)}
 .hd.compact .hd-bar{opacity:1}
 .hd-logo{position:absolute;left:var(--g);top:0;display:flex;justify-content:space-between;width:var(--lw);height:calc(var(--lh) * 1.46);transform:translateY(var(--ly));color:var(--cream);text-decoration:none;transition:color .4s}
 .hd.compact .hd-logo,.hd.ink .hd-logo{color:var(--accent)}
@@ -145,8 +163,10 @@ p,dd,figcaption{text-wrap:pretty}
 .menu,.search{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;overflow:auto;visibility:hidden;opacity:0;transition:opacity .45s var(--io),visibility .45s}
 .menu{background:var(--black);color:var(--cream)}
 .menu.open,.search.open{visibility:visible;opacity:1;transition:opacity .45s var(--io),visibility 0s}
-.ov-top{display:flex;justify-content:space-between;align-items:center;min-height:var(--bar,74px);padding:0 var(--g)}
-.ov-top .wm{display:block;width:85px;height:auto;color:var(--accent)}
+.ov-top{display:flex;justify-content:space-between;align-items:center;min-height:74px;padding:0 var(--g)}
+/* Gleiche Größe und Lage wie das kleine Logo in der Leiste (LOBM.header: 24 px Buchstabenhöhe, Handy 20 px) */
+.ov-top .wm{display:block;width:73px;height:auto;color:var(--accent)}
+@media(max-width:767px){.ov-top{min-height:60px}.ov-top .wm{width:61px}}
 .menu .ov-top .wm{color:var(--cream)}
 .ov-top button{padding:8px 2px;border:0;background:none;cursor:pointer}
 .menu nav{display:flex;flex-direction:column;justify-content:space-between;gap:var(--sec);flex:1;padding:var(--g)}
@@ -187,7 +207,7 @@ p,dd,figcaption{text-wrap:pretty}
 .tagq{position:absolute;left:var(--g13);top:var(--g13);z-index:2}
 
 /* Newsletter-Block und Fuß */
-.nl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--g24);min-height:clamp(450px,52vw,860px);padding:var(--sec) var(--g);overflow:hidden;background:var(--black);color:var(--cream);text-align:center}
+.nl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--g24);min-height:clamp(420px,40vw,720px);padding:var(--sec) var(--g);overflow:hidden;background:var(--black);color:var(--cream);text-align:center}
 .nl h2{position:relative;z-index:1}
 .nl form{position:relative;z-index:1;display:grid;gap:var(--g23);width:min(31.14em,100%);text-align:left}
 .nl-art{position:absolute;inset:0;opacity:.18;color:var(--cream)}
@@ -206,7 +226,7 @@ p,dd,figcaption{text-wrap:pretty}
 .ft-mark .lt-B{width:calc(var(--fl) * .76)}
 .ft-float{position:absolute;right:0;bottom:90px;width:max(129px,18.4vw);pointer-events:none;opacity:0;transition:opacity 1s var(--io) .3s}
 .ft-float.in{opacity:1}
-.ft-float .flat{display:block;width:100%;height:auto;transform:rotate(-8deg);filter:drop-shadow(0 24px 30px rgba(0,0,0,.25))}
+.ft-float .flat{display:block;width:100%;height:auto;transform:rotate(-8deg)}
 @media(max-width:767px){.ft-float{top:90px;bottom:auto;right:var(--g)}.ft small{padding-right:140px}}
 @media(min-width:1024px){.ft-float{right:24vw;bottom:3.5vw}}
 .ft small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px var(--g)}
@@ -273,8 +293,10 @@ p,dd,figcaption{text-wrap:pretty}
 /* Licht von oben wie unter Flutlicht, darunter das Court-Blau; das Shirt schwebt, sein Schatten liegt auf dem Boden */
 .hero-media{position:absolute;inset:0;overflow:hidden;background:radial-gradient(90% 70% at 62% 8%,#3157c4 0,var(--accent) 42%,#0f2566 100%)}
 .hero-art{position:absolute;inset:0}
-.hero-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
-.hero-arc path{fill:none;stroke:var(--cream);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:7 21;opacity:.7}
+.hero-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero-arc .dot{fill:none;stroke:var(--cream);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:7 21;opacity:.7}
+.hero-arc .rv{fill:none;stroke:#fff;stroke-width:14;stroke-dasharray:1 1}
+@media(max-width:767px){.hero-arc .dot{stroke-width:2.2;stroke-dasharray:6 16;opacity:.85}}
 /* Das Freisteller-PNG hat oben und unten je 17 % Luft: der Saum sitzt so auf --hem über dem unteren Rand */
 .hero-shirt{--sw:min(80vw,52svh);--hem:17svh;position:absolute;left:50%;bottom:calc(var(--hem) - var(--sw) * .22);width:var(--sw);aspect-ratio:3/4;object-fit:contain;translate:-50% 0;filter:drop-shadow(0 30px 40px rgba(6,14,40,.45));will-change:transform}
 .hero-floor{position:absolute;left:50%;bottom:calc(17svh - 4svh);width:calc(min(80vw,52svh) * .62);height:4svh;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(6,14,40,.5),rgba(6,14,40,0));filter:blur(6px)}
@@ -299,7 +321,7 @@ p,dd,figcaption{text-wrap:pretty}
 .ch-slide{position:relative;display:flex;flex:0 0 100%;flex-direction:column;height:166vw;max-height:874px;padding:0 var(--g);user-select:none}
 @media(min-width:768px){.ch-slide{height:min(58.2vw,90vh);max-height:none}}
 .ch-img{position:absolute;z-index:0;width:clamp(108px,21.23vw,550px);aspect-ratio:200/220;opacity:0;transform:translateY(24px);transition:opacity .9s var(--io),transform 1.2s var(--out);pointer-events:none}
-.ch-img .flat{display:block;width:100%;height:100%;filter:drop-shadow(0 18px 24px rgba(17,17,17,.12))}
+.ch-img .flat{display:block;width:100%;height:100%}
 /* Freisteller haben oben und unten Luft: etwas größer, damit sie so viel Fläche füllen wie die Zeichnungen */
 .ch-img .cut{display:block;width:100%;height:100%;object-fit:contain;scale:1.32;filter:drop-shadow(0 18px 24px rgba(17,17,17,.14))}
 .ch-slide.on .ch-img{opacity:1;transform:none;transition-delay:.45s}
@@ -316,6 +338,10 @@ p,dd,figcaption{text-wrap:pretty}
 .ch-cur{position:absolute;left:0;top:0;z-index:3;display:none;pointer-events:none;opacity:0;transition:opacity .3s var(--io)}
 .ch-cur.on{opacity:1}
 .ch-cur .btn{transform:translate(16px,16px)}
+.ch-cur .btn{transition:padding var(--ui) var(--out),gap var(--ui) var(--out)}
+.ch-cur .cl{display:inline-block;max-width:9em;overflow:hidden;transition:max-width var(--ui) var(--out),opacity var(--hover) ease}
+.ch-cur.min .btn{gap:0;padding:0 1.15em}
+.ch-cur.min .cl{max-width:0;opacity:0}
 .ch-btns{display:flex;justify-content:center;gap:var(--g13);margin-top:var(--g23)}
 .rbtn{display:inline-grid;place-items:center;width:3.4285em;height:3.4285em;padding:0;border:0;border-radius:100px;background:var(--black);color:var(--cream);font-size:clamp(14px,.92vw,18px);cursor:pointer;transition:background-color var(--hover) ease,transform var(--press) var(--out)}
 @media(hover:hover) and (pointer:fine){.rbtn:hover{background:var(--accent)}}
@@ -380,7 +406,6 @@ p,dd,figcaption{text-wrap:pretty}
 .sqs button{width:14px;height:14px}
 .tag{position:absolute;left:var(--g13);top:var(--g13);z-index:1;padding:5px 8px;background:var(--cream);color:var(--black);font:500 11px/1 var(--mono);text-transform:uppercase}
 .empty{grid-column:1/-1;display:grid;gap:var(--g);justify-items:start;padding:var(--g24) 0}
-.proto-line{margin-top:var(--g24)}
 
 /* Farbflächen mit Parallax-Ebene (Court-Linie, Archiv) */
 .plx{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--g24);aspect-ratio:4/5;padding:var(--sec) var(--g);overflow:hidden;text-align:center;color:var(--cream)}
@@ -422,14 +447,14 @@ p,dd,figcaption{text-wrap:pretty}
 .pin{position:absolute;left:var(--x);top:var(--y);z-index:3;opacity:0;transform:translate(-50%,-50%);transition:opacity .6s var(--io) calc(.4s + var(--i,0) * .12s);pointer-events:auto}
 .sig.in .pin{opacity:1}
 .pin.open{z-index:5}
-.pin>button{display:inline-flex;align-items:center;gap:8px;height:2em;padding:0 var(--g12);border:0;border-radius:100px;background:rgba(17,17,17,.25);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--cream);font:500 clamp(12px,.79vw,16px)/1 var(--mono);text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background-color var(--hover) ease,transform var(--press) var(--out)}
-.pin>button[aria-expanded=true]{background:rgba(17,17,17,.6)}
-@media(hover:hover) and (pointer:fine){.pin>button:hover{background:rgba(17,17,17,.6)}}
+.pin>button{display:inline-flex;align-items:center;gap:8px;height:2em;padding:0 var(--g12);border:0;border-radius:100px;background:var(--black);color:var(--cream);font:500 clamp(12px,.79vw,16px)/1 var(--mono);text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background-color var(--hover) ease,transform var(--press) var(--out)}
+.pin>button[aria-expanded=true]{background:var(--accent)}
+@media(hover:hover) and (pointer:fine){.pin>button:hover{background:var(--accent)}}
 .pin .plus{display:inline-flex;transition:transform var(--ui) var(--out)}
 @media(hover:hover) and (pointer:fine){.pin>button:hover .plus{transform:rotate(180deg)}}
 .pin>button[aria-expanded=true] .plus{transform:rotate(45deg)}
 .pin .plus svg{width:.9em;height:.9em}
-.pop{position:absolute;left:50%;top:calc(100% + 8px);width:min(19em,72vw);padding:var(--g12) var(--g12) var(--g23);transform:translateX(calc(-50% + var(--dx,0px)));background:var(--cream);color:var(--black);text-align:left;white-space:normal;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.pop{position:absolute;left:50%;top:calc(100% + 8px);width:min(19em,72vw);padding:var(--g12) var(--g12) var(--g23);transform:translateX(calc(-50% + var(--dx,0px)));border-radius:var(--g13);background:var(--cream);color:var(--black);text-align:left;white-space:normal;box-shadow:0 20px 40px rgba(0,0,0,.18)}
 .pop[hidden]{display:none}
 .pop b{display:block;margin-bottom:6px}
 .pop p{font-size:clamp(15px,.9vw,18px);line-height:1.35}
@@ -505,10 +530,21 @@ p,dd,figcaption{text-wrap:pretty}
 .sz:disabled{border-color:var(--grey);color:var(--mgrey);text-decoration:line-through;cursor:not-allowed}
 .buy .csq button{width:2em;height:2em}
 .sizes.warn{animation:shake .5s}
+.buy-o .lab.warn{color:var(--accent)}
+#add span{display:block}
 @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
 .stock{min-height:1.2em}
 .stock.low{color:var(--accent)}
 .perks{display:grid;gap:6px;margin-top:var(--g12)}
+.mbar{display:none}
+@media(max-width:1023px){
+  .mbar{position:fixed;left:var(--g);right:var(--g);bottom:var(--g);z-index:40;display:flex;align-items:center;gap:var(--g12);padding:8px 8px 8px var(--g);border-radius:var(--g13);background:var(--cream);box-shadow:0 10px 40px rgba(17,17,17,.14);transform:translateY(calc(100% + var(--g) + 12px));transition:transform .5s var(--out)}
+  .mbar.on{transform:none}
+  .mb-n{display:grid;gap:2px;margin-right:auto;min-width:0}
+  .mb-n b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mbar .btn{flex:none;height:3em;padding:0 1.3em}
+  .mbar .btn span{display:block}
+}
 @media(min-width:1024px){
   .pdp{padding-bottom:calc(var(--sec) + 110px)}
   .buy{position:fixed;left:var(--g);right:var(--g);bottom:var(--g);z-index:40;display:flex;align-items:center;gap:var(--g);margin:0;padding:var(--g13) var(--g13) var(--g13) var(--g);border-radius:var(--g13);background:var(--cream);box-shadow:0 10px 40px rgba(17,17,17,.14)}
@@ -520,7 +556,7 @@ p,dd,figcaption{text-wrap:pretty}
   .buy .stock:empty{display:none}
   .buy #add{flex:none}
 }
-@media(min-width:1024px) and (max-width:1279px){.buy-o .lab,.buy [data-guide]{display:none}}
+@media(min-width:1024px) and (max-width:1279px){.buy-o .lab,.buy [data-guide]{display:none}.buy-o .lab.warn{display:block}}
 .rel{margin-top:var(--sec)}
 .rel h2{padding:0 var(--g);margin-bottom:var(--g24)}
 .rel .card{flex:0 0 min(62vw,22em)}
@@ -616,7 +652,7 @@ p,dd,figcaption{text-wrap:pretty}
     <div class="ch" id="ch" aria-roledescription="Karussell" aria-label="Fünf Kapitel">
       <div class="ch-view"><div class="ch-track" id="chTrack"></div></div>
       <button class="ch-hit" id="chHit" aria-label="Nächste Folie"></button>
-      <div class="ch-cur" id="chCur" aria-hidden="true"><span class="btn solid">Nächste Folie <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="ch-cur" id="chCur" aria-hidden="true"><span class="btn solid"><span class="cl">Nächste Folie</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </div>
     <div class="ch-btns">
       <button class="rbtn" id="chPrev" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -659,7 +695,6 @@ p,dd,figcaption{text-wrap:pretty}
       <div class="fg"><label class="mute" for="sort">Sortieren</label><span class="sort"><select id="sort"><option value="rec">Empfohlen</option><option value="asc">Preis: niedrig</option><option value="desc">Preis: hoch</option></select></span></div>
     </div></div></div>
     <div class="grid v4" id="grid"></div>
-    <p class="m12 mute proto-line" id="protoLine" hidden>Teile ohne Foto zeigen vorerst die Zeichnung.</p>
   </section>
 
   <section class="plx accent" id="court" data-bg="accent" aria-labelledby="courtT">
@@ -853,7 +888,7 @@ window.LOB = (() => {
     let ball = opts.t ?? .5, raf = 0;
     const draw = () => {
       const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
-      const small = W < 520, padB = small ? 34 : 44, padT = 12, top = opts.arcs ? 10.5 : 8.2;
+      const small = W < 520, padB = small ? 54 : 44, padT = 12, top = opts.arcs ? 10.5 : 8.2;
       const s = Math.min((W - 24) / 21, (H - padB - padT) / top);
       const ox = (W - 20 * s) / 2, gy = H - padB;
       const X = m => ox + m * s, Y = m => gy - m * s, r = n => n.toFixed(1);
@@ -865,7 +900,7 @@ window.LOB = (() => {
       for (let m = 4; m <= 16; m += 2) g += `<path d="M${r(X(m))} ${r(gy)}V${r(Y(3))}" stroke="${C}" stroke-opacity=".28"/>`;
       g += `<rect x="${r(X(10) - 1)}" y="${r(Y(.88))}" width="2" height="${r(.88 * s)}" fill="${C}"/><path d="M${r(X(10) - s * .9)} ${r(Y(.9))}H${r(X(10) + s * .9)}" stroke="${C}" stroke-width="2"/>`;
       g += `<path d="M0 ${r(gy)}H${W}" stroke="${C}" stroke-width="1.5"/>`;
-      const dy = gy + (small ? 18 : 24);
+      const dy = gy + (small ? 38 : 24);
       g += `<path d="M${r(X(0))} ${r(dy)}H${r(X(20))}M${r(X(0))} ${r(dy - 5)}v10M${r(X(20))} ${r(dy - 5)}v10" stroke="${C}" stroke-opacity=".6"/><text x="${r(X(10))}" y="${r(dy + 1)}" text-anchor="middle" dominant-baseline="middle" class="cl">20 m</text>`;
       if (!small && opts.dims !== false) g += `<text x="${r(X(.15))}" y="${r(Y(3) - 12)}" class="cl">Glas 3 m</text><text x="${r(X(10) + 10)}" y="${r(Y(.88) - 14)}" class="cl">Netz 88 cm</text><text x="${r(X(19.85))}" y="${r(Y(4) - 12)}" text-anchor="end" class="cl">Gitter 4 m</text>`;
       for (const [i, [a, c, e]] of (opts.arcs || []).entries())
@@ -886,7 +921,8 @@ window.LOB = (() => {
           // Start und Ziel stehen außerhalb des Courts im freien Feld, der laufende Ball trägt sein Label über sich
           let x = X(p[0]), y = Y(p[1]) - br - 12, a = 'middle';
           if (start) { x = X(0) - 12; y = Y(p[1]); a = 'end'; }
-          if (end) { if (small) { x = X(20); y = Y(4) - 12; a = 'end'; } else { x = X(20) + 12; y = Y(.5); a = 'start'; } }
+          /* Auf schmalen Karten kreuzt die fallende Bahn alles über dem Gitter: das Ziel steht unter der Grundlinie */
+          if (end) { if (small) { x = X(20); y = gy + 17; a = 'end'; } else { x = X(20) + 12; y = Y(.5); a = 'start'; } }
           // Reicht der Platz neben dem Court nicht, steht das Label über der Seitenwand
           const tw = l.text.length * 7.6;
           if (start && x - tw < 4) { x = X(0); y = Y(4) - 12; a = 'start'; }
@@ -910,7 +946,25 @@ window.LOB = (() => {
   };
   const fmt = n => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n);
 
-  return { esc, wordmark, letter, flat, defs, court, fmt, types: Object.keys(F) };
+  /* Lob-Bahn für Hero und Drop: Start (oder null), Scheitel im O, Landung. Jede Hälfte ist eine quadratische Kurve mit
+     dem Kontrollpunkt auf halber Breite in Scheitelhöhe: x läuft gleichmäßig, y quadratisch, also ein echter Wurf.
+     frames: Keyframes für stroke-dashoffset (pathLength 1). Die Zeit läuft mit x, der Weg mit der Bogenlänge,
+     darum wird die Linie zum Scheitel langsamer und im Fall schneller. */
+  const lobArc = (a, b, c) => {
+    const P = v => `${v[0].toFixed(1)} ${v[1].toFixed(1)}`;
+    const segs = (a ? [[a, [(a[0] + b[0]) / 2, b[1]], b]] : []).concat([[b, [(b[0] + c[0]) / 2, b[1]], c]]);
+    const d = 'M' + P(segs[0][0]) + segs.map(([, q, e]) => 'Q' + P(q) + ' ' + P(e)).join('');
+    const pts = [];
+    segs.forEach(([p0, q, e], k) => { for (let i = k ? 1 : 0; i <= 40; i++) { const u = i / 40, w = 1 - u; pts.push([w * w * p0[0] + 2 * w * u * q[0] + u * u * e[0], w * w * p0[1] + 2 * w * u * q[1] + u * u * e[1]]); } });
+    let L = 0, X = 0; const acc = [[0, 0]];
+    for (let i = 1; i < pts.length; i++) { L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); X += Math.abs(pts[i][0] - pts[i - 1][0]); acc.push([L, X]); }
+    const frames = []; let last = -1;
+    acc.forEach(([l, x]) => { const o = X ? x / X : 1; if (o > last + 1e-4) { frames.push({ strokeDashoffset: 1 - l / L, offset: Math.min(1, o) }); last = o; } });
+    frames[0] = { strokeDashoffset: 1, offset: 0 };
+    if (frames[frames.length - 1].offset < 1) frames.push({ strokeDashoffset: 0, offset: 1 }); else frames[frames.length - 1].strokeDashoffset = 0;
+    return { d, frames };
+  };
+  return { esc, wordmark, letter, flat, defs, court, fmt, lobArc, types: Object.keys(F) };
 })();
 
 </script>
@@ -1137,7 +1191,7 @@ window.LOBM = (() => {
 
   /* Kopfzeile: Logo über die volle Breite, schrumpft bis 70 % des Heros in die Leiste, die Navigation wandert mit.
      small() = true hält sie klein (z. B. auf der Produktseite). Gibt eine Funktion zum Neuberechnen zurück. */
-  const header = (hero, small = () => false) => {
+  const header = (hero, small = () => false, guard = null, share = .7) => {
     const hd = document.getElementById('hd'), nav = hd && hd.querySelector('.hd-nav');
     if (!hd) return () => {};
     const set = p => {
@@ -1152,7 +1206,15 @@ window.LOBM = (() => {
     const upd = () => {
       if (small() || !hero || !hero.getClientRects().length) { set(1); return; }
       const r = hero.getBoundingClientRect();
-      set(clamp(-r.top / (r.height * .7)));
+      /* Strecke fürs Schrumpfen: höchstens share der Hero-Höhe, und so kurz, dass Logo und Navigation den ersten
+         Text darunter (guard) nie berühren. Beide Kanten laufen linear, also reicht die Prüfung am Ende der Strecke. */
+      let D = r.height * share;
+      if (guard && guard.getClientRects().length) {
+        const sm = innerWidth < 768, bar = sm ? 60 : 74, lhC = sm ? 20 : 24, nh = nav ? nav.offsetHeight || 34 : 34;
+        const end = Math.max((bar - lhC * 1.46) / 2 + lhC * 1.46, (bar - nh) / 2 + nh);
+        D = Math.min(D, Math.max(60, guard.getBoundingClientRect().top - r.top - end - 16));
+      }
+      set(clamp(-r.top / D));
     };
     let q = 0;
     const qu = () => { q ||= requestAnimationFrame(() => { q = 0; upd(); }); };
@@ -1164,7 +1226,15 @@ window.LOBM = (() => {
 
   reveal();
   requestAnimationFrame(pick);
-  return { lenis, to, lock, split, lines, scene, sticky, clamp, lerp, ease, ready, reveal, tone: pick, cover, header, reduced, request };
+  /* Formularfeld als fehlerhaft markieren (Rahmen am Feld oder am Kästchen), bei der nächsten Eingabe wieder frei */
+  const invalid = (el, bad) => {
+    if (!el) return;
+    const box = el.closest('.field, .check') || el;
+    if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    box.classList.toggle('bad', bad);
+    if (bad) el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => { el.removeAttribute('aria-invalid'); box.classList.remove('bad'); }, { once: true });
+  };
+  return { lenis, to, lock, split, lines, scene, sticky, clamp, lerp, ease, ready, reveal, tone: pick, cover, header, reduced, request, invalid };
 })();
 
 </script>
@@ -1213,34 +1283,48 @@ window.LOBM = (() => {
   let bag = load();
 
   /* ---------- Kopfzeile: großes Logo schrumpft in die Leiste, auf der Produktseite immer klein ---------- */
-  const onHead = M.header(hero, onPDP);
+  const onHead = M.header(hero, onPDP, null, .5);
 
   /* ---------- Hero: das Signature-Shirt über dem Court, eine Lob-Bahn hat ihren Scheitel genau im O des großen Logos ---------- */
   const sig = byId['bandeja-shirt'];
   const heroArt = $('#heroArt'), heroCut = (sig.cut || [])[0];
-  heroArt.innerHTML = `<svg class="hero-arc" aria-hidden="true"><mask id="heroArcM" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="#fff"/><ellipse id="heroArcO" fill="#000"/></mask><path id="heroArc" mask="url(#heroArcM)"/></svg>` +
+  heroArt.innerHTML = `<svg class="hero-arc" aria-hidden="true"><mask id="heroArcM" maskUnits="userSpaceOnUse"><path class="rv" id="heroArcR" pathLength="1"/><ellipse id="heroArcO" fill="#000"/></mask><path class="dot" id="heroArc" mask="url(#heroArcM)"/></svg>` +
     (heroCut ? `<img class="hero-shirt" src="${esc(heroCut)}" alt="" decoding="async" fetchpriority="high">` : `<div class="hero-shirt">${flat(sig.type, C.weiss.h, 'front', '')}</div>`) + '<i class="hero-floor"></i>';
-  /* Lage des O, wenn das Logo groß ist (wie in LOBM.header): daraus die Bahn, symmetrisch um das O */
+  /* Die Lob-Bahn startet am Label „Drop 01“, hat ihren Scheitel im O des großen Logos (Lage wie in LOBM.header)
+     und landet auf der Kaufen-Karte. Sie zeichnet sich nach dem Intro einmal, die Karte federt bei der Landung. */
+  const hcard = $('.hcard', hero), hLabel = $('.hero-foot .sq', hero);
+  let arcFrames = null;
   const heroArc = () => {
     const W = innerWidth, H = hero.offsetHeight, g = clamp(W * .0156, 16, 40), sm = W < 768;
     const lh = Math.max(sm ? 20 : 24, Math.min(W * (sm ? .2 : .13), 230, innerHeight * .26));
     const gap = (W - 2 * g - 2.82 * lh) / 2, ox = g + .86 * lh + gap + .6 * lh, oy = g + lh / 2;
-    const y0 = H * (sm ? .74 : .8), d = Math.max(ox, W - ox) * (sm ? 1.05 : .92);
-    const svg = $('.hero-arc', heroArt); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    /* Quadratische Kurve: Scheitel bei t = .5 liegt im O, wenn der Kontrollpunkt doppelt so hoch über der Grundlinie steht */
-    $('#heroArc').setAttribute('d', `M${(ox - d).toFixed(1)} ${y0.toFixed(1)}Q${ox.toFixed(1)} ${(2 * oy - y0).toFixed(1)} ${(ox + d).toFixed(1)} ${y0.toFixed(1)}`);
-    /* Die Bahn endet am Ball: rund um das O bleibt sie ausgespart */
+    const h = hero.getBoundingClientRect(), l = hLabel.getBoundingClientRect(), c = hcard.getBoundingClientRect();
+    const a = [l.left + 5, l.top - h.top - 12], land = [c.left + c.width * (sm ? .82 : .5), c.top - h.top - 10];
+    const { d, frames } = LOB.lobArc(a, [ox, oy], land); arcFrames = frames;
+    $('.hero-arc', heroArt).setAttribute('viewBox', `0 0 ${W} ${H}`);
+    $('#heroArc').setAttribute('d', d); $('#heroArcR').setAttribute('d', d);
+    /* Rund um das O bleibt die Bahn ausgespart: der Ball ist das O */
     const e = $('#heroArcO'); e.setAttribute('cx', ox.toFixed(1)); e.setAttribute('cy', oy.toFixed(1)); e.setAttribute('rx', (.6 * lh + 14).toFixed(1)); e.setAttribute('ry', (.5 * lh + 14).toFixed(1));
   };
+  $('#heroArcR').style.strokeDashoffset = 1;
   heroArc();
   addEventListener('resize', () => requestAnimationFrame(heroArc));
+  document.fonts?.ready?.then(heroArc);
+  const heroDraw = () => {
+    const rv = $('#heroArcR');
+    if (M.reduced) { rv.style.strokeDashoffset = 0; return; }
+    rv.animate(arcFrames, { duration: 1700, easing: 'linear', fill: 'forwards' }).finished.then(() => {
+      rv.style.strokeDashoffset = 0;
+      hcard.animate([{ transform: 'none' }, { transform: 'scale(1.03,.93)', offset: .28 }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+    });
+  };
   /* Der Fuß des Heros steht schon im Bild: nicht auf das Scrollen warten */
-  M.ready(() => $$('[data-fade]', hero).forEach(el => el.classList.add('in')));
+  M.ready(() => { $$('[data-fade]', hero).forEach(el => el.classList.add('in')); setTimeout(heroDraw, 450); });
   $('#hcardTh').innerHTML = shot(sig, 'weiss', 0) ? img(shot(sig, 'weiss', 0)) : flat(sig.type, C.weiss.h, 'front', '');
   $('#hcardPr').textContent = fmt(sig.price);
-  /* Tiefe: das Shirt bleibt beim Scrollen etwas zurück, die Bahn noch mehr */
-  const hShirt = $('.hero-shirt', heroArt), hArc = $('.hero-arc', heroArt);
-  M.scene(hero, r => { const y = Math.max(0, -r.top); hShirt.style.transform = `translate3d(0,${(y * .18).toFixed(1)}px,0)`; hArc.style.transform = `translate3d(0,${(y * .32).toFixed(1)}px,0)`; });
+  /* Tiefe: das Shirt bleibt beim Scrollen etwas zurück. Die Bahn scrollt mit der Karte, auf der sie landet */
+  const hShirt = $('.hero-shirt', heroArt);
+  M.scene(hero, r => { const y = Math.max(0, -r.top); hShirt.style.transform = `translate3d(0,${(y * .18).toFixed(1)}px,0)`; });
 
   /* ---------- Kapitel-Slider ---------- */
   const CH = [
@@ -1250,11 +1334,14 @@ window.LOBM = (() => {
     ['Kapitel Vier', 'Der Test', 'Jeder Schnitt geht durch echte Matches. Was bei der Bandeja hochrutscht, kommt nicht in den Drop.', [['vibora-skort', 'weiss'], ['chiquita-tank', 'schwarz']]],
     ['Kapitel Fünf', 'Der Drop', 'Drop 01 heißt Court Club: zwölf Teile, sechs Farben und ein Logo, das steigt wie ein Lob.', [['netz-cap', 'blau'], ['racket-tote', 'grau']]]
   ];
+  /* Render und Zeichnung nie im selben Bild: eine Folie zeigt nur Renders, wenn es für jedes Teil einen gibt */
+  const hasCut = (p, c) => !!(p.cut && p.cut[0] && (!p.photoColor || p.photoColor === c));
+  const renders = l => l.every(([id, c]) => hasCut(byId[id], c));
   const track = $('#chTrack');
   track.innerHTML = CH.map(([k, n, t, imgs], i) => {
     const pos = i % 2 ? ['tl', 'br'] : ['bl', 'tr'];
     return `<div class="ch-slide" role="group" aria-roledescription="Folie" aria-label="${i + 1} von ${CH.length}">
-      ${imgs.map(([id, c], j) => `<div class="ch-img ${pos[j]}">${art(byId[id], c)}</div>`).join('')}
+      ${imgs.map(([id, c], j) => `<div class="ch-img ${pos[j]}">${renders(imgs) ? art(byId[id], c) : flat(byId[id].type, C[c].h, 'front', '')}</div>`).join('')}
       <div class="ch-txt"><p class="t3" data-lines="manual">${esc(t)}</p></div>
       <div class="ch-meta"><span class="m14" data-lines="manual">${esc(k)}</span><h3 class="m14 mute" data-lines="manual">${esc(n)}</h3></div></div>`;
   }).join('');
@@ -1282,7 +1369,14 @@ window.LOBM = (() => {
   $('#chNext').addEventListener('click', () => step(1));
   $('#chPrev').addEventListener('click', () => step(-1));
   const ch = $('#ch'), chCur = $('#chCur');
-  ch.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = ch.getBoundingClientRect(); chCur.style.transform = `translate3d(${(e.clientX - r.left).toFixed(0)}px,${(e.clientY - r.top).toFixed(0)}px,0)`; chCur.classList.add('on'); });
+  /* Über dem Text zieht sich die Pille auf den Pfeil zusammen, damit sie keine Zeile verdeckt */
+  ch.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = ch.getBoundingClientRect(), t = $('.ch-slide.on .ch-txt p', ch)?.getBoundingClientRect();
+    const over = t && e.clientX > t.left - 24 && e.clientX < t.right + 8 && e.clientY > t.top - 24 && e.clientY < t.bottom + 8;
+    chCur.style.transform = `translate3d(${(e.clientX - r.left).toFixed(0)}px,${(e.clientY - r.top).toFixed(0)}px,0)`;
+    chCur.classList.add('on'); chCur.classList.toggle('min', !!over);
+  });
   ch.addEventListener('pointerleave', () => chCur.classList.remove('on'));
   $('#story').addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
   let sx = null;
@@ -1291,7 +1385,7 @@ window.LOBM = (() => {
 
   /* ---------- Auswahl: Hover tauscht das Bild ---------- */
   const SEL = [['court-hoodie', 'blau'], ['bandeja-shirt', 'weiss'], ['glass-short', 'schwarz'], ['club-crew', 'gelb'], ['smash-windbreaker', 'schwarz']];
-  $('#selMedia').innerHTML = SEL.map(([id, c], k) => { const p = byId[id], f = shot(p, c, 0); return `<div class="ph${k ? '' : ' on'}" data-k="${k}">${f ? img(f) : flat(p.type, C[c].h, 'front', '') + note('Foto folgt: ' + p.name)}</div>`; }).join('');
+  $('#selMedia').innerHTML = SEL.map(([id, c], k) => { const p = byId[id], f = shot(p, c, 0); return `<div class="ph${k ? '' : ' on'}" data-k="${k}">${f ? img(f) : flat(p.type, C[c].h, 'front', '')}</div>`; }).join('');
   const setSel = k => $$('#selMedia .ph').forEach(el => el.classList.toggle('on', el.dataset.k === k));
   for (const ev of ['pointerover', 'focusin']) $('#selList').addEventListener(ev, e => { const a = e.target.closest('a[data-k]'); if (a) setSel(a.dataset.k); });
 
@@ -1341,7 +1435,6 @@ window.LOBM = (() => {
     const l = list(), n = (st.line !== 'all') + !!st.color + (st.sort !== 'rec');
     $('#grid').innerHTML = l.length ? l.map(card).join('') : `<div class="empty"><p>Keine Teile in dieser Kombination.</p><button type="button" class="btn" data-reset>Filter zurücksetzen</button></div>`;
     $('#count').textContent = `${l.length} ${l.length === 1 ? 'Teil' : 'Teile'}`;
-    $('#protoLine').hidden = l.every(p => shot(p, pick(p), 0));
     $('#fBtn').textContent = n ? `Filter (${n})` : 'Filter';
     $$('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === st.line));
     $$('#colorF button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === st.color));
@@ -1461,8 +1554,8 @@ window.LOBM = (() => {
         <div class="buy" id="buy">
           <div class="buy-n"><b class="t7">${esc(p.name)}</b><span class="m14">${fmt(p.price)}</span></div>
           <div class="buy-o"><span class="lab m12 mute">Farbe: ${esc(C[c].n)}</span><div class="csq" role="group" aria-label="Farbe">${p.colors.map(k => `<button type="button" data-pc="${k}" style="--c:${C[k].h}" aria-label="${esc(C[k].n)}" aria-pressed="${k === c}"></button>`).join('')}</div></div>
-          <div class="buy-o"><span class="lab m12 mute">Größe${cur.size ? ': ' + esc(cur.size) : ''}</span><div class="buy-o sizes" role="group" aria-label="Größe">${p.sizes.map(s => { const out = p.out.includes(s); return `<button type="button" class="sz size" data-s="${esc(s)}" aria-pressed="${s === cur.size}" ${out ? `disabled aria-label="${esc(s)}, ausverkauft"` : ''}>${esc(s)}</button>`; }).join('')}</div>${one ? '' : '<button type="button" class="linkbtn m12" data-guide>Größentabelle</button>'}</div>
-          <button type="button" class="btn solid" id="add">${cur.size ? `In die Bag, ${fmt(p.price)}` : 'In die Bag'}</button>
+          <div class="buy-o"><span class="lab m12 mute" aria-live="polite">Größe${cur.size ? ': ' + esc(cur.size) : ''}</span><div class="buy-o sizes" role="group" aria-label="Größe">${p.sizes.map(s => { const out = p.out.includes(s); return `<button type="button" class="sz size" data-s="${esc(s)}" aria-pressed="${s === cur.size}" ${out ? `disabled aria-label="${esc(s)}, ausverkauft"` : ''}>${esc(s)}</button>`; }).join('')}</div>${one ? '' : '<button type="button" class="linkbtn m12" data-guide>Größentabelle</button>'}</div>
+          <button type="button" class="btn solid" id="add"><span>${addLabel(p)}</span></button>
           <p class="stock m12" id="stock" aria-live="polite"></p>
         </div>
       </div>
@@ -1473,32 +1566,53 @@ window.LOBM = (() => {
         ${one ? '' : `<details><summary>Größentabelle</summary><div class="a-in">${SIZE_T}</div></details>`}
       </div>
     </div>
+    <div class="mbar" id="mbar" inert><span class="mb-n"><b class="t7">${esc(p.name)}</b><span class="m14">${fmt(p.price)}</span></span><button type="button" class="btn solid" id="mbarAdd"><span>In die Bag</span></button></div>
     <section class="rel" aria-labelledby="relT"><h2 class="t3" id="relT" data-lines>Dazu passt</h2><div class="drag" id="relS" tabindex="0" aria-label="Weitere Teile, ziehen oder mit Pfeiltasten blättern" data-lenis-prevent-horizontal>${related(p).map(card).join('')}</div></section>`;
     stock(p);
     dragger($('#pg')); dragger($('#relS'));
     M.reveal($('#pdp'));
+    mbarWatch();
   };
+  /* Handy und Tablet: liegt der Kaufen-Knopf außer Sicht, läuft eine schmale Kaufleiste unten mit.
+     Vor Newsletter und Footer tritt sie zurück, damit sie kein Feld verdeckt. */
+  const mbarSeen = new Map();
+  const mbarIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+    es.forEach(e => mbarSeen.set(e.target, e.isIntersecting));
+    const bar = $('#mbar'); if (!bar) return;
+    const on = ![...mbarSeen.values()].some(Boolean);
+    bar.classList.toggle('on', on); bar.inert = !on;
+  }) : null;
+  const mbarWatch = () => {
+    if (!mbarIO) return;
+    mbarIO.disconnect(); mbarSeen.clear();
+    [$('#add'), $('.nl form'), $('.ft')].forEach(el => { if (el) { mbarSeen.set(el, true); mbarIO.observe(el); } });
+  };
+  const addLabel = p => cur.size ? `In die Bag, ${fmt(p.price)}` : 'In die Bag';
   const stock = p => {
     const el = $('#stock'); if (!el) return;
     const n = p.low[cur.size];
     el.className = 'stock m12' + (n ? ' low' : '');
     el.textContent = !cur.size ? '' : n ? `Nur noch ${n} in ${cur.size}.` : 'Auf Lager, Versand in 1–3 Werktagen.';
   };
-  const tryAdd = () => {
+  const tryAdd = fromBar => {
     const p = byId[cur.id]; if (!p) return;
     if (!cur.size) {
-      const s = $('.sizes'); s.classList.add('warn'); $('#stock').className = 'stock m12 low'; $('#stock').textContent = 'Bitte wähle zuerst eine Größe.';
+      if (fromBar) $('#add').focus({ preventScroll: true });
+      /* Der Hinweis steht dort, wo die Antwort liegt: im Label direkt vor den Größen */
+      const s = $('.sizes'), lab = s.previousElementSibling;
+      lab.textContent = 'Bitte wähle eine Größe'; lab.classList.add('warn'); s.classList.add('warn');
       if (innerWidth < 1024) M.to(s, { offset: -200 });
       setTimeout(() => s.classList.remove('warn'), 1600); return;
     }
-    addToBag(p.id, cur.color, cur.size, $('#pg .ph'));
+    if ($((fromBar ? '#mbarAdd' : '#add')).dataset.added) { openBag(); return; }
+    addToBag(p.id, cur.color, cur.size, $('#pg .ph'), fromBar ? $('#mbarAdd') : $('#add'));
   };
   $('#pdp').addEventListener('click', e => {
     const p = byId[cur.id]; if (!p) return;
     const sw = e.target.closest('[data-pc]'), sz = e.target.closest('.size');
     if (sw) { cur.color = chosen[p.id] = sw.dataset.pc; const y = scrollY; renderPDP(p); M.to(y, { immediate: true }); $(`[data-pc="${sw.dataset.pc}"]`)?.focus({ preventScroll: true }); }
     else if (sz && !sz.disabled) { cur.size = sz.dataset.s; const y = scrollY; renderPDP(p); M.to(y, { immediate: true }); $(`.size[data-s="${CSS.escape(cur.size)}"]`)?.focus({ preventScroll: true }); }
-    else if (e.target.closest('#add')) tryAdd();
+    else if (e.target.closest('#add, #mbarAdd')) tryAdd(!!e.target.closest('#mbarAdd'));
   });
 
   /* ---------- Bag ---------- */
@@ -1521,13 +1635,13 @@ window.LOBM = (() => {
   };
   /* Signature-Moment: Das Teil fliegt als Lob zum Bag-Knopf. Quadratische Kurve mit gleichmäßigem t = echte Wurfparabel
      (Disney: Arcs, Timing), unterwegs wird es kleiner, dann zählt die Bag hoch und der Knopf federt nach (Follow-through). */
-  const flyToBag = (from, p, color, done) => {
+  const flyToBag = (from, p, color, done, via = $('#add')) => {
     const btn = $('#bagBtn'), tgt = $('#bagCount');
     if (M.reduced || !from || !tgt.getClientRects().length) { done(); return; }
     /* Start am Foto, wenn es im Bild ist; sonst (auf dem Handy oft weggescrollt) am Knopf, auf den getippt wurde */
     let a = from.getBoundingClientRect(); const b = tgt.getBoundingClientRect();
     const vt = Math.max(a.top, 0), vb = Math.min(a.bottom, innerHeight);
-    if (vb - vt < 120) { const r = $('#add').getBoundingClientRect(), s = Math.min(160, innerWidth * .36); a = { left: r.left + r.width / 2 - s / 2, width: s, vy: r.top + r.height / 2 }; }
+    if (vb - vt < 120) { const r = via.getBoundingClientRect(), s = Math.min(160, innerWidth * .36); a = { left: r.left + r.width / 2 - s / 2, width: s, vy: r.top + r.height / 2 }; }
     const c = p.cut && p.cut[0] && (!p.photoColor || p.photoColor === color) ? p.cut[0] : '';
     const w = Math.min(a.width * .8, 220), h = w * 4 / 3;
     const g = document.createElement('div');
@@ -1558,11 +1672,29 @@ window.LOBM = (() => {
     el.firstChild.animate([{ transform: 'none', filter: 'blur(0)', opacity: 1 }, { transform: `translateY(${-.6 * dir}em)`, filter: 'blur(3px)', opacity: 0 }], o);
     el.lastChild.animate([{ transform: `translateY(${.6 * dir}em)`, filter: 'blur(3px)', opacity: 0 }, { transform: 'none', filter: 'blur(0)', opacity: 1 }], o).onfinish = () => { if (+el.dataset.n === n) el.textContent = n; };
   };
-  const addToBag = (id, color, size, from) => {
+  const addToBag = (id, color, size, from, via) => {
     const f = bag.find(i => i.id === id && i.color === color && i.size === size);
     if (f) f.qty = Math.min(9, f.qty + 1); else bag.push({ id, color, size, qty: 1 });
     save();
-    flyToBag(from, byId[id], color, () => { renderBag(); setTimeout(openBag, M.reduced ? 0 : 260); });
+    flyToBag(from, byId[id], color, () => { renderBag(); added(); }, via);
+  };
+  /* Bestätigung im Knopf statt einer Bag, die von selbst aufgeht: der Ball ist gelandet, die Zahl rollt,
+     der Knopf sagt es und führt hin. Nach ein paar Sekunden kann er wieder hinzufügen. */
+  let addT = 0;
+  const swapText = (b, t) => {
+    const sp = b.firstElementChild; if (!sp) return;
+    if (M.reduced) { sp.textContent = t; return; }
+    sp.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-.5em)', opacity: 0 }], { duration: 140, easing: 'cubic-bezier(.4,0,1,1)' }).onfinish = () => {
+      sp.textContent = t; sp.animate([{ transform: 'translateY(.5em)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.22,1,.36,1)' });
+    };
+  };
+  const added = () => {
+    const bs = $$('#add, #mbarAdd'), p = byId[cur.id]; if (!bs.length || !p) return;
+    /* Die Leiste zeigt den Preis schon: ihr Knopf bleibt kurz, damit der Name stehen bleibt */
+    const bar = b => b.id === 'mbarAdd';
+    bs.forEach(b => { b.dataset.added = '1'; b.setAttribute('aria-label', 'In der Bag. Bag ansehen'); swapText(b, bar(b) ? 'Bag ansehen' : 'In der Bag · Ansehen'); });
+    clearTimeout(addT);
+    addT = setTimeout(() => bs.forEach(b => { if (!b.isConnected || !b.dataset.added) return; delete b.dataset.added; b.removeAttribute('aria-label'); swapText(b, bar(b) ? 'In die Bag' : addLabel(p)); }), 4500);
   };
   let lastFocus = null, bagOpen = false;
   const openBag = () => { if (bagOpen) return; bagOpen = true; closeHeader(); lastFocus = document.activeElement; $('#bag').classList.add('open'); $('#bag').inert = false; $('#scrim').classList.add('on'); M.lock(true); $('#bagClose').focus(); };
@@ -1581,11 +1713,17 @@ window.LOBM = (() => {
   /* ---------- Menü und Suche ---------- */
   const popular = ['bandeja-shirt', 'court-hoodie', 'glass-short', 'club-crew'];
   const renderSearch = () => {
-    const raw = $('#q').value.trim(), q = raw.toLowerCase();
-    const hits = q ? P.filter(p => [p.name, TYPES[p.type], LINES[p.line], ...p.colors.map(c => C[c].n)].join(' ').toLowerCase().includes(q)) : popular.map(id => byId[id]);
+    const raw = $('#q').value.trim(), q = raw.toLowerCase(), toks = q.split(/\s+/).filter(Boolean);
+    /* Jedes Wort muss passen („hoodie blau“). Nennt die Suche eine Farbe, zeigt der Treffer genau diese Farbe */
+    const tone = (p, c) => [c, C[c].n, ...Object.keys(G).filter(g => G[g].includes(c))].join(' ').toLowerCase();
+    const hay = p => [p.name, TYPES[p.type], LINES[p.line], ...p.colors.map(c => tone(p, c))].join(' ').toLowerCase();
+    const hits = q ? P.filter(p => toks.every(t => hay(p).includes(t))) : popular.map(id => byId[id]);
+    const colOf = p => (q && p.colors.find(c => toks.some(t => t.length > 2 && tone(p, c).includes(t)))) || pick(p);
     $('#shint').textContent = q ? (hits.length ? `${hits.length} Treffer` : `Nichts gefunden für „${raw}“. Versuch es mit Hoodie, Shirt oder Court-Blau.`) : 'Beliebt in Drop 01';
-    $('#sres').innerHTML = hits.slice(0, 8).map(p => `<a href="#p-${p.id}"><span class="ph">${media(p, pick(p), 'front', '')}</span><span class="t7">${esc(p.name)}</span><span class="m14 mute">${fmt(p.price)}</span></a>`).join('');
+    $('#sres').innerHTML = hits.slice(0, 8).map(p => { const c = colOf(p); return `<a href="#p-${p.id}" data-col="${c}"><span class="ph">${media(p, c, 'front', '')}</span><span class="t7">${esc(p.name)}</span><span class="m14 mute">${fmt(p.price)}</span></a>`; }).join('');
   };
+  /* Der Treffer öffnet die Produktseite in der Farbe, die er zeigt */
+  $('#sres').addEventListener('click', e => { const a = e.target.closest('a[data-col]'); if (a) chosen[a.getAttribute('href').slice(3)] = a.dataset.col; }, true);
   $$('#menu li').forEach((li, i) => li.style.setProperty('--i', i));
   const panels = { menu: false, search: false };
   const setPanel = (name, open) => {
@@ -1620,8 +1758,13 @@ window.LOBM = (() => {
   $('#nl').addEventListener('submit', e => {
     e.preventDefault();
     const mail = $('#nlMail').value.trim(), m = $('#nlMsg');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { m.textContent = 'Bitte gib eine gültige E-Mail-Adresse ein.'; $('#nlMail').focus(); return; }
-    if (!$('#nlOk').checked) { m.textContent = 'Bitte bestätige die Einwilligung.'; return; }
+    /* Beide Felder auf einmal prüfen: wer abschickt, sieht alles, was fehlt, in einer Meldung */
+    const badMail = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail), badOk = !$('#nlOk').checked;
+    M.invalid($('#nlMail'), badMail); M.invalid($('#nlOk'), badOk);
+    if (badMail || badOk) {
+      m.textContent = badMail && badOk ? 'Bitte gib eine gültige E-Mail-Adresse ein und bestätige die Einwilligung.' : badMail ? 'Bitte gib eine gültige E-Mail-Adresse ein.' : 'Bitte bestätige die Einwilligung.';
+      (badMail ? $('#nlMail') : $('#nlOk')).focus(); return;
+    }
     m.textContent = 'Danke. Im Live-Shop kommt jetzt eine Bestätigungsmail. Prototyp: Die Adresse wird noch nicht gespeichert.';
     e.target.reset();
   });
@@ -1662,6 +1805,9 @@ window.LOBM = (() => {
   renderGrid();
   renderBag();
   show(location.hash.slice(1));
+  /* Von der Drop-Seite: index.html#info-recht öffnet direkt Impressum und Datenschutz */
+  const ih = location.hash.match(/^#info-(\w+)$/);
+  if (ih && INFO[ih[1]]) { history.replaceState(null, '', location.pathname + location.search); openModal(...INFO[ih[1]]); }
   onHead();
   M.reveal();
 }

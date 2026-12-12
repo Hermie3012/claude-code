@@ -47,6 +47,8 @@ a{color:inherit}
 button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
 button{text-transform:inherit}
 h1,h2,h3,h4,p,figure,ul,ol,dl,dd{margin:0}
+/* Gewichte kommen nur aus den Typo-Klassen (400, 500 Mono, 900): keine Browser-Fettung 700 */
+h1,h2,h3,h4,b,strong{font-weight:inherit}
 ul,ol{padding:0;list-style:none}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -84,11 +86,21 @@ p,dd,figcaption{text-wrap:pretty}
 .btn svg{width:1.1em;height:1.1em}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 [data-bg=black],[data-bg=accent],.on-dark{color:var(--cream);--hb:var(--cream);--hc:var(--black)}
+/* Abschnitte ohne eigene Fläche zeigen die Fläche hinter der Seite (.bgl). Ihre Schrift folgt deshalb deren Ton,
+   nicht dem eigenen data-bg: sonst steht beim Übergang schwarze Schrift auf Blau oder helle auf Pfirsich.
+   Der Wechsel fällt in die Mitte der Überblendung (.7s), damit die Schrift nie auf der fremden Farbe steht.
+   Hero, .plx und .nl haben eine eigene Fläche und behalten ihre Farbe. */
+html[data-tone] main [data-bg]:not(.hero):not(.plx):not(.nl){color:var(--black);--hb:var(--black);--hc:var(--cream);transition:color 0s .35s}
+html[data-tone=black] main [data-bg]:not(.hero):not(.plx):not(.nl),html[data-tone=accent] main [data-bg]:not(.hero):not(.plx):not(.nl){color:var(--cream);--hb:var(--cream);--hc:var(--black)}
 .linkbtn{padding:0;border:0;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
 
 /* Felder */
 .field{display:flex;align-items:center;gap:var(--g13);padding:var(--g13);border-radius:var(--g13);background:rgba(17,17,17,.06)}
 .on-dark .field,[data-bg=black] .field{background:rgba(255,255,255,.08)}
+.field{transition:box-shadow var(--hover) ease}
+.field.bad{box-shadow:inset 0 0 0 1px currentColor}
+[data-bg=black] .field.bad,.on-dark .field.bad{box-shadow:inset 0 0 0 1px var(--yellow)}
+.check.bad i{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow)}
 .field input{flex:1;height:3.4285em;padding:0 var(--g13);border:0;background:transparent;font:500 clamp(14px,.92vw,18px) var(--mono);text-transform:uppercase;outline:none}
 .field input::placeholder{color:inherit;opacity:.7}
 .field:focus-within{box-shadow:inset 0 0 0 1px currentColor}
@@ -116,7 +128,7 @@ p,dd,figcaption{text-wrap:pretty}
 
 /* Hintergrund: eine Fläche pro Farbe, überblendet je nach Abschnitt */
 .bgl{position:fixed;inset:0;z-index:-10;background:var(--cream)}
-.bgl i{position:absolute;inset:0;opacity:0;transition:opacity 1s var(--io)}
+.bgl i{position:absolute;inset:0;opacity:0;transition:opacity .7s var(--io)}
 .bgl i.on{opacity:1}
 .bgl [data-c=cream]{background:var(--cream)}
 .bgl [data-c=black]{background:var(--black)}
@@ -125,7 +137,13 @@ p,dd,figcaption{text-wrap:pretty}
 
 /* Kopfzeile: Logo über die volle Breite, schrumpft beim Scrollen; Navigation wandert in die Leiste */
 .hd{position:fixed;top:0;left:0;right:0;z-index:50;height:0;--lh:28px;--lw:85px;--ly:16px;--ny:28px;--bar:74px}
-.hd-bar{position:absolute;left:0;right:0;top:0;height:var(--bar);background:var(--cream);opacity:0;transition:opacity .4s}
+.hd-bar{position:absolute;left:0;right:0;top:0;height:var(--bar);background:var(--cream);opacity:0;transition:opacity .4s,background-color .7s var(--io)}
+/* Die Leiste nimmt den Ton der Fläche an: kein cremefarbener Balken über Blau und Schwarz */
+html[data-tone=black] .hd-bar{background:var(--black)}
+html[data-tone=accent] .hd-bar{background:var(--accent)}
+html[data-tone=peach] .hd-bar{background:var(--peach)}
+html[data-tone=black] .hd.compact .hd-logo,html[data-tone=accent] .hd.compact .hd-logo,html[data-tone=black] .hd.compact .hd-nav,html[data-tone=accent] .hd.compact .hd-nav{color:var(--cream)}
+html[data-tone=black] .hd.compact .hd-logo .lt-O,html[data-tone=accent] .hd.compact .hd-logo .lt-O{color:var(--yellow)}
 .hd.compact .hd-bar{opacity:1}
 .hd-logo{position:absolute;left:var(--g);top:0;display:flex;justify-content:space-between;width:var(--lw);height:calc(var(--lh) * 1.46);transform:translateY(var(--ly));color:var(--cream);text-decoration:none;transition:color .4s}
 .hd.compact .hd-logo,.hd.ink .hd-logo{color:var(--accent)}
@@ -145,8 +163,10 @@ p,dd,figcaption{text-wrap:pretty}
 .menu,.search{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;overflow:auto;visibility:hidden;opacity:0;transition:opacity .45s var(--io),visibility .45s}
 .menu{background:var(--black);color:var(--cream)}
 .menu.open,.search.open{visibility:visible;opacity:1;transition:opacity .45s var(--io),visibility 0s}
-.ov-top{display:flex;justify-content:space-between;align-items:center;min-height:var(--bar,74px);padding:0 var(--g)}
-.ov-top .wm{display:block;width:85px;height:auto;color:var(--accent)}
+.ov-top{display:flex;justify-content:space-between;align-items:center;min-height:74px;padding:0 var(--g)}
+/* Gleiche Größe und Lage wie das kleine Logo in der Leiste (LOBM.header: 24 px Buchstabenhöhe, Handy 20 px) */
+.ov-top .wm{display:block;width:73px;height:auto;color:var(--accent)}
+@media(max-width:767px){.ov-top{min-height:60px}.ov-top .wm{width:61px}}
 .menu .ov-top .wm{color:var(--cream)}
 .ov-top button{padding:8px 2px;border:0;background:none;cursor:pointer}
 .menu nav{display:flex;flex-direction:column;justify-content:space-between;gap:var(--sec);flex:1;padding:var(--g)}
@@ -187,7 +207,7 @@ p,dd,figcaption{text-wrap:pretty}
 .tagq{position:absolute;left:var(--g13);top:var(--g13);z-index:2}
 
 /* Newsletter-Block und Fuß */
-.nl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--g24);min-height:clamp(450px,52vw,860px);padding:var(--sec) var(--g);overflow:hidden;background:var(--black);color:var(--cream);text-align:center}
+.nl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--g24);min-height:clamp(420px,40vw,720px);padding:var(--sec) var(--g);overflow:hidden;background:var(--black);color:var(--cream);text-align:center}
 .nl h2{position:relative;z-index:1}
 .nl form{position:relative;z-index:1;display:grid;gap:var(--g23);width:min(31.14em,100%);text-align:left}
 .nl-art{position:absolute;inset:0;opacity:.18;color:var(--cream)}
@@ -206,7 +226,7 @@ p,dd,figcaption{text-wrap:pretty}
 .ft-mark .lt-B{width:calc(var(--fl) * .76)}
 .ft-float{position:absolute;right:0;bottom:90px;width:max(129px,18.4vw);pointer-events:none;opacity:0;transition:opacity 1s var(--io) .3s}
 .ft-float.in{opacity:1}
-.ft-float .flat{display:block;width:100%;height:auto;transform:rotate(-8deg);filter:drop-shadow(0 24px 30px rgba(0,0,0,.25))}
+.ft-float .flat{display:block;width:100%;height:auto;transform:rotate(-8deg)}
 @media(max-width:767px){.ft-float{top:90px;bottom:auto;right:var(--g)}.ft small{padding-right:140px}}
 @media(min-width:1024px){.ft-float{right:24vw;bottom:3.5vw}}
 .ft small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px var(--g)}
@@ -273,8 +293,10 @@ p,dd,figcaption{text-wrap:pretty}
 /* Licht von oben wie unter Flutlicht, darunter das Court-Blau; das Shirt schwebt, sein Schatten liegt auf dem Boden */
 .hero-media{position:absolute;inset:0;overflow:hidden;background:radial-gradient(90% 70% at 62% 8%,#3157c4 0,var(--accent) 42%,#0f2566 100%)}
 .hero-art{position:absolute;inset:0}
-.hero-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
-.hero-arc path{fill:none;stroke:var(--cream);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:7 21;opacity:.7}
+.hero-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero-arc .dot{fill:none;stroke:var(--cream);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:7 21;opacity:.7}
+.hero-arc .rv{fill:none;stroke:#fff;stroke-width:14;stroke-dasharray:1 1}
+@media(max-width:767px){.hero-arc .dot{stroke-width:2.2;stroke-dasharray:6 16;opacity:.85}}
 /* Das Freisteller-PNG hat oben und unten je 17 % Luft: der Saum sitzt so auf --hem über dem unteren Rand */
 .hero-shirt{--sw:min(80vw,52svh);--hem:17svh;position:absolute;left:50%;bottom:calc(var(--hem) - var(--sw) * .22);width:var(--sw);aspect-ratio:3/4;object-fit:contain;translate:-50% 0;filter:drop-shadow(0 30px 40px rgba(6,14,40,.45));will-change:transform}
 .hero-floor{position:absolute;left:50%;bottom:calc(17svh - 4svh);width:calc(min(80vw,52svh) * .62);height:4svh;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(6,14,40,.5),rgba(6,14,40,0));filter:blur(6px)}
@@ -299,7 +321,7 @@ p,dd,figcaption{text-wrap:pretty}
 .ch-slide{position:relative;display:flex;flex:0 0 100%;flex-direction:column;height:166vw;max-height:874px;padding:0 var(--g);user-select:none}
 @media(min-width:768px){.ch-slide{height:min(58.2vw,90vh);max-height:none}}
 .ch-img{position:absolute;z-index:0;width:clamp(108px,21.23vw,550px);aspect-ratio:200/220;opacity:0;transform:translateY(24px);transition:opacity .9s var(--io),transform 1.2s var(--out);pointer-events:none}
-.ch-img .flat{display:block;width:100%;height:100%;filter:drop-shadow(0 18px 24px rgba(17,17,17,.12))}
+.ch-img .flat{display:block;width:100%;height:100%}
 /* Freisteller haben oben und unten Luft: etwas größer, damit sie so viel Fläche füllen wie die Zeichnungen */
 .ch-img .cut{display:block;width:100%;height:100%;object-fit:contain;scale:1.32;filter:drop-shadow(0 18px 24px rgba(17,17,17,.14))}
 .ch-slide.on .ch-img{opacity:1;transform:none;transition-delay:.45s}
@@ -316,6 +338,10 @@ p,dd,figcaption{text-wrap:pretty}
 .ch-cur{position:absolute;left:0;top:0;z-index:3;display:none;pointer-events:none;opacity:0;transition:opacity .3s var(--io)}
 .ch-cur.on{opacity:1}
 .ch-cur .btn{transform:translate(16px,16px)}
+.ch-cur .btn{transition:padding var(--ui) var(--out),gap var(--ui) var(--out)}
+.ch-cur .cl{display:inline-block;max-width:9em;overflow:hidden;transition:max-width var(--ui) var(--out),opacity var(--hover) ease}
+.ch-cur.min .btn{gap:0;padding:0 1.15em}
+.ch-cur.min .cl{max-width:0;opacity:0}
 .ch-btns{display:flex;justify-content:center;gap:var(--g13);margin-top:var(--g23)}
 .rbtn{display:inline-grid;place-items:center;width:3.4285em;height:3.4285em;padding:0;border:0;border-radius:100px;background:var(--black);color:var(--cream);font-size:clamp(14px,.92vw,18px);cursor:pointer;transition:background-color var(--hover) ease,transform var(--press) var(--out)}
 @media(hover:hover) and (pointer:fine){.rbtn:hover{background:var(--accent)}}
@@ -380,7 +406,6 @@ p,dd,figcaption{text-wrap:pretty}
 .sqs button{width:14px;height:14px}
 .tag{position:absolute;left:var(--g13);top:var(--g13);z-index:1;padding:5px 8px;background:var(--cream);color:var(--black);font:500 11px/1 var(--mono);text-transform:uppercase}
 .empty{grid-column:1/-1;display:grid;gap:var(--g);justify-items:start;padding:var(--g24) 0}
-.proto-line{margin-top:var(--g24)}
 
 /* Farbflächen mit Parallax-Ebene (Court-Linie, Archiv) */
 .plx{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--g24);aspect-ratio:4/5;padding:var(--sec) var(--g);overflow:hidden;text-align:center;color:var(--cream)}
@@ -422,14 +447,14 @@ p,dd,figcaption{text-wrap:pretty}
 .pin{position:absolute;left:var(--x);top:var(--y);z-index:3;opacity:0;transform:translate(-50%,-50%);transition:opacity .6s var(--io) calc(.4s + var(--i,0) * .12s);pointer-events:auto}
 .sig.in .pin{opacity:1}
 .pin.open{z-index:5}
-.pin>button{display:inline-flex;align-items:center;gap:8px;height:2em;padding:0 var(--g12);border:0;border-radius:100px;background:rgba(17,17,17,.25);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--cream);font:500 clamp(12px,.79vw,16px)/1 var(--mono);text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background-color var(--hover) ease,transform var(--press) var(--out)}
-.pin>button[aria-expanded=true]{background:rgba(17,17,17,.6)}
-@media(hover:hover) and (pointer:fine){.pin>button:hover{background:rgba(17,17,17,.6)}}
+.pin>button{display:inline-flex;align-items:center;gap:8px;height:2em;padding:0 var(--g12);border:0;border-radius:100px;background:var(--black);color:var(--cream);font:500 clamp(12px,.79vw,16px)/1 var(--mono);text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background-color var(--hover) ease,transform var(--press) var(--out)}
+.pin>button[aria-expanded=true]{background:var(--accent)}
+@media(hover:hover) and (pointer:fine){.pin>button:hover{background:var(--accent)}}
 .pin .plus{display:inline-flex;transition:transform var(--ui) var(--out)}
 @media(hover:hover) and (pointer:fine){.pin>button:hover .plus{transform:rotate(180deg)}}
 .pin>button[aria-expanded=true] .plus{transform:rotate(45deg)}
 .pin .plus svg{width:.9em;height:.9em}
-.pop{position:absolute;left:50%;top:calc(100% + 8px);width:min(19em,72vw);padding:var(--g12) var(--g12) var(--g23);transform:translateX(calc(-50% + var(--dx,0px)));background:var(--cream);color:var(--black);text-align:left;white-space:normal;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.pop{position:absolute;left:50%;top:calc(100% + 8px);width:min(19em,72vw);padding:var(--g12) var(--g12) var(--g23);transform:translateX(calc(-50% + var(--dx,0px)));border-radius:var(--g13);background:var(--cream);color:var(--black);text-align:left;white-space:normal;box-shadow:0 20px 40px rgba(0,0,0,.18)}
 .pop[hidden]{display:none}
 .pop b{display:block;margin-bottom:6px}
 .pop p{font-size:clamp(15px,.9vw,18px);line-height:1.35}
@@ -505,10 +530,21 @@ p,dd,figcaption{text-wrap:pretty}
 .sz:disabled{border-color:var(--grey);color:var(--mgrey);text-decoration:line-through;cursor:not-allowed}
 .buy .csq button{width:2em;height:2em}
 .sizes.warn{animation:shake .5s}
+.buy-o .lab.warn{color:var(--accent)}
+#add span{display:block}
 @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
 .stock{min-height:1.2em}
 .stock.low{color:var(--accent)}
 .perks{display:grid;gap:6px;margin-top:var(--g12)}
+.mbar{display:none}
+@media(max-width:1023px){
+  .mbar{position:fixed;left:var(--g);right:var(--g);bottom:var(--g);z-index:40;display:flex;align-items:center;gap:var(--g12);padding:8px 8px 8px var(--g);border-radius:var(--g13);background:var(--cream);box-shadow:0 10px 40px rgba(17,17,17,.14);transform:translateY(calc(100% + var(--g) + 12px));transition:transform .5s var(--out)}
+  .mbar.on{transform:none}
+  .mb-n{display:grid;gap:2px;margin-right:auto;min-width:0}
+  .mb-n b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mbar .btn{flex:none;height:3em;padding:0 1.3em}
+  .mbar .btn span{display:block}
+}
 @media(min-width:1024px){
   .pdp{padding-bottom:calc(var(--sec) + 110px)}
   .buy{position:fixed;left:var(--g);right:var(--g);bottom:var(--g);z-index:40;display:flex;align-items:center;gap:var(--g);margin:0;padding:var(--g13) var(--g13) var(--g13) var(--g);border-radius:var(--g13);background:var(--cream);box-shadow:0 10px 40px rgba(17,17,17,.14)}
@@ -520,7 +556,7 @@ p,dd,figcaption{text-wrap:pretty}
   .buy .stock:empty{display:none}
   .buy #add{flex:none}
 }
-@media(min-width:1024px) and (max-width:1279px){.buy-o .lab,.buy [data-guide]{display:none}}
+@media(min-width:1024px) and (max-width:1279px){.buy-o .lab,.buy [data-guide]{display:none}.buy-o .lab.warn{display:block}}
 .rel{margin-top:var(--sec)}
 .rel h2{padding:0 var(--g);margin-bottom:var(--g24)}
 .rel .card{flex:0 0 min(62vw,22em)}
@@ -553,12 +589,16 @@ p,dd,figcaption{text-wrap:pretty}
    Court-Karte mit dem Ball auf der Lob-Bahn als Fortschritt bis zum Drop. */
 .dhero{display:flex;flex-direction:column;justify-content:flex-end;gap:var(--g24);min-height:100svh;padding:calc(20vw * 1.46 + 96px) var(--g) var(--g);color:var(--cream)}
 @media(min-width:768px){.dhero{padding-top:calc(min(13vw, 230px, 26vh) * 1.46 + 110px)}}
-/* Lob-Bahn: der Ball (das O) fällt auf die Warteliste. Nur ab Tablet, auf dem Handy liegt der Knopf unter dem Text */
+/* Lob-Bahn: der Ball (das O) fällt auf die Warteliste, auf dem Handy auf das Quadrat vor „Drop 01“ */
 .dhero{position:relative}
 .dh-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .dh-arc .dot{fill:none;stroke:var(--cream);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:7 21;opacity:.6}
 .dh-arc .rv{fill:none;stroke:#fff;stroke-width:12;stroke-dasharray:1 1}
 .dh-row,.dh-sub{position:relative}
+.dh-row .sq::before{transition:background-color .2s var(--out),transform .46s cubic-bezier(.34,1.56,.64,1)}
+.dh-row .sq.hit::before{background:var(--yellow);animation:sqHit .46s cubic-bezier(.34,1.56,.64,1)}
+@keyframes sqHit{28%{transform:scale(1.5,.7)}}
+@media(max-width:767px){.dh-arc .dot{stroke-width:2.2;stroke-dasharray:6 16;opacity:.7}}
 .dh-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--g24) var(--g)}
 .dhero h1{max-width:9em}
 .cd{display:flex;gap:var(--g24)}
@@ -692,7 +732,7 @@ p,dd,figcaption{text-wrap:pretty}
 <footer class="ft" data-bg="accent">
   <div class="ft-cols m12">
     <nav aria-label="Drop 01"><a href="#warteliste">Warteliste</a><a href="#top">Countdown</a><a href="lob-shop.html">Shop-Vorschau</a></nav>
-    <nav aria-label="Kontakt und Rechtliches"><span>hallo@lob.example</span><a href="lob-shop.html">Impressum</a><a href="lob-shop.html">Datenschutz</a></nav>
+    <nav aria-label="Kontakt und Rechtliches"><span>hallo@lob.example</span><a href="lob-shop.html#info-recht">Impressum</a><a href="lob-shop.html#info-recht">Datenschutz</a></nav>
   </div>
   <small class="m12">© 2026 LOB. Prototyp: Termine, Preise und Texte sind Beispielinhalte.</small>
   <button class="ft-up" id="toTop" aria-label="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
@@ -813,7 +853,7 @@ window.LOB = (() => {
     let ball = opts.t ?? .5, raf = 0;
     const draw = () => {
       const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
-      const small = W < 520, padB = small ? 34 : 44, padT = 12, top = opts.arcs ? 10.5 : 8.2;
+      const small = W < 520, padB = small ? 54 : 44, padT = 12, top = opts.arcs ? 10.5 : 8.2;
       const s = Math.min((W - 24) / 21, (H - padB - padT) / top);
       const ox = (W - 20 * s) / 2, gy = H - padB;
       const X = m => ox + m * s, Y = m => gy - m * s, r = n => n.toFixed(1);
@@ -825,7 +865,7 @@ window.LOB = (() => {
       for (let m = 4; m <= 16; m += 2) g += `<path d="M${r(X(m))} ${r(gy)}V${r(Y(3))}" stroke="${C}" stroke-opacity=".28"/>`;
       g += `<rect x="${r(X(10) - 1)}" y="${r(Y(.88))}" width="2" height="${r(.88 * s)}" fill="${C}"/><path d="M${r(X(10) - s * .9)} ${r(Y(.9))}H${r(X(10) + s * .9)}" stroke="${C}" stroke-width="2"/>`;
       g += `<path d="M0 ${r(gy)}H${W}" stroke="${C}" stroke-width="1.5"/>`;
-      const dy = gy + (small ? 18 : 24);
+      const dy = gy + (small ? 38 : 24);
       g += `<path d="M${r(X(0))} ${r(dy)}H${r(X(20))}M${r(X(0))} ${r(dy - 5)}v10M${r(X(20))} ${r(dy - 5)}v10" stroke="${C}" stroke-opacity=".6"/><text x="${r(X(10))}" y="${r(dy + 1)}" text-anchor="middle" dominant-baseline="middle" class="cl">20 m</text>`;
       if (!small && opts.dims !== false) g += `<text x="${r(X(.15))}" y="${r(Y(3) - 12)}" class="cl">Glas 3 m</text><text x="${r(X(10) + 10)}" y="${r(Y(.88) - 14)}" class="cl">Netz 88 cm</text><text x="${r(X(19.85))}" y="${r(Y(4) - 12)}" text-anchor="end" class="cl">Gitter 4 m</text>`;
       for (const [i, [a, c, e]] of (opts.arcs || []).entries())
@@ -846,7 +886,8 @@ window.LOB = (() => {
           // Start und Ziel stehen außerhalb des Courts im freien Feld, der laufende Ball trägt sein Label über sich
           let x = X(p[0]), y = Y(p[1]) - br - 12, a = 'middle';
           if (start) { x = X(0) - 12; y = Y(p[1]); a = 'end'; }
-          if (end) { if (small) { x = X(20); y = Y(4) - 12; a = 'end'; } else { x = X(20) + 12; y = Y(.5); a = 'start'; } }
+          /* Auf schmalen Karten kreuzt die fallende Bahn alles über dem Gitter: das Ziel steht unter der Grundlinie */
+          if (end) { if (small) { x = X(20); y = gy + 17; a = 'end'; } else { x = X(20) + 12; y = Y(.5); a = 'start'; } }
           // Reicht der Platz neben dem Court nicht, steht das Label über der Seitenwand
           const tw = l.text.length * 7.6;
           if (start && x - tw < 4) { x = X(0); y = Y(4) - 12; a = 'start'; }
@@ -870,7 +911,25 @@ window.LOB = (() => {
   };
   const fmt = n => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n);
 
-  return { esc, wordmark, letter, flat, defs, court, fmt, types: Object.keys(F) };
+  /* Lob-Bahn für Hero und Drop: Start (oder null), Scheitel im O, Landung. Jede Hälfte ist eine quadratische Kurve mit
+     dem Kontrollpunkt auf halber Breite in Scheitelhöhe: x läuft gleichmäßig, y quadratisch, also ein echter Wurf.
+     frames: Keyframes für stroke-dashoffset (pathLength 1). Die Zeit läuft mit x, der Weg mit der Bogenlänge,
+     darum wird die Linie zum Scheitel langsamer und im Fall schneller. */
+  const lobArc = (a, b, c) => {
+    const P = v => `${v[0].toFixed(1)} ${v[1].toFixed(1)}`;
+    const segs = (a ? [[a, [(a[0] + b[0]) / 2, b[1]], b]] : []).concat([[b, [(b[0] + c[0]) / 2, b[1]], c]]);
+    const d = 'M' + P(segs[0][0]) + segs.map(([, q, e]) => 'Q' + P(q) + ' ' + P(e)).join('');
+    const pts = [];
+    segs.forEach(([p0, q, e], k) => { for (let i = k ? 1 : 0; i <= 40; i++) { const u = i / 40, w = 1 - u; pts.push([w * w * p0[0] + 2 * w * u * q[0] + u * u * e[0], w * w * p0[1] + 2 * w * u * q[1] + u * u * e[1]]); } });
+    let L = 0, X = 0; const acc = [[0, 0]];
+    for (let i = 1; i < pts.length; i++) { L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); X += Math.abs(pts[i][0] - pts[i - 1][0]); acc.push([L, X]); }
+    const frames = []; let last = -1;
+    acc.forEach(([l, x]) => { const o = X ? x / X : 1; if (o > last + 1e-4) { frames.push({ strokeDashoffset: 1 - l / L, offset: Math.min(1, o) }); last = o; } });
+    frames[0] = { strokeDashoffset: 1, offset: 0 };
+    if (frames[frames.length - 1].offset < 1) frames.push({ strokeDashoffset: 0, offset: 1 }); else frames[frames.length - 1].strokeDashoffset = 0;
+    return { d, frames };
+  };
+  return { esc, wordmark, letter, flat, defs, court, fmt, lobArc, types: Object.keys(F) };
 })();
 
 </script>
@@ -1097,7 +1156,7 @@ window.LOBM = (() => {
 
   /* Kopfzeile: Logo über die volle Breite, schrumpft bis 70 % des Heros in die Leiste, die Navigation wandert mit.
      small() = true hält sie klein (z. B. auf der Produktseite). Gibt eine Funktion zum Neuberechnen zurück. */
-  const header = (hero, small = () => false) => {
+  const header = (hero, small = () => false, guard = null, share = .7) => {
     const hd = document.getElementById('hd'), nav = hd && hd.querySelector('.hd-nav');
     if (!hd) return () => {};
     const set = p => {
@@ -1112,7 +1171,15 @@ window.LOBM = (() => {
     const upd = () => {
       if (small() || !hero || !hero.getClientRects().length) { set(1); return; }
       const r = hero.getBoundingClientRect();
-      set(clamp(-r.top / (r.height * .7)));
+      /* Strecke fürs Schrumpfen: höchstens share der Hero-Höhe, und so kurz, dass Logo und Navigation den ersten
+         Text darunter (guard) nie berühren. Beide Kanten laufen linear, also reicht die Prüfung am Ende der Strecke. */
+      let D = r.height * share;
+      if (guard && guard.getClientRects().length) {
+        const sm = innerWidth < 768, bar = sm ? 60 : 74, lhC = sm ? 20 : 24, nh = nav ? nav.offsetHeight || 34 : 34;
+        const end = Math.max((bar - lhC * 1.46) / 2 + lhC * 1.46, (bar - nh) / 2 + nh);
+        D = Math.min(D, Math.max(60, guard.getBoundingClientRect().top - r.top - end - 16));
+      }
+      set(clamp(-r.top / D));
     };
     let q = 0;
     const qu = () => { q ||= requestAnimationFrame(() => { q = 0; upd(); }); };
@@ -1124,7 +1191,15 @@ window.LOBM = (() => {
 
   reveal();
   requestAnimationFrame(pick);
-  return { lenis, to, lock, split, lines, scene, sticky, clamp, lerp, ease, ready, reveal, tone: pick, cover, header, reduced, request };
+  /* Formularfeld als fehlerhaft markieren (Rahmen am Feld oder am Kästchen), bei der nächsten Eingabe wieder frei */
+  const invalid = (el, bad) => {
+    if (!el) return;
+    const box = el.closest('.field, .check') || el;
+    if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    box.classList.toggle('bad', bad);
+    if (bad) el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => { el.removeAttribute('aria-invalid'); box.classList.remove('bad'); }, { once: true });
+  };
+  return { lenis, to, lock, split, lines, scene, sticky, clamp, lerp, ease, ready, reveal, tone: pick, cover, header, reduced, request, invalid };
 })();
 
 </script>
@@ -1134,35 +1209,36 @@ window.LOBM = (() => {
   const { esc, flat, letter, court, defs } = LOB, M = LOBM;
   defs();
   $$('[data-letters]').forEach(el => { el.insertAdjacentHTML('afterbegin', letter('L') + letter('O') + letter('B')); });
-  M.header($('#top'));
+  M.header($('#top'), () => false, $('#top .dh-row'));
 
-  /* Lob-Bahn im Hero: vom O (Scheitel) auf den Wartelisten-Knopf. Quadratische Kurve mit dem Kontrollpunkt
-     auf halber Breite in Scheitelhöhe: x läuft gleichmäßig, y wächst mit dem Quadrat, also ein echter Fall. */
-  const arc = $('#dhArc'), arcBtn = $('.dh-sub .btn'), hero = $('#top');
-  let arcLen = [], arcDrawn = false;
+  /* Lob-Bahn im Hero: vom O (Scheitel) nach unten. Steht der Wartelisten-Knopf rechts, fällt der Ball auf ihn, sonst
+     durch die leere Fläche unter dem Logo auf das Quadrat vor „Drop 01“, das bei der Landung gelb wird. */
+  const arc = $('#dhArc'), arcBtn = $('.dh-sub .btn'), hero = $('#top'), arcSq = $('.dh-row .sq');
+  let arcFrames = null, arcDrawn = false, arcTo = arcBtn;
   const arcGeo = () => {
-    const W = innerWidth, g = M.clamp(W * .0156, 16, 40);
-    const lh = Math.max(24, Math.min(W * .13, 230, innerHeight * .26));
+    const W = innerWidth, g = M.clamp(W * .0156, 16, 40), sm = W < 768;
+    const lh = Math.max(sm ? 20 : 24, Math.min(W * (sm ? .2 : .13), 230, innerHeight * .26));
     const ox = g + .86 * lh + (W - 2 * g - 2.82 * lh) / 2 + .6 * lh, oy = g + lh / 2;
-    const r = arcBtn.getBoundingClientRect(), h = hero.getBoundingClientRect();
-    const xl = r.left + r.width / 2, yl = r.top - h.top - 10;
-    arc.hidden = W < 768 || xl < ox + 160;
-    if (arc.hidden) return;
+    const h = hero.getBoundingClientRect();
+    const b = arcBtn.getBoundingClientRect(); let land = [b.left + b.width / 2, b.top - h.top - 10]; arcTo = arcBtn;
+    /* Liegt der Knopf links unter dem Text (Handy, Tablet hochkant), landet der Ball auf dem Quadrat */
+    if (sm || land[0] < ox + 160) { const r = arcSq.getBoundingClientRect(), q = parseFloat(getComputedStyle(arcSq).fontSize) * .56; land = [r.left + q / 2, r.top + r.height / 2 - h.top - q / 2 - 3]; arcTo = arcSq; }
+    arc.hidden = false;
     arc.setAttribute('viewBox', `0 0 ${W} ${hero.offsetHeight}`);
-    const d = `M${ox.toFixed(1)} ${oy.toFixed(1)}Q${((ox + xl) / 2).toFixed(1)} ${oy.toFixed(1)} ${xl.toFixed(1)} ${yl.toFixed(1)}`;
+    const { d, frames } = LOB.lobArc(null, [ox, oy], land); arcFrames = frames;
     $('#dhArcP').setAttribute('d', d); $('#dhArcR').setAttribute('d', d);
     const e = $('#dhArcO'); e.setAttribute('cx', ox.toFixed(1)); e.setAttribute('cy', oy.toFixed(1)); e.setAttribute('rx', (.6 * lh + 14).toFixed(1)); e.setAttribute('ry', (.5 * lh + 14).toFixed(1));
-    /* Bogenlänge nach gleichen Zeitschritten: daraus die Keyframes, damit die Linie wie ein fallender Ball schneller wird */
-    let s = 0, px = ox, py = oy; arcLen = [0];
-    for (let i = 1; i <= 40; i++) { const u = i / 40, x = ox + (xl - ox) * u, y = oy + (yl - oy) * u * u; s += Math.hypot(x - px, y - py); arcLen.push(s); px = x; py = y; }
     if (arcDrawn) $('#dhArcR').style.strokeDashoffset = 0;
+  };
+  const arcLand = () => {
+    if (arcTo === arcSq) { arcSq.classList.add('hit'); return; }
+    arcBtn.animate([{ transform: 'none' }, { transform: 'scale(1.06,.9)', offset: .28 }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.34,1.56,.64,1)' });
   };
   const arcDraw = () => {
     arcDrawn = true; const rv = $('#dhArcR');
-    if (arc.hidden || M.reduced) { rv.style.strokeDashoffset = 0; return; }
-    const S = arcLen[arcLen.length - 1];
-    rv.animate(arcLen.map((l, i) => ({ strokeDashoffset: 1 - l / S, offset: i / (arcLen.length - 1) })), { duration: 1150, easing: 'linear', fill: 'forwards' })
-      .finished.then(() => { rv.style.strokeDashoffset = 0; arcBtn.animate([{ transform: 'none' }, { transform: 'scale(1.06,.9)', offset: .28 }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.34,1.56,.64,1)' }); });
+    if (arc.hidden) return;
+    if (M.reduced) { rv.style.strokeDashoffset = 0; if (arcTo === arcSq) arcSq.classList.add('hit'); return; }
+    rv.animate(arcFrames, { duration: arcTo === arcSq ? 1000 : 1150, easing: 'linear', fill: 'forwards' }).finished.then(() => { rv.style.strokeDashoffset = 0; arcLand(); });
   };
   $('#dhArcR').style.strokeDashoffset = 1;
   arcGeo(); addEventListener('resize', () => requestAnimationFrame(arcGeo));
@@ -1212,10 +1288,13 @@ window.LOBM = (() => {
     size = '';
     form.innerHTML = `<div class="field"><label class="sr" for="wlMail">E-Mail-Adresse</label><input id="wlMail" type="email" placeholder="Deine E-Mail-Adresse" autocomplete="email" required><button class="go" type="submit" aria-label="Auf die Liste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
       <div class="fg m14"><span id="wlSizeL" style="opacity:.7">Deine Größe, optional</span><div class="opts" role="group" aria-labelledby="wlSizeL" id="wlSize">${SIZES.map(s => `<button type="button" class="opt" data-s="${s}" aria-pressed="false">${s}</button>`).join('')}</div></div>
-      <label class="check m14" for="wlOk"><input id="wlOk" type="checkbox"><i></i><span>Ich möchte per E-Mail über den Drop informiert werden und kann mich jederzeit abmelden.</span></label>
+      <label class="check m14" for="wlOk"><input id="wlOk" type="checkbox"><i></i><span>Ich möchte per E-Mail über den Drop informiert werden und kann mich jederzeit abmelden. <a href="lob-shop.html#info-recht">Datenschutz</a></span></label>
       <p class="msg m14" id="wlMsg" aria-live="polite"></p>`;
   };
+  /* Der Hero weiß Bescheid: wer auf der Liste steht, sieht es schon oben am Knopf */
+  const heroCta = on => { const b = $('.dh-sub .btn'); if (b) b.textContent = on ? 'Du stehst auf der Liste' : 'Auf die Warteliste'; requestAnimationFrame(arcGeo); };
   const done = (mail, sz) => {
+    heroCta(true);
     form.innerHTML = `<div class="ok"><p class="m14 sq">Bestätigt</p><h3 class="t3">Du stehst auf der Liste</h3><p>Am Donnerstag, 14. Januar, um 18 Uhr kommt der Link an <b>${esc(mail)}</b>${sz ? `. Wir merken uns Größe ${esc(sz)}` : ''}.</p><p class="m12" style="opacity:.7">Prototyp: Die Adresse wird noch nicht gespeichert. Im Live-Betrieb kommt hier eine Bestätigungsmail (Double-Opt-in).</p><button type="button" class="linkbtn m14" id="wlReset">Andere Adresse eintragen</button></div>`;
   };
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
@@ -1224,8 +1303,13 @@ window.LOBM = (() => {
   form.addEventListener('submit', e => {
     e.preventDefault();
     const mail = $('#wlMail').value.trim(), m = $('#wlMsg');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { m.textContent = 'Bitte gib eine gültige E-Mail-Adresse ein.'; $('#wlMail').focus(); return; }
-    if (!$('#wlOk').checked) { m.textContent = 'Bitte bestätige, dass wir dir schreiben dürfen.'; return; }
+    /* Beide Felder auf einmal prüfen: eine Meldung nennt alles, was fehlt */
+    const badMail = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail), badOk = !$('#wlOk').checked;
+    M.invalid($('#wlMail'), badMail); M.invalid($('#wlOk'), badOk);
+    if (badMail || badOk) {
+      m.textContent = badMail && badOk ? 'Bitte gib eine gültige E-Mail-Adresse ein und bestätige, dass wir dir schreiben dürfen.' : badMail ? 'Bitte gib eine gültige E-Mail-Adresse ein.' : 'Bitte bestätige, dass wir dir schreiben dürfen.';
+      (badMail ? $('#wlMail') : $('#wlOk')).focus(); return;
+    }
     try { localStorage.setItem(KEY, JSON.stringify({ mail, size })); } catch { /* ohne Speicher */ }
     done(mail, size);
   });
@@ -1234,7 +1318,7 @@ window.LOBM = (() => {
     if (b) { size = size === b.dataset.s ? '' : b.dataset.s; $$('#wlSize .opt').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === size)); return; }
     if (e.target.id !== 'wlReset') return;
     try { localStorage.removeItem(KEY); } catch { /* ohne Speicher */ }
-    blank(); $('#wlMail').focus();
+    blank(); heroCta(false); $('#wlMail').focus();
   });
 
   $('#copy').addEventListener('click', async () => {
@@ -1248,7 +1332,7 @@ window.LOBM = (() => {
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]'); if (!a) return;
     const href = a.getAttribute('href');
-    if (/\.html$/.test(href) && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); M.cover(href); return; }
+    if (/\.html(#|$)/.test(href) && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); M.cover(href); return; }
     if (!href.startsWith('#')) return;
     const id = href.slice(1), t = document.getElementById(id); if (!t) return;
     e.preventDefault();
